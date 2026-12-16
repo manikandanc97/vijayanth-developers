@@ -1,0 +1,52 @@
+# Implementation Progress & Handover
+
+## Completed
+- [x] Initialized Next.js App Router (`16.5.2`) with TypeScript, Tailwind CSS v4, ESLint, `src/` directory, and npm.
+- [x] Preserved existing Git configuration (`main` branch, `origin` remote).
+- [x] Configured shadcn/ui (`components.json`, `src/lib/utils.ts`, `src/components/ui/button.tsx`) and `lucide-react`.
+- [x] Established folder structure (`src/components/layout`, `src/components/sections`, `src/components/ui`, `src/content`, `src/lib`, `src/types`).
+- [x] Created typed content schema (`src/types/content.ts`), structured mock data (`src/content/site.ts`), and async content access layer (`src/lib/content.ts`).
+- [x] Added shared documentation (`AGENTS.md`, `CLAUDE.md`, `docs/PROJECT.md`, `docs/ARCHITECTURE.md`, `docs/DESIGN_SYSTEM.md`, `docs/PROGRESS.md`).
+- [x] **Design system foundation v1** (see `docs/DESIGN_SYSTEM.md`):
+  - `src/app/globals.css`: brand scales (Forest Green, Sand Beige, Electric Purple), semantic light (sand) and `.dark` (forest) tokens mapped to shadcn names, `type-*` fluid typography utilities, `page-container*` layout utilities, fluid `gutter`/`section` spacing, containers, radii, forest-tinted shadows, motion tokens, global purple `:focus-visible`, reduced-motion handling.
+  - `src/app/layout.tsx`: Geist replaced by Archivo (variable, `wdth` axis) via `next/font/google`; `viewport.themeColor`.
+  - `src/components/ui/`: `button.tsx` restyled (44px default, `electric` variant, outline focus); new `card.tsx`, `input.tsx`, `textarea.tsx`, `label.tsx` (`Label`, `FieldHint`, `FieldError`), `text-link.tsx`.
+  - Project skill `.claude/skills/design-system/SKILL.md` summarizing the rules for agents.
+  - All brand text/background pairs verified against WCAG AA (table in the design doc).
+
+- [x] **Public homepage** (`src/app/page.tsx`):
+  - Content: `src/types/content.ts` adds `ImageAsset`, `ActionLink`, `FooterContent`, section types, and `HomePageContent`; `src/content/site.ts` adds `home`, header/footer settings, `siteUrl`, project images, and two more services; `src/lib/content.ts` adds `getHomePageContent()` and `getFeaturedProjects()`.
+  - Layout: `site-header.tsx` (sticky, skip link), `mobile-nav.tsx` (client disclosure menu, Escape returns focus), `site-footer.tsx`, `wordmark.tsx`.
+  - Sections: `section-heading`, `hero`, `intro`, `services`, `featured-projects`, `strengths`, `contact`.
+  - UI: new `placeholder-tag.tsx`; `buttonVariants()` now merges through `cn` (fixed outline-button border lost on `<Link>`).
+  - Imagery: generated placeholder elevation drawings in `public/images/placeholders/` (SVG, labelled "Placeholder drawing / Not a real project" in their title blocks). Removed unused create-next-app SVGs from `public/`.
+  - SEO: page metadata (canonical, Open Graph), `metadataBase` from `settings.siteUrl`, Organization JSON-LD.
+  - Base CSS: the 68ch measure now applies only to `p` and `blockquote` (it was squeezing layout lists).
+  - Visually verified at 1440px, 375px, and 320px (no horizontal overflow; anchors clear the header; no console errors).
+
+- [x] **Header redesign** (`src/components/layout/site-header.tsx`, `desktop-nav.tsx`, `mobile-nav.tsx`, `social-icon.tsx`):
+  - Content: `src/types/content.ts` and `src/content/site.ts` add `logo`, `businessHours`, `socialLinks`, `NavChildItem` (for the `Services` dropdown), updated navigation (`Home`, `About`, `Services`, `Projects`, `Insights`, `Contact`), and `Enquire Now` header CTA.
+  - Top bar: Forest Green (`bg-primary`) utility bar with phone & email on the left and business hours & social icons on the right, separated by subtle dividers.
+  - Main navigation: Sticky Sand Beige (`bg-surface-sunken`) bar with original client logo (`public/logo/Vijayan Groups Full logo.webp`, no text beside it), centered nav with Electric Purple active underline and accessible `Services` dropdown, Electric Purple `Enquire Now` button on the right, and responsive `MobileNav` disclosure drawer below `lg`.
+  - Visually verified at `1280×800`, `768×1024`, and `375×812` with no horizontal overflow or console errors.
+
+## Placeholder content to replace before launch
+Everything flagged `placeholder: true` in `src/content/site.ts` shows a dashed "Placeholder" tag on the page:
+- Hero drawing and caption, intro paragraphs, services section, both projects (fictional samples, including their areas and years), and the "How we work" principles.
+- Also unverified: phone `+91 00000 00000`, `businessHours`, `socialLinks` URLs, `siteUrl` (assumed from the email domain), footer description, hero lead.
+
+## Notes for the next agent
+- `.dark` is the **forest inverted surface**, not OS dark mode. Apply it per section.
+- shadcn's `accent` token is a neutral hover background; the brand accent is `electric`.
+- Typography utilities are `type-*` (not `text-*`) because `cn` (tailwind-merge) would otherwise strip them against `text-{color}` classes.
+- Inline link utility is `link-inline` (`text-link` is the link **color** utility).
+- Nav links are homepage anchors (`/#about` …) until other pages exist; change the hrefs in `settings.navigation` when they do.
+- Header and footer are rendered in `page.tsx`; move them into `layout.tsx` (or a route group layout) when the second page is added.
+- `.claude/launch.json` defines a `next-dev` preview config.
+- No new dependencies were added.
+
+## Pending / Next Steps
+1. Replace placeholder content and imagery with approved copy, real project photography (use `next/image` with real dimensions), and verified figures.
+2. Build the remaining pages (projects index/detail, services, about, contact) using the existing sections and content layer.
+3. Add an Open Graph image once brand photography exists.
+4. Later: Configure Supabase, database schema/RLS, Next.js APIs, and the secure admin CMS dashboard.

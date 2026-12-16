@@ -1,0 +1,423 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/*
+ * Vijayanth Developers — design tokens.
+ * Source of truth: docs/DESIGN_SYSTEM.md. Change values here, never inline in components.
+ *
+ * Layers:
+ *   1. Brand scales (raw hex)          → --forest-*, --sand-*, --electric-*
+ *   2. Semantic tokens (per theme)     → --background, --primary, --electric, --border-strong, ...
+ *   3. Tailwind theme mapping          → bg-primary, text-muted-foreground, shadow-md, ...
+ */
+
+/* `.dark` is used as the "forest" inverted surface (a whole page or a single section). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------- 1. Brand scales ---------- */
+:root {
+  --forest-950: #0f1c14;
+  --forest-900: #16261c; /* ink */
+  --forest-800: #1f4430; /* Forest Green — brand anchor */
+  --forest-700: #2a5a40;
+  --forest-600: #3b7254;
+  --forest-200: #c6d4c8;
+  --forest-100: #e2eae2;
+
+  --sand-50: #faf6ee; /* page background */
+  --sand-100: #f4eee2;
+  --sand-200: #eee5d3; /* Sand Beige — banded surfaces */
+  --sand-300: #ddd2be; /* hairline */
+  --sand-500: #8e8270; /* control border (3.5:1 on sand-50) */
+  --sand-700: #5c665d; /* secondary text, green-grey (5.5:1 on sand-50) */
+
+  --electric-700: #5b21c4;
+  --electric-600: #6a2be0; /* Electric Purple — selective accent */
+  --electric-300: #b39dff; /* accent on forest surfaces */
+  --electric-100: #ece6ff;
+
+  --danger-600: #b3261e;
+  --danger-300: #ff9a8f;
+}
+
+/* ---------- 2. Semantic tokens: light (sand) ---------- */
+:root {
+  --background: var(--sand-50);
+  --foreground: var(--forest-900);
+  --surface-sunken: var(--sand-200);
+  --surface-raised: #fffdf9;
+
+  --card: var(--surface-raised);
+  --card-foreground: var(--forest-900);
+  --popover: var(--surface-raised);
+  --popover-foreground: var(--forest-900);
+
+  --primary: var(--forest-800);
+  --primary-hover: var(--forest-700);
+  --primary-foreground: var(--sand-50);
+
+  --secondary: var(--sand-200);
+  --secondary-hover: var(--sand-300);
+  --secondary-foreground: var(--forest-900);
+
+  --muted: var(--sand-100);
+  --muted-foreground: var(--sand-700);
+
+  /* shadcn "accent" = subtle hover/selected background, not the brand accent. */
+  --accent: var(--sand-200);
+  --accent-foreground: var(--forest-900);
+
+  /* Brand accent. Use sparingly: focus, active state, one emphasis action per view. */
+  --electric: var(--electric-600);
+  --electric-hover: var(--electric-700);
+  --electric-foreground: #ffffff;
+  --electric-subtle: var(--electric-100);
+
+  --destructive: var(--danger-600);
+  --destructive-foreground: #ffffff;
+
+  --border: var(--sand-300);
+  --border-strong: var(--sand-500);
+  --input: var(--sand-500);
+  --ring: var(--electric-600);
+
+  --link: var(--forest-800);
+  --link-hover: var(--electric-700);
+
+  --chart-1: var(--forest-800);
+  --chart-2: var(--electric-600);
+  --chart-3: var(--forest-600);
+  --chart-4: var(--sand-500);
+  --chart-5: var(--forest-200);
+
+  --sidebar: var(--sand-100);
+  --sidebar-foreground: var(--forest-900);
+  --sidebar-primary: var(--forest-800);
+  --sidebar-primary-foreground: var(--sand-50);
+  --sidebar-accent: var(--sand-200);
+  --sidebar-accent-foreground: var(--forest-900);
+  --sidebar-border: var(--sand-300);
+  --sidebar-ring: var(--electric-600);
+
+  --radius: 0.25rem;
+
+  color-scheme: light;
+}
+
+/* ---------- 2b. Semantic tokens: forest (inverted) ---------- */
+.dark {
+  --background: var(--forest-900);
+  --foreground: var(--sand-100);
+  --surface-sunken: var(--forest-950);
+  --surface-raised: var(--forest-800);
+
+  --card: var(--forest-800);
+  --card-foreground: var(--sand-100);
+  --popover: var(--forest-800);
+  --popover-foreground: var(--sand-100);
+
+  --primary: var(--sand-100);
+  --primary-hover: #ffffff;
+  --primary-foreground: var(--forest-900);
+
+  --secondary: var(--forest-700);
+  --secondary-hover: var(--forest-600);
+  --secondary-foreground: var(--sand-100);
+
+  --muted: var(--forest-800);
+  --muted-foreground: #a9b5aa;
+
+  --accent: var(--forest-700);
+  --accent-foreground: var(--sand-100);
+
+  --electric: var(--electric-300);
+  --electric-hover: #c9baff;
+  --electric-foreground: var(--forest-950);
+  --electric-subtle: rgb(179 157 255 / 0.16);
+
+  --destructive: var(--danger-300);
+  --destructive-foreground: var(--forest-950);
+
+  --border: rgb(241 234 220 / 0.14);
+  --border-strong: rgb(241 234 220 / 0.42);
+  --input: rgb(241 234 220 / 0.42);
+  --ring: var(--electric-300);
+
+  --link: var(--sand-100);
+  --link-hover: var(--electric-300);
+
+  --sidebar: var(--forest-950);
+  --sidebar-foreground: var(--sand-100);
+  --sidebar-primary: var(--sand-100);
+  --sidebar-primary-foreground: var(--forest-900);
+  --sidebar-accent: var(--forest-700);
+  --sidebar-accent-foreground: var(--sand-100);
+  --sidebar-border: rgb(241 234 220 / 0.14);
+  --sidebar-ring: var(--electric-300);
+
+  color-scheme: dark;
+}
+
+/* ---------- 3. Tailwind theme mapping ---------- */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-surface-raised: var(--surface-raised);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-hover: var(--secondary-hover);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-electric: var(--electric);
+  --color-electric-hover: var(--electric-hover);
+  --color-electric-foreground: var(--electric-foreground);
+  --color-electric-subtle: var(--electric-subtle);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-link: var(--link);
+  --color-link-hover: var(--link-hover);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* One family (Archivo); headings use its width axis. See layout.tsx. */
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  /* Radius: crisp, architectural. Controls 4px, cards 6px, media 0. */
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.5);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-3xl: calc(var(--radius) * 3);
+  --radius-4xl: calc(var(--radius) * 4);
+}
+
+@theme {
+  /* Containers (max-w-content, max-w-prose-narrow, ...) */
+  --container-narrow: 46rem; /* forms, single-column reading */
+  --container-content: 76rem; /* default page content */
+  --container-wide: 90rem; /* full-bleed grids, galleries */
+  --container-measure: 68ch; /* body copy line length */
+
+  /* Fluid layout spacing (px-gutter, py-section, gap-gutter, ...) */
+  --spacing-gutter: clamp(1.25rem, 0.75rem + 2.5vw, 2.5rem);
+  --spacing-section: clamp(4rem, 2.5rem + 6vw, 8rem);
+  --spacing-section-sm: clamp(2.5rem, 1.75rem + 3vw, 4.5rem);
+
+  /* Elevation: low, forest-tinted, used only to separate layers. */
+  --shadow-xs: 0 1px 1px rgb(22 38 28 / 0.05);
+  --shadow-sm: 0 1px 2px rgb(22 38 28 / 0.06), 0 1px 1px rgb(22 38 28 / 0.04);
+  --shadow-md: 0 6px 16px -6px rgb(22 38 28 / 0.12), 0 2px 4px rgb(22 38 28 / 0.05);
+  --shadow-lg: 0 18px 40px -16px rgb(22 38 28 / 0.2), 0 4px 8px rgb(22 38 28 / 0.05);
+
+  /* Motion */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 320ms;
+
+  /* Breakpoints (Tailwind defaults, restated for documentation). */
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  --breakpoint-2xl: 96rem;
+}
+
+/* ---------- Typography utilities ----------
+ * Named `type-*` (not `text-*`) so `cn()` never merges them away against text colors.
+ * Scale: ~1.25 ratio at mobile widening to ~1.333 at desktop; clamp() between 360px and 1440px.
+ */
+@utility type-display {
+  font-family: var(--font-heading);
+  font-size: clamp(2.75rem, 1.6rem + 5.1vw, 6rem);
+  font-weight: 560;
+  font-stretch: 118%;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+@utility type-h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(2.25rem, 1.55rem + 3.1vw, 4.25rem);
+  font-weight: 560;
+  font-stretch: 115%;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+@utility type-h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.75rem, 1.3rem + 2vw, 3rem);
+  font-weight: 560;
+  font-stretch: 112%;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+@utility type-h3 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.375rem, 1.15rem + 0.95vw, 2rem);
+  font-weight: 580;
+  font-stretch: 108%;
+  line-height: 1.2;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+@utility type-h4 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.375rem);
+  font-weight: 600;
+  font-stretch: 104%;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+}
+@utility type-lead {
+  font-size: clamp(1.125rem, 1.03rem + 0.4vw, 1.375rem);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+@utility type-body {
+  font-size: 1rem;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+@utility type-small {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+/* Metadata (location, year, area). Sentence case, never all caps. */
+@utility type-meta {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Layout utilities ---------- */
+@utility page-container {
+  width: 100%;
+  max-width: var(--container-content);
+  margin-inline: auto;
+  padding-inline: var(--spacing-gutter);
+}
+@utility page-container-wide {
+  width: 100%;
+  max-width: var(--container-wide);
+  margin-inline: auto;
+  padding-inline: var(--spacing-gutter);
+}
+@utility page-container-narrow {
+  width: 100%;
+  max-width: var(--container-narrow);
+  margin-inline: auto;
+  padding-inline: var(--spacing-gutter);
+}
+
+/* Inline text link (body copy, footers). Buttons-as-links use buttonVariants instead. */
+@utility link-inline {
+  color: var(--link);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: color-mix(in oklab, currentColor 45%, transparent);
+  transition:
+    color var(--duration-fast) var(--ease-standard),
+    text-decoration-color var(--duration-fast) var(--ease-standard);
+  &:hover {
+    color: var(--link-hover);
+    text-decoration-color: currentColor;
+  }
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    @apply font-sans;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-background text-foreground type-body;
+    font-feature-settings: "kern", "liga";
+  }
+  :where(h1, h2, h3, h4, h5, h6) {
+    font-family: var(--font-heading);
+    color: var(--foreground);
+  }
+  :where(h1) { @apply type-h1; }
+  :where(h2) { @apply type-h2; }
+  :where(h3) { @apply type-h3; }
+  :where(h4, h5, h6) { @apply type-h4; }
+  :where(p, blockquote) {
+    max-width: var(--container-measure);
+  }
+  ::selection {
+    background-color: var(--electric-subtle);
+    color: var(--foreground);
+  }
+
+  /* One focus treatment everywhere: 2px Electric Purple outline, offset from the shape. */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  /* Keep in-page jumps clear of a future sticky header. */
+  :target {
+    scroll-margin-top: 6rem;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
