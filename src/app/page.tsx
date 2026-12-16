@@ -3,13 +3,18 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { ContactSection } from "@/components/sections/contact-section";
 import { FeaturedProjectsSection } from "@/components/sections/featured-projects-section";
+import { GallerySection } from "@/components/sections/gallery-section";
 import { HeroSection } from "@/components/sections/hero-section";
 import { IntroSection } from "@/components/sections/intro-section";
+import { ProcessSection } from "@/components/sections/process-section";
+import { ReviewsSection } from "@/components/sections/reviews-section";
 import { ServicesSection } from "@/components/sections/services-section";
-import { StrengthsSection } from "@/components/sections/strengths-section";
+import { StatsSection } from "@/components/sections/stats-section";
+import { WhyVijayanthSection } from "@/components/sections/why-vijayanth-section";
 import {
   getFeaturedProjects,
   getHomePageContent,
+  getReviewsSectionContent,
   getServices,
   getSiteSettings,
 } from "@/lib/content";
@@ -33,11 +38,12 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Home() {
-  const [settings, home, services, projects] = await Promise.all([
+  const [settings, home, services, projects, reviews] = await Promise.all([
     getSiteSettings(),
     getHomePageContent(),
     getServices(),
     getFeaturedProjects(),
+    getReviewsSectionContent(),
   ]);
   const label = settings.placeholderLabel;
 
@@ -63,13 +69,17 @@ export default async function Home() {
       <main id="main" tabIndex={-1} className="flex-1 outline-none">
         <HeroSection content={home.hero} placeholderLabel={label} />
         <IntroSection content={home.intro} placeholderLabel={label} />
+        <StatsSection content={home.stats} />
         <ServicesSection content={home.services} services={services} placeholderLabel={label} />
         <FeaturedProjectsSection
           content={home.projects}
           projects={projects}
           placeholderLabel={label}
         />
-        <StrengthsSection content={home.strengths} placeholderLabel={label} />
+        <WhyVijayanthSection content={home.whyVijayanth} placeholderLabel={label} />
+        <ProcessSection content={home.process} />
+        <GallerySection content={home.gallery} placeholderLabel={label} />
+        <ReviewsSection content={reviews} placeholderLabel={label} />
         <ContactSection content={home.contact} settings={settings} />
       </main>
       <SiteFooter settings={settings} />

@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils"
  * Set `interactive` when the whole card is a link target (hover border only, no lift).
  */
 const cardVariants = cva(
-  "flex flex-col gap-5 rounded-xl text-card-foreground",
+  "flex flex-col gap-5 rounded-card text-card-foreground",
   {
     variants: {
       variant: {

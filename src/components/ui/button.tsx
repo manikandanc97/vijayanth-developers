@@ -17,7 +17,7 @@ import { cn } from "@/lib/utils"
  *   link        Inline text action.
  */
 const buttonVariantsBase = cva(
-  "group/button inline-flex shrink-0 cursor-pointer items-center justify-center rounded-lg border border-transparent bg-clip-padding font-sans font-medium whitespace-nowrap select-none transition-[color,background-color,border-color,box-shadow] duration-(--duration-fast) ease-(--ease-standard) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/button inline-flex shrink-0 cursor-pointer items-center justify-center rounded-button border border-transparent bg-clip-padding font-sans font-medium whitespace-nowrap select-none transition-[color,background-color,border-color,box-shadow] duration-(--duration-fast) ease-(--ease-standard) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
@@ -25,7 +25,7 @@ const buttonVariantsBase = cva(
         electric:
           "bg-electric text-electric-foreground hover:bg-electric-hover",
         outline:
-          "border-border-strong bg-transparent text-foreground hover:border-foreground hover:bg-accent aria-expanded:bg-accent",
+          "border-outline-forest bg-transparent text-foreground hover:border-foreground hover:bg-accent aria-expanded:bg-accent",
         secondary:
           "bg-secondary text-secondary-foreground hover:bg-secondary-hover aria-expanded:bg-secondary-hover",
         ghost:
@@ -36,14 +36,14 @@ const buttonVariantsBase = cva(
       },
       size: {
         default:
-          "h-11 gap-2 px-5 text-[0.9375rem] has-data-[icon=inline-end]:pr-4 has-data-[icon=inline-start]:pl-4",
+          "min-h-12 h-12 gap-2 px-5 text-sm has-data-[icon=inline-end]:pr-4 has-data-[icon=inline-start]:pl-4",
         xs: "h-8 gap-1 px-2.5 text-xs has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2 [&_svg:not([class*='size-'])]:size-3.5",
-        sm: "h-9 gap-1.5 px-3.5 text-sm has-data-[icon=inline-end]:pr-3 has-data-[icon=inline-start]:pl-3",
-        lg: "h-12 gap-2 px-7 text-base has-data-[icon=inline-end]:pr-5 has-data-[icon=inline-start]:pl-5 [&_svg:not([class*='size-'])]:size-5",
-        icon: "size-11",
-        "icon-xs": "size-8 [&_svg:not([class*='size-'])]:size-3.5",
-        "icon-sm": "size-9",
-        "icon-lg": "size-12 [&_svg:not([class*='size-'])]:size-5",
+        sm: "h-10 gap-1.5 px-4 text-sm has-data-[icon=inline-end]:pr-3 has-data-[icon=inline-start]:pl-3",
+        lg: "min-h-12 h-13 gap-2 px-7 text-sm has-data-[icon=inline-end]:pr-5 has-data-[icon=inline-start]:pl-5 [&_svg:not([class*='size-'])]:size-5",
+        icon: "size-11 rounded-full [&_svg:not([class*='size-'])]:size-5",
+        "icon-xs": "size-8 rounded-full [&_svg:not([class*='size-'])]:size-3.5",
+        "icon-sm": "size-9 rounded-full",
+        "icon-lg": "size-12 rounded-full [&_svg:not([class*='size-'])]:size-5",
       },
     },
     compoundVariants: [

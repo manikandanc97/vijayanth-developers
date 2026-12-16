@@ -18,22 +18,23 @@
 /* ---------- 1. Brand scales ---------- */
 :root {
   --forest-950: #0f1c14;
-  --forest-900: #16261c; /* ink */
+  --forest-900: #16261c; /* Deep Green — ink & dark surface */
   --forest-800: #1f4430; /* Forest Green — brand anchor */
-  --forest-700: #2a5a40;
-  --forest-600: #3b7254;
+  --forest-700: #113724; /* primary hover */
+  --forest-600: #416650; /* outline-forest */
   --forest-200: #c6d4c8;
   --forest-100: #e2eae2;
 
-  --sand-50: #faf6ee; /* page background */
+  --sand-50: #faf6ee; /* Light Ivory — page background */
   --sand-100: #f4eee2;
+  --sand-tint: #e6e2da; /* sand-tint */
   --sand-200: #eee5d3; /* Sand Beige — banded surfaces */
-  --sand-300: #ddd2be; /* hairline */
+  --sand-300: #cec6b4; /* border */
   --sand-500: #8e8270; /* control border (3.5:1 on sand-50) */
-  --sand-700: #5c665d; /* secondary text, green-grey (5.5:1 on sand-50) */
+  --sand-700: #414843; /* muted text (8.7:1 on sand-50, 7.5:1 on sand-200) */
 
-  --electric-700: #5b21c4;
-  --electric-600: #6a2be0; /* Electric Purple — selective accent */
+  --electric-700: #5600ca; /* accent hover */
+  --electric-600: #6a2be0; /* Electric Purple — primary CTA & focus ring */
   --electric-300: #b39dff; /* accent on forest surfaces */
   --electric-100: #ece6ff;
 
@@ -79,6 +80,8 @@
 
   --border: var(--sand-300);
   --border-strong: var(--sand-500);
+  --outline-forest: var(--forest-600);
+  --sand-tint: var(--sand-tint);
   --input: var(--sand-500);
   --ring: var(--electric-600);
 
@@ -100,7 +103,10 @@
   --sidebar-border: var(--sand-300);
   --sidebar-ring: var(--electric-600);
 
-  --radius: 0.25rem;
+  --scrollbar-thumb: var(--forest-600);
+  --scrollbar-track: transparent;
+
+  --radius: 0.75rem;
 
   color-scheme: light;
 }
@@ -141,6 +147,8 @@
 
   --border: rgb(241 234 220 / 0.14);
   --border-strong: rgb(241 234 220 / 0.42);
+  --outline-forest: rgb(241 234 220 / 0.42);
+  --sand-tint: var(--forest-800);
   --input: rgb(241 234 220 / 0.42);
   --ring: var(--electric-300);
 
@@ -155,6 +163,9 @@
   --sidebar-accent-foreground: var(--sand-100);
   --sidebar-border: rgb(241 234 220 / 0.14);
   --sidebar-ring: var(--electric-300);
+
+  --scrollbar-thumb: var(--sand-300);
+  --scrollbar-track: transparent;
 
   color-scheme: dark;
 }
@@ -187,6 +198,8 @@
   --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
   --color-border-strong: var(--border-strong);
+  --color-outline-forest: var(--outline-forest);
+  --color-sand-tint: var(--sand-tint);
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-link: var(--link);
@@ -205,45 +218,52 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
-  /* One family (Archivo); headings use its width axis. See layout.tsx. */
-  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  /* Stitch Soft Architectural Luxury: Cormorant Garamond (headings) + Inter (body). */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-cormorant), Georgia, serif;
   --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
-  /* Radius: crisp, architectural. Controls 4px, cards 6px, media 0. */
-  --radius-sm: calc(var(--radius) * 0.5);
-  --radius-md: calc(var(--radius) * 0.75);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.5);
-  --radius-2xl: calc(var(--radius) * 2);
-  --radius-3xl: calc(var(--radius) * 3);
-  --radius-4xl: calc(var(--radius) * 4);
+  /* Radius: Stitch Soft Architectural Luxury (12px buttons/inputs/images, 16px cards, 24px hero, pill badges). */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 2rem;
+  --radius-4xl: 2.5rem;
+  --radius-button: 0.75rem;
+  --radius-input: 0.75rem;
+  --radius-image: 0.75rem;
+  --radius-card: 1rem;
+  --radius-hero: 1.5rem;
+  --radius-badge: 999px;
 }
 
 @theme {
-  /* Containers (max-w-content, max-w-prose-narrow, ...) */
+  /* Containers (max-w-content = 1280px) */
   --container-narrow: 46rem; /* forms, single-column reading */
-  --container-content: 76rem; /* default page content */
+  --container-content: 80rem; /* 1280px default page content */
   --container-wide: 90rem; /* full-bleed grids, galleries */
   --container-measure: 68ch; /* body copy line length */
 
-  /* Fluid layout spacing (px-gutter, py-section, gap-gutter, ...) */
-  --spacing-gutter: clamp(1.25rem, 0.75rem + 2.5vw, 2.5rem);
-  --spacing-section: clamp(4rem, 2.5rem + 6vw, 8rem);
-  --spacing-section-sm: clamp(2.5rem, 1.75rem + 3vw, 4.5rem);
+  /* Fluid layout spacing (px-gutter: 24px–60px, py-section: 64px–96px) */
+  --spacing-gutter: clamp(1.5rem, 0.75rem + 2.5vw, 3.75rem);
+  --spacing-section: clamp(4rem, 2.5rem + 4vw, 6rem);
+  --spacing-section-sm: clamp(2.5rem, 1.75rem + 2vw, 3.5rem);
 
   /* Elevation: low, forest-tinted, used only to separate layers. */
   --shadow-xs: 0 1px 1px rgb(22 38 28 / 0.05);
   --shadow-sm: 0 1px 2px rgb(22 38 28 / 0.06), 0 1px 1px rgb(22 38 28 / 0.04);
-  --shadow-md: 0 6px 16px -6px rgb(22 38 28 / 0.12), 0 2px 4px rgb(22 38 28 / 0.05);
-  --shadow-lg: 0 18px 40px -16px rgb(22 38 28 / 0.2), 0 4px 8px rgb(22 38 28 / 0.05);
+  --shadow-md: 0 14px 30px -10px rgb(22 38 28 / 0.28), 0 2px 6px rgb(22 38 28 / 0.08);
+  --shadow-lg: 0 18px 40px -16px rgb(22 38 28 / 0.24), 0 4px 8px rgb(22 38 28 / 0.06);
 
   /* Motion */
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-exit: cubic-bezier(0.4, 0, 1, 1);
-  --duration-fast: 120ms;
-  --duration-base: 200ms;
-  --duration-slow: 320ms;
+  --duration-fast: 180ms;
+  --duration-base: 240ms;
+  --duration-slow: 500ms;
 
   /* Breakpoints (Tailwind defaults, restated for documentation). */
   --breakpoint-sm: 40rem;
@@ -255,68 +275,112 @@
 
 /* ---------- Typography utilities ----------
  * Named `type-*` (not `text-*`) so `cn()` never merges them away against text colors.
- * Scale: ~1.25 ratio at mobile widening to ~1.333 at desktop; clamp() between 360px and 1440px.
+ * Cormorant Garamond for display/headline/project/stat scales; Inter for title/body/nav/label/meta scales.
  */
 @utility type-display {
   font-family: var(--font-heading);
-  font-size: clamp(2.75rem, 1.6rem + 5.1vw, 6rem);
-  font-weight: 560;
-  font-stretch: 118%;
-  line-height: 0.98;
-  letter-spacing: -0.03em;
+  font-size: clamp(2.5rem, 1.5rem + 4.05vw, 4.75rem);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 @utility type-h1 {
   font-family: var(--font-heading);
-  font-size: clamp(2.25rem, 1.55rem + 3.1vw, 4.25rem);
-  font-weight: 560;
-  font-stretch: 115%;
-  line-height: 1.04;
-  letter-spacing: -0.025em;
-  text-wrap: balance;
-}
-@utility type-h2 {
-  font-family: var(--font-heading);
-  font-size: clamp(1.75rem, 1.3rem + 2vw, 3rem);
-  font-weight: 560;
-  font-stretch: 112%;
+  font-size: clamp(2.125rem, 1.45rem + 2.55vw, 3.5rem);
+  font-weight: 600;
   line-height: 1.1;
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
-@utility type-h3 {
+@utility type-h2 {
   font-family: var(--font-heading);
-  font-size: clamp(1.375rem, 1.15rem + 0.95vw, 2rem);
-  font-weight: 580;
-  font-stretch: 108%;
-  line-height: 1.2;
-  letter-spacing: -0.012em;
+  font-size: clamp(1.875rem, 1.35rem + 2vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.16;
+  letter-spacing: -0.015em;
   text-wrap: balance;
 }
-@utility type-h4 {
+@utility type-h3 {
   font-family: var(--font-heading);
-  font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.375rem);
+  font-size: clamp(1.5rem, 1.25rem + 0.9vw, 2rem);
   font-weight: 600;
-  font-stretch: 104%;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+@utility type-stat {
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 1.9rem + 2.4vw, 4rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+@utility type-card-title {
+  font-family: var(--font-sans);
+  font-size: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);
+  font-weight: 600;
   line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+@utility type-h4 {
+  font-family: var(--font-sans);
+  font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.25rem);
+  font-weight: 600;
+  line-height: 1.4;
   letter-spacing: -0.005em;
 }
 @utility type-lead {
-  font-size: clamp(1.125rem, 1.03rem + 0.4vw, 1.375rem);
+  font-family: var(--font-sans);
+  font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.125rem);
+  font-weight: 400;
   line-height: 1.55;
   text-wrap: pretty;
 }
 @utility type-body {
+  font-family: var(--font-sans);
   font-size: 1rem;
-  line-height: 1.65;
+  font-weight: 400;
+  line-height: 1.625;
   text-wrap: pretty;
 }
-@utility type-small {
+@utility type-nav {
+  font-family: var(--font-sans);
   font-size: 0.875rem;
-  line-height: 1.5;
+  font-weight: 500;
+  line-height: 1;
 }
-/* Metadata (location, year, area). Sentence case, never all caps. */
+@utility type-button {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1;
+}
+@utility type-footer {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.55;
+}
+@utility type-small {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.54;
+}
+/* Uppercase tracked eyebrow / badge label (12px/16px). */
+@utility type-label {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.33;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+/* Tabular metadata (location, year, area). */
 @utility type-meta {
+  font-family: var(--font-sans);
   font-size: 0.8125rem;
   font-weight: 500;
   line-height: 1.4;
@@ -364,11 +428,15 @@
 @layer base {
   * {
     @apply border-border;
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
   }
   html {
     @apply font-sans;
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
   }
   body {
     @apply bg-background text-foreground type-body;
@@ -402,6 +470,45 @@
   /* Keep in-page jumps clear of a future sticky header. */
   :target {
     scroll-margin-top: 6rem;
+  }
+
+  /* Contain scroll within open modal dialogs without mutating root overflow. */
+  dialog:modal {
+    overscroll-behavior: contain;
+  }
+  dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+}
+
+/* ---------- Scrollbar contrast & legacy WebKit fallback ---------- */
+@media (prefers-contrast: more) {
+  :root {
+    --scrollbar-thumb: #000000;
+    --scrollbar-track: #ffffff;
+  }
+  .dark {
+    --scrollbar-thumb: #ffffff;
+    --scrollbar-track: #000000;
+  }
+}
+
+@supports not (scrollbar-color: auto) {
+  html,
+  * {
+    scrollbar-width: auto;
+  }
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 999px;
   }
 }
 

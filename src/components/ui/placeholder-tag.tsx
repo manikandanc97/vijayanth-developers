@@ -18,7 +18,7 @@ function PlaceholderTag({
     <span
       data-slot="placeholder-tag"
       className={cn(
-        "inline-flex w-fit items-center rounded-sm border border-dashed border-border-strong px-2 py-0.5 type-meta text-muted-foreground",
+        "inline-flex w-fit items-center rounded-badge border border-dashed border-border-strong px-3 py-0.5 type-meta text-muted-foreground",
         className
       )}
       {...props}

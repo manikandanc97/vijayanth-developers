@@ -1,14 +1,10 @@
-import Image from "next/image"
-import { SectionHeading } from "@/components/sections/section-heading"
-import { Card, CardContent, CardHeader } from "@/components/ui/card"
+import Link from "next/link"
+import { ArrowRight, MapPin } from "lucide-react"
+import { ProjectsDeck } from "@/components/sections/projects-deck"
+import { buttonVariants } from "@/components/ui/button"
 import { PlaceholderTag } from "@/components/ui/placeholder-tag"
-import { cn } from "@/lib/utils"
 import type { ProjectItem, ProjectsSection } from "@/types/content"
 
-/*
- * Featured projects in an asymmetric two-up: the first spans 7 columns,
- * the second 5 columns set lower, like sheets pinned at different heights.
- */
 export function FeaturedProjectsSection({
   content,
   projects,
@@ -24,84 +20,63 @@ export function FeaturedProjectsSection({
     <section
       id={content.anchorId}
       aria-labelledby={`${content.anchorId}-heading`}
-      className="scroll-mt-20 py-section"
+      className="scroll-mt-24 bg-secondary py-section"
     >
-      <div className="page-container-wide">
-        <SectionHeading
-          id={`${content.anchorId}-heading`}
-          heading={content.heading}
-          lead={content.lead}
-          placeholder={content.placeholder}
-          placeholderLabel={placeholderLabel}
-          className="max-w-3xl"
-        />
-        <ul className="mt-12 grid gap-12 md:mt-16 lg:grid-cols-12 lg:gap-gutter">
-          {projects.map((project, index) => (
-            <li
-              key={project.id}
-              className={cn(
-                index % 2 === 0 ? "lg:col-span-7" : "lg:col-span-5 lg:mt-40"
-              )}
+      <div className="page-container grid grid-cols-1 items-center gap-10 lg:grid-cols-[45fr_55fr] lg:gap-12 xl:gap-16">
+        {/* Left column: eyebrow, balanced 2-line heading, description, locations, CTA */}
+        <div className="flex flex-col items-start gap-5">
+          <PlaceholderTag show={Boolean(content.placeholder)}>
+            {placeholderLabel}
+          </PlaceholderTag>
+          <p className="type-label text-primary">{content.eyebrow}</p>
+          <h2
+            id={`${content.anchorId}-heading`}
+            className="type-h1 max-w-[13ch] text-foreground"
+          >
+            {content.heading}
+          </h2>
+          {content.lead ? (
+            <p className="type-lead max-w-[38ch] text-muted-foreground">
+              {content.lead}
+            </p>
+          ) : null}
+
+          {content.locations.length > 0 ? (
+            <ul className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-sm font-medium text-foreground">
+              {content.locations.map((location) => (
+                <li key={location} className="inline-flex items-center gap-1.5">
+                  <MapPin aria-hidden className="size-4 shrink-0 text-primary" />
+                  <span>{location}</span>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+
+          <div className="pt-2">
+            <Link
+              href={content.action.href}
+              className={buttonVariants({
+                variant: "electric",
+                size: "default",
+                className: "px-6",
+              })}
             >
-              <ProjectCard project={project} content={content} placeholderLabel={placeholderLabel} />
-            </li>
-          ))}
-        </ul>
+              {content.action.label}
+              <ArrowRight aria-hidden data-icon="inline-end" />
+            </Link>
+          </div>
+        </div>
+
+        {/* Right column: ~520px foreground stacked-card deck */}
+        <ProjectsDeck
+          projects={projects}
+          ariaLabel={content.ariaLabel}
+          previousLabel={content.previousLabel}
+          nextLabel={content.nextLabel}
+          defaultActionLabel={content.defaultActionLabel}
+          placeholderLabel={placeholderLabel}
+        />
       </div>
     </section>
-  )
-}
-
-function ProjectCard({
-  project,
-  content,
-  placeholderLabel,
-}: {
-  project: ProjectItem
-  content: ProjectsSection
-  placeholderLabel: string
-}) {
-  const facts = [
-    { label: content.locationLabel, value: project.location },
-    { label: content.statusLabel, value: content.statusLabels[project.status] },
-    { label: content.areaLabel, value: project.areaSqFt },
-    { label: content.completionLabel, value: project.completionYear },
-  ]
-
-  return (
-    <Card padding="none" className="h-full gap-0 overflow-hidden">
-      <div className="border-b border-border bg-muted">
-        <Image
-          src={project.image.src}
-          alt={project.image.alt}
-          width={project.image.width}
-          height={project.image.height}
-          sizes="(min-width: 1024px) 50vw, 100vw"
-          className="block aspect-[4/3] h-auto w-full object-cover"
-        />
-      </div>
-      <CardContent className="flex flex-col gap-6 p-6 md:p-8">
-        <CardHeader>
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="type-meta text-muted-foreground">
-              {content.categoryLabels[project.category]}
-            </span>
-            <PlaceholderTag show={project.placeholder}>{placeholderLabel}</PlaceholderTag>
-          </div>
-          <h3 className="type-h3">{project.title}</h3>
-          <p className="text-muted-foreground">{project.summary}</p>
-        </CardHeader>
-        <dl className="grid grid-cols-2 gap-x-6 gap-y-4 border-t border-border pt-5">
-          {facts.map((fact) =>
-            fact.value ? (
-              <div key={fact.label} className="flex flex-col gap-1">
-                <dt className="type-meta text-muted-foreground">{fact.label}</dt>
-                <dd className="type-small font-medium">{fact.value}</dd>
-              </div>
-            ) : null
-          )}
-        </dl>
-      </CardContent>
-    </Card>
   )
 }

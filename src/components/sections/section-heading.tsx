@@ -1,25 +1,36 @@
 import { PlaceholderTag } from "@/components/ui/placeholder-tag"
 import { cn } from "@/lib/utils"
 
-/* Section title block: h2, optional lead, optional placeholder marker. */
+/* Section title block: optional eyebrow, h2, optional lead, optional placeholder marker. */
 export function SectionHeading({
   id,
+  eyebrow,
   heading,
   lead,
+  align = "left",
   placeholder,
   placeholderLabel,
   className,
 }: {
   id: string
+  eyebrow?: string
   heading: string
   lead?: string
+  align?: "left" | "center"
   placeholder?: boolean
   placeholderLabel: string
   className?: string
 }) {
   return (
-    <div className={cn("flex flex-col gap-4", className)}>
+    <div
+      className={cn(
+        "flex flex-col gap-3.5",
+        align === "center" && "items-center text-center",
+        className
+      )}
+    >
       <PlaceholderTag show={placeholder}>{placeholderLabel}</PlaceholderTag>
+      {eyebrow ? <p className="type-label text-primary">{eyebrow}</p> : null}
       <h2 id={id} className="type-h2">
         {heading}
       </h2>

@@ -13,7 +13,7 @@ export function Wordmark({
     <Link
       href="/"
       className={cn(
-        "type-h4 font-semibold tracking-[-0.01em] whitespace-nowrap text-foreground [font-stretch:118%]",
+        "type-h4 font-semibold tracking-[-0.01em] whitespace-nowrap text-foreground",
         className
       )}
     >
