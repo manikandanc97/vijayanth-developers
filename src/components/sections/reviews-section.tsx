@@ -4,6 +4,7 @@ import {
   ReviewsCarousel,
 } from "@/components/sections/reviews-carousel";
 import type { ReviewsSection as ReviewsContent } from "@/types/content";
+import { revealIndex } from "@/lib/motion";
 
 export function ReviewsSection({
   content,
@@ -42,7 +43,7 @@ export function ReviewsSection({
         <div className="mx-auto w-full max-w-[1152px]">
           {/* Two-column header: eyebrow/heading/lead on left, Google Rating Summary card on right */}
           <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">
-            <div className="flex max-w-xl flex-col gap-3">
+            <div data-reveal="" className="flex max-w-xl flex-col gap-3">
               <div className="flex flex-wrap items-center gap-2">
                 <p className="type-label text-muted-foreground">
                   {content.eyebrow}
@@ -62,7 +63,11 @@ export function ReviewsSection({
             </div>
 
             {/* Compact Google Rating Summary card */}
-            <div className="flex items-center gap-3.5 rounded-card border border-border bg-surface-raised px-5 py-3.5 shadow-xs">
+            <div
+              data-reveal=""
+              style={revealIndex(1)}
+              className="flex items-center gap-3.5 rounded-card border border-border bg-surface-raised px-5 py-3.5 shadow-xs"
+            >
               <span
                 aria-hidden="true"
                 className="inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-border/70 bg-secondary/70"

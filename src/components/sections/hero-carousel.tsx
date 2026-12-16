@@ -3,12 +3,13 @@
 import * as React from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react"
+import { ArrowRight, ChevronLeft, ChevronRight, Send } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { PlaceholderTag } from "@/components/ui/placeholder-tag"
 import { cn } from "@/lib/utils"
 import type { HeroSection as HeroContent } from "@/types/content"
+import { revealIndex } from "@/lib/motion"
 
 const AUTOPLAY_INTERVAL_MS = 6500
 const SWIPE_THRESHOLD_PX = 48
@@ -29,7 +30,6 @@ export function HeroCarousel({
 
   const [activeIndex, setActiveIndex] = React.useState(0)
   const [visitedSlides, setVisitedSlides] = React.useState<Set<number>>(() => new Set([0]))
-  const [isPaused, setIsPaused] = React.useState(false)
   const [isInteracting, setIsInteracting] = React.useState(false)
   const [prefersReducedMotion, setPrefersReducedMotion] = React.useState(false)
   const [announcement, setAnnouncement] = React.useState("")
@@ -74,7 +74,7 @@ export function HeroCarousel({
   }, [activeIndex, goToSlide])
 
   React.useEffect(() => {
-    if (slideCount <= 1 || isPaused || isInteracting || prefersReducedMotion) {
+    if (slideCount <= 1 || isInteracting || prefersReducedMotion) {
       return
     }
 
@@ -92,7 +92,7 @@ export function HeroCarousel({
     }, AUTOPLAY_INTERVAL_MS)
 
     return () => window.clearInterval(timer)
-  }, [slideCount, isPaused, isInteracting, prefersReducedMotion])
+  }, [slideCount, isInteracting, prefersReducedMotion])
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLElement>) => {
     if (event.key === "ArrowLeft") {
@@ -180,9 +180,16 @@ export function HeroCarousel({
           )
         })}
 
-        {/* Directional dark overlay for left-aligned text readability while keeping imagery bright */}
-        <div className="absolute inset-0 bg-gradient-to-r from-foreground/88 via-foreground/55 to-foreground/15" />
-        <div className="absolute inset-0 bg-gradient-to-t from-foreground/82 via-foreground/15 to-transparent" />
+        {/* Top scrim for transparent navbar legibility + rich left-side forest-green gradient fading into bright imagery */}
+        <div className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-(--forest-950)/75 via-(--forest-950)/25 to-transparent" />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(90deg, rgb(15 28 20 / 0.96) 0%, rgb(15 28 20 / 0.92) 24%, rgb(15 28 20 / 0.68) 42%, rgb(15 28 20 / 0.2) 58%, transparent 72%)",
+          }}
+        />
+        <div className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-(--forest-950)/55 via-(--forest-950)/15 to-transparent" />
       </div>
 
       {/* Screen-reader live region for slide changes */}
@@ -190,15 +197,15 @@ export function HeroCarousel({
         {announcement}
       </p>
 
-      <div className="page-container relative z-10 flex min-h-[600px] flex-col justify-between py-10 sm:py-12 lg:min-h-[700px] lg:py-16">
+      <div className="page-container relative z-10 flex min-h-[100svh] flex-col justify-between pt-24 pb-8 sm:pt-28 sm:pb-10 lg:pt-32 lg:pb-12">
         {/* Left-aligned editorial content */}
         <div
           role="group"
           aria-roledescription="slide"
           aria-label={`${activeIndex + 1} of ${slideCount}`}
-          className="my-auto max-w-2xl pt-2 pb-8 lg:pt-6 lg:pb-10"
+          className="my-auto max-w-2xl py-6 lg:py-8"
         >
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="motion-hero-rise flex flex-wrap items-center gap-3">
             <span className="type-label text-secondary">
               {activeSlide.eyebrow}
             </span>
@@ -215,24 +222,30 @@ export function HeroCarousel({
             </PlaceholderTag>
           </div>
 
-          <h1 className="type-display mt-4 text-white">
+          <h1 className="motion-hero-title type-display mt-4 min-h-[2.15em] text-white">
             {activeSlide.headlineLead}{" "}
             <span className="font-normal italic text-secondary">
               {activeSlide.headlineAccent}
             </span>
           </h1>
 
-          <p className="type-lead mt-5 max-w-xl text-primary-foreground/90">
+          <p
+            className="motion-hero-rise type-lead mt-5 min-h-[4.8em] max-w-xl text-primary-foreground/90"
+            style={revealIndex(1)}
+          >
             {activeSlide.description}
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-4">
+          <div
+            className="motion-hero-rise mt-8 flex flex-wrap items-center gap-4"
+            style={revealIndex(2)}
+          >
             <Link
               href={activeSlide.primaryAction.href}
               className={buttonVariants({
-                variant: "electric",
+                variant: "default",
                 size: "default",
-                className: "px-6",
+                className: "border-primary-foreground/20 px-6",
               })}
             >
               {activeSlide.primaryAction.label}
@@ -241,20 +254,27 @@ export function HeroCarousel({
             <Link
               href={activeSlide.secondaryAction.href}
               className={buttonVariants({
-                variant: "outline",
+                variant: "inverse-outline",
                 size: "default",
-                className:
-                  "border-primary-foreground/45 bg-foreground/25 px-6 text-white backdrop-blur-xs hover:border-white hover:bg-white/15 hover:text-white",
+                className: "bg-foreground/35 px-6 backdrop-blur-xs",
               })}
             >
               {activeSlide.secondaryAction.label}
+              {activeSlide.secondaryAction.href === "/#contact" ? (
+                <Send aria-hidden data-icon="inline-end" />
+              ) : (
+                <ArrowRight aria-hidden data-icon="inline-end" />
+              )}
             </Link>
           </div>
         </div>
 
         {/* Bottom bar: controls & counter (left) + thumbnails (right) */}
-        <div className="flex flex-col gap-5 pt-4 sm:flex-row sm:items-end sm:justify-between">
-          {/* Bottom-left: prev/next arrows, counter, pause/resume */}
+        <div
+          className="motion-hero-rise flex flex-col gap-5 pt-4 sm:flex-row sm:items-end sm:justify-between"
+          style={revealIndex(4)}
+        >
+          {/* Bottom-left: prev/next arrows, counter */}
           <div className="flex flex-wrap items-center gap-3">
             <div className="flex items-center gap-2">
               <Button
@@ -263,7 +283,7 @@ export function HeroCarousel({
                 size="icon"
                 onClick={handlePrevious}
                 aria-label="Previous slide"
-                className="border-primary-foreground/40 bg-foreground/40 text-white backdrop-blur-xs hover:border-white hover:bg-white/20 hover:text-white"
+                className="border-white/35 bg-foreground/35 text-white backdrop-blur-md hover:border-white hover:bg-white/20 hover:text-white"
               >
                 <ChevronLeft aria-hidden />
               </Button>
@@ -273,7 +293,7 @@ export function HeroCarousel({
                 size="icon"
                 onClick={handleNext}
                 aria-label="Next slide"
-                className="border-primary-foreground/40 bg-foreground/40 text-white backdrop-blur-xs hover:border-white hover:bg-white/20 hover:text-white"
+                className="border-white/35 bg-foreground/35 text-white backdrop-blur-md hover:border-white hover:bg-white/20 hover:text-white"
               >
                 <ChevronRight aria-hidden />
               </Button>
@@ -291,20 +311,6 @@ export function HeroCarousel({
                 {formatSlideNumber(slideCount - 1)}
               </span>
             </div>
-
-            {!prefersReducedMotion && slideCount > 1 ? (
-              <Button
-                type="button"
-                variant="outline"
-                size="icon"
-                onClick={() => setIsPaused((prev) => !prev)}
-                aria-label={isPaused ? "Resume slideshow" : "Pause slideshow"}
-                aria-pressed={isPaused}
-                className="border-primary-foreground/35 bg-foreground/40 text-white backdrop-blur-xs hover:border-white hover:bg-white/20 hover:text-white"
-              >
-                {isPaused ? <Play aria-hidden /> : <Pause aria-hidden />}
-              </Button>
-            ) : null}
           </div>
 
           {/* Bottom-right: three image thumbnails */}
@@ -325,8 +331,8 @@ export function HeroCarousel({
                   className={cn(
                     "relative h-12 w-20 shrink-0 cursor-pointer overflow-hidden rounded-image transition-[opacity,border-color,transform] duration-(--duration-fast) ease-(--ease-standard) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:h-14 sm:w-24",
                     isActive
-                      ? "border-2 border-white opacity-100 ring-2 ring-electric ring-offset-2 ring-offset-foreground"
-                      : "border border-primary-foreground/35 opacity-65 hover:border-white/80 hover:opacity-95"
+                      ? "border-2 border-secondary opacity-100"
+                      : "border border-primary-foreground/35 opacity-65 hover:border-secondary/80 hover:opacity-95"
                   )}
                 >
                   <Image

@@ -4,6 +4,7 @@ import { ProjectsDeck } from "@/components/sections/projects-deck"
 import { buttonVariants } from "@/components/ui/button"
 import { PlaceholderTag } from "@/components/ui/placeholder-tag"
 import type { ProjectItem, ProjectsSection } from "@/types/content"
+import { revealIndex } from "@/lib/motion"
 
 export function FeaturedProjectsSection({
   content,
@@ -20,18 +21,18 @@ export function FeaturedProjectsSection({
     <section
       id={content.anchorId}
       aria-labelledby={`${content.anchorId}-heading`}
-      className="scroll-mt-24 bg-secondary py-section"
+      className="scroll-mt-24 overflow-x-clip bg-secondary py-section"
     >
       <div className="page-container grid grid-cols-1 items-center gap-10 lg:grid-cols-[45fr_55fr] lg:gap-12 xl:gap-16">
         {/* Left column: eyebrow, balanced 2-line heading, description, locations, CTA */}
-        <div className="flex flex-col items-start gap-5">
+        <div data-reveal="" className="flex flex-col items-start gap-5">
           <PlaceholderTag show={Boolean(content.placeholder)}>
             {placeholderLabel}
           </PlaceholderTag>
           <p className="type-label text-primary">{content.eyebrow}</p>
           <h2
             id={`${content.anchorId}-heading`}
-            className="type-h1 max-w-[13ch] text-foreground"
+            className="type-h1 max-w-[17ch] text-foreground"
           >
             {content.heading}
           </h2>
@@ -56,7 +57,7 @@ export function FeaturedProjectsSection({
             <Link
               href={content.action.href}
               className={buttonVariants({
-                variant: "electric",
+                variant: "default",
                 size: "default",
                 className: "px-6",
               })}
@@ -68,6 +69,7 @@ export function FeaturedProjectsSection({
         </div>
 
         {/* Right column: ~520px foreground stacked-card deck */}
+        <div data-reveal="" style={revealIndex(1)} className="min-w-0">
         <ProjectsDeck
           projects={projects}
           ariaLabel={content.ariaLabel}
@@ -76,6 +78,7 @@ export function FeaturedProjectsSection({
           defaultActionLabel={content.defaultActionLabel}
           placeholderLabel={placeholderLabel}
         />
+        </div>
       </div>
     </section>
   )

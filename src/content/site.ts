@@ -130,8 +130,8 @@ export const mockSiteContent: SiteContent = {
           primaryAction: { label: "Explore Projects", href: "/#projects" },
           secondaryAction: { label: "Enquire Now", href: "/#contact" },
           image: {
-            src: "/images/stitch/hero-plotted-development-avenue.webp",
-            alt: "Illustrative visual of a tree-lined residential plotted development avenue with paved internal roads and greenery",
+            src: "/images/banner/Golden Hour Villas by the Mountains-1.png",
+            alt: "Golden hour view of residential villas and landscaped avenues nestled by the mountains",
             width: 1376,
             height: 768,
           },
@@ -143,12 +143,12 @@ export const mockSiteContent: SiteContent = {
           headlineLead: "Well-demarcated",
           headlineAccent: "plotted communities.",
           description:
-            "Organized residential plots with paved avenues, street lighting, and foundational site infrastructure designed for long-term family living.",
+            "Organized residential plots with paved internal avenues, street lighting, and foundational site infrastructure designed for long-term family living.",
           primaryAction: { label: "View Developments", href: "/#projects" },
           secondaryAction: { label: "Our Services", href: "/#services" },
           image: {
-            src: "/images/stitch/plotted-layout-demarcated-plots.webp",
-            alt: "Illustrative visual of a planned residential layout showing demarcated plots, boundary markers, and asphalt roads",
+            src: "/images/banner/Golden Hour Mountain Development-2.png",
+            alt: "Golden hour view of a planned residential plotted development with paved avenues and mountain backdrop",
             width: 1376,
             height: 768,
           },
@@ -160,12 +160,12 @@ export const mockSiteContent: SiteContent = {
           headlineLead: "Future-ready homes",
           headlineAccent: "for Chennai.",
           description:
-            "Extending our commitment to quality and transparency into contemporary residential apartment concepts planned for Chennai.",
+            "Extending our commitment to quality, clear documentation, and lasting design into contemporary residential apartment concepts planned for Chennai.",
           primaryAction: { label: "Explore Services", href: "/#services" },
           secondaryAction: { label: "Get in Touch", href: "/#contact" },
           image: {
-            src: "/images/stitch/chennai-residential-apartments-concept.webp",
-            alt: "Conceptual architectural visual of a contemporary multi-storey residential apartment building with landscaped balconies",
+            src: "/images/banner/Golden Hour Modern Clubhouse-3.png",
+            alt: "Golden hour architectural visual of a modern residential clubhouse and landscaped living spaces",
             width: 1376,
             height: 768,
           },

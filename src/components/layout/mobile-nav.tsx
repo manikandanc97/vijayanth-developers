@@ -4,6 +4,7 @@ import Link from "next/link"
 import { Mail, Menu, Phone, Send, X } from "lucide-react"
 import { useEffect, useId, useRef, useState } from "react"
 import { Button, buttonVariants } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
 import type { ActionLink, NavItem } from "@/types/content"
 
 /*
@@ -18,6 +19,7 @@ export function MobileNav({
   email,
   contactVerified = false,
   regionLabel,
+  transparent = false,
 }: {
   items: NavItem[]
   action: ActionLink
@@ -25,6 +27,7 @@ export function MobileNav({
   email: string
   contactVerified?: boolean
   regionLabel?: string
+  transparent?: boolean
 }) {
   const [open, setOpen] = useState(false)
   const panelId = useId()
@@ -61,7 +64,12 @@ export function MobileNav({
         aria-controls={panelId}
         aria-label={open ? "Close navigation menu" : "Open navigation menu"}
         onClick={() => setOpen((value) => !value)}
-        className="rounded-lg border-border bg-background text-foreground hover:border-primary hover:bg-background hover:text-primary"
+        className={cn(
+          "rounded-lg transition-colors duration-(--duration-fast)",
+          transparent && !open
+            ? "border-secondary/60 bg-foreground/55 text-primary-foreground backdrop-blur-xs hover:border-secondary hover:bg-foreground/75 hover:text-primary-foreground"
+            : "border-primary bg-background text-primary hover:border-primary-hover hover:bg-accent hover:text-primary-hover"
+        )}
       >
         {open ? <X aria-hidden /> : <Menu aria-hidden />}
       </Button>
@@ -90,7 +98,7 @@ export function MobileNav({
             href={action.href}
             onClick={() => setOpen(false)}
             className={buttonVariants({
-              variant: "electric",
+              variant: "default",
               size: "default",
               className: "w-full sm:hidden",
             })}

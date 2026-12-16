@@ -3,6 +3,7 @@ import { ImageIcon } from "lucide-react"
 import { SectionHeading } from "@/components/sections/section-heading"
 import { Badge } from "@/components/ui/badge"
 import type { ProcessSection as ProcessContent } from "@/types/content"
+import { revealIndex } from "@/lib/motion"
 
 export function ProcessSection({ content }: { content: ProcessContent }) {
   if (content.steps.length === 0) return null
@@ -29,7 +30,10 @@ export function ProcessSection({ content }: { content: ProcessContent }) {
           />
 
           {content.image ? (
-            <div className="relative aspect-video w-full overflow-hidden rounded-image border border-border bg-surface-raised">
+            <div
+              data-reveal="media"
+              className="relative aspect-video w-full overflow-hidden rounded-image border border-border bg-surface-raised"
+            >
               {hasRenderableImage ? (
                 <>
                   <Image
@@ -74,19 +78,23 @@ export function ProcessSection({ content }: { content: ProcessContent }) {
         </div>
 
         {/* Bottom 4-column horizontal timeline (desktop) / vertical timeline (mobile) */}
-        <ol className="grid grid-cols-1 lg:grid-flow-col lg:auto-cols-fr lg:gap-x-8">
+        {/* Sequential reveal: each step rises 100ms after the previous; its connector draws in after it. */}
+        <ol className="grid grid-cols-1 [--motion-stagger:100ms] lg:grid-flow-col lg:auto-cols-fr lg:gap-x-8">
           {content.steps.map((step, index) => {
             const isLast = index === content.steps.length - 1
 
             return (
               <li
                 key={step.id}
+                data-reveal=""
+                style={revealIndex(index)}
                 className="relative flex gap-5 pb-8 last:pb-0 lg:flex-col lg:gap-0 lg:pb-0"
               >
                 {/* Mobile vertical connector line */}
                 {!isLast ? (
                   <span
                     aria-hidden="true"
+                    data-reveal="line-y"
                     className="absolute top-13 bottom-1 left-[23px] w-px bg-border-strong/45 lg:hidden"
                   />
                 ) : null}
@@ -103,6 +111,7 @@ export function ProcessSection({ content }: { content: ProcessContent }) {
                   {!isLast ? (
                     <span
                       aria-hidden="true"
+                      data-reveal="line-x"
                       className="hidden h-px flex-1 bg-border-strong/45 lg:block lg:-mr-8"
                     />
                   ) : null}

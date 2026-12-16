@@ -4,6 +4,7 @@ import { Clock, Mail, MapPin, Phone } from "lucide-react"
 import { CopyrightYear } from "@/components/layout/copyright-year"
 import { SocialIcon } from "@/components/layout/social-icon"
 import type { SiteSettings } from "@/types/content"
+import { revealIndex } from "@/lib/motion"
 
 const FOOTER_LINK_CLASS =
   "inline-flex min-h-9 w-fit items-center rounded-sm type-footer text-primary-foreground/90 transition-colors duration-(--duration-fast) ease-(--ease-standard) hover:text-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
@@ -21,7 +22,10 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
       <div className="page-container">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
           {/* Column 1: Brand Logo, Introduction & Social Links */}
-          <div className="flex flex-col items-start gap-5 md:col-span-2 lg:col-span-4 lg:pr-6">
+          <div
+            data-reveal=""
+            className="flex flex-col items-start gap-5 md:col-span-2 lg:col-span-4 lg:pr-6"
+          >
             <Link
               href="/"
               aria-label={`${settings.brandName} Home`}
@@ -85,6 +89,8 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
           {/* Column 2: Quick Links */}
           <nav
             aria-labelledby="footer-quick-links-heading"
+            data-reveal=""
+            style={revealIndex(1)}
             className="lg:col-span-2"
           >
             <h2
@@ -107,6 +113,8 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
           {/* Column 3: Our Developments */}
           <nav
             aria-labelledby="footer-developments-heading"
+            data-reveal=""
+            style={revealIndex(2)}
             className="lg:col-span-3"
           >
             <h2
@@ -127,7 +135,7 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
           </nav>
 
           {/* Column 4: Contact Us */}
-          <div className="md:col-span-2 lg:col-span-3">
+          <div data-reveal="" style={revealIndex(3)} className="md:col-span-2 lg:col-span-3">
             <h2 className="font-sans type-label text-secondary">
               {footer.contactHeading}
             </h2>
@@ -198,7 +206,7 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
         </div>
 
         {/* Bottom Divider & Copyright Bar */}
-        <div className="mt-12 flex flex-col gap-3 border-t border-outline-forest pt-6 type-footer text-secondary/85 sm:flex-row sm:items-center sm:justify-between">
+        <div data-reveal="" style={revealIndex(1)} className="mt-12 flex flex-col gap-3 border-t border-outline-forest pt-6 type-footer text-secondary/85 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-none">
             &copy; <CopyrightYear /> {footer.copyrightName}. All rights reserved.
           </p>

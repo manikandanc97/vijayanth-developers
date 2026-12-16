@@ -153,7 +153,7 @@ export function ReviewsCarousel({
         })}
       </div>
 
-      {/* Bottom controls: circular prev/next on left, purple View Google Reviews CTA on right */}
+      {/* Bottom controls: circular prev/next on left, Forest Green View Google Reviews CTA on right */}
       <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <Button
@@ -187,7 +187,7 @@ export function ReviewsCarousel({
             href={verifiedSourceUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className={buttonVariants({ variant: "electric" })}
+            className={buttonVariants({ variant: "default" })}
           >
             {actionLabel}
             <ArrowUpRight aria-hidden data-icon="inline-end" />
@@ -195,7 +195,7 @@ export function ReviewsCarousel({
         ) : (
           <Button
             type="button"
-            variant="electric"
+            variant="default"
             disabled
             aria-disabled="true"
             title="Available once Google Business Profile is connected"

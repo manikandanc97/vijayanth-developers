@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { RevealObserver } from "@/components/motion/reveal-observer";
 import { ContactSection } from "@/components/sections/contact-section";
 import { FeaturedProjectsSection } from "@/components/sections/featured-projects-section";
 import { GallerySection } from "@/components/sections/gallery-section";
@@ -83,6 +84,8 @@ export default async function Home() {
         <ContactSection content={home.contact} settings={settings} />
       </main>
       <SiteFooter settings={settings} />
+      {/* Last in the tree: its effect runs only after every section above has hydrated. */}
+      <RevealObserver />
     </>
   );
 }

@@ -23,7 +23,10 @@ export function ContactSection({
       className="scroll-mt-24 bg-background py-section"
     >
       <div className="page-container">
-        <div className="relative flex min-h-[240px] items-center overflow-hidden rounded-card border border-outline-forest/30 bg-foreground lg:min-h-[260px]">
+        <div
+          data-reveal=""
+          className="relative flex min-h-[240px] items-center overflow-hidden rounded-card border border-outline-forest/30 bg-foreground lg:min-h-[260px]"
+        >
           {content.image ? (
             <Image
               src={content.image.src}
@@ -78,7 +81,7 @@ export function ContactSection({
             <div className="flex shrink-0 flex-wrap items-center gap-3">
               <a
                 href={content.primaryAction.href}
-                className={buttonVariants({ variant: "electric", size: "lg" })}
+                className={buttonVariants({ variant: "inverse", size: "lg" })}
               >
                 {content.primaryAction.label}
                 <ArrowUpRight aria-hidden data-icon="inline-end" />
@@ -88,10 +91,9 @@ export function ContactSection({
                 <a
                   href={phoneHref}
                   className={buttonVariants({
-                    variant: "outline",
+                    variant: "inverse-outline",
                     size: "lg",
-                    className:
-                      "border-primary-foreground/40 bg-foreground/25 text-primary-foreground hover:border-primary-foreground hover:bg-primary-foreground/15 hover:text-primary-foreground",
+                    className: "backdrop-blur-xs",
                   })}
                 >
                   <Phone aria-hidden data-icon="inline-start" />
@@ -101,10 +103,9 @@ export function ContactSection({
                 <Link
                   href="/#footer"
                   className={buttonVariants({
-                    variant: "outline",
+                    variant: "inverse-outline",
                     size: "lg",
-                    className:
-                      "border-primary-foreground/40 bg-foreground/25 text-primary-foreground hover:border-primary-foreground hover:bg-primary-foreground/15 hover:text-primary-foreground",
+                    className: "backdrop-blur-xs",
                   })}
                 >
                   <Phone aria-hidden data-icon="inline-start" />

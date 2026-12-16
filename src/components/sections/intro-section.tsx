@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge"
 import { TextLink } from "@/components/ui/text-link"
 import { cn } from "@/lib/utils"
 import type { AboutValueIcon, IntroSection as IntroContent } from "@/types/content"
+import { revealIndex } from "@/lib/motion"
 
 const VALUE_ICONS: Record<AboutValueIcon, typeof LayoutGrid> = {
   land: LayoutGrid,
@@ -40,9 +41,13 @@ export function IntroSection({
             heading={content.heading}
             placeholder={Boolean(content.placeholder)}
             placeholderLabel={placeholderLabel}
-            className="lg:col-span-7 [&>h2]:type-h1 [&>p]:text-muted-foreground"
+            className="lg:col-span-7 [&>h2]:type-h1 [&>h2]:max-w-[18ch] [&>p]:text-muted-foreground"
           />
-          <div className="flex flex-col items-start gap-2.5 lg:col-span-5 lg:pb-1">
+          <div
+            data-reveal=""
+            style={revealIndex(1)}
+            className="flex flex-col items-start gap-2.5 lg:col-span-5 lg:pb-1"
+          >
             <p className="type-body max-w-none text-muted-foreground">
               {content.description}
             </p>
@@ -58,7 +63,10 @@ export function IntroSection({
 
         {/* 75:25 landscape visual + Forest Green vision card (equal 400px height on desktop) */}
         <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
-          <div className="relative aspect-[16/10] overflow-hidden rounded-image bg-secondary lg:col-span-9 lg:aspect-auto lg:h-[400px]">
+          <div
+            data-reveal="media"
+            className="relative aspect-[16/10] overflow-hidden rounded-image bg-secondary lg:col-span-9 lg:aspect-auto lg:h-[400px]"
+          >
             <Image
               src={content.image.src}
               alt={content.image.alt}
@@ -77,7 +85,11 @@ export function IntroSection({
             ) : null}
           </div>
 
-          <div className="relative flex flex-col justify-between gap-6 overflow-hidden rounded-card bg-primary p-6 text-primary-foreground lg:col-span-3 lg:h-[400px]">
+          <div
+            data-reveal=""
+            style={revealIndex(1)}
+            className="relative flex flex-col justify-between gap-6 overflow-hidden rounded-card bg-primary p-6 text-primary-foreground lg:col-span-3 lg:h-[400px]"
+          >
             {/* Subtle architectural line-art watermark */}
             <svg
               className="pointer-events-none absolute -top-6 -right-10 h-[220px] w-[220px] text-secondary/10"
@@ -127,6 +139,8 @@ export function IntroSection({
             return (
               <div
                 key={value.id}
+                data-reveal=""
+                style={revealIndex(index)}
                 className={cn("flex items-center justify-start", alignment)}
               >
                 <div className="inline-flex items-center gap-3">

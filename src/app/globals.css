@@ -33,9 +33,9 @@
   --sand-500: #8e8270; /* control border (3.5:1 on sand-50) */
   --sand-700: #414843; /* muted text (8.7:1 on sand-50, 7.5:1 on sand-200) */
 
-  --electric-700: #5600ca; /* accent hover */
-  --electric-600: #6a2be0; /* Electric Purple — primary CTA & focus ring */
-  --electric-300: #b39dff; /* accent on forest surfaces */
+  --electric-700: #5600ca; /* restrained accent hover */
+  --electric-600: #6a2be0; /* Electric Purple — restrained accent & focus ring */
+  --electric-300: #b39dff; /* restrained accent on forest surfaces */
   --electric-100: #ece6ff;
 
   --danger-600: #b3261e;
@@ -69,7 +69,7 @@
   --accent: var(--sand-200);
   --accent-foreground: var(--forest-900);
 
-  /* Brand accent. Use sparingly: focus, active state, one emphasis action per view. */
+  /* Restrained brand accent. Use sparingly: focus ring, subtle highlights. */
   --electric: var(--electric-600);
   --electric-hover: var(--electric-700);
   --electric-foreground: #ffffff;
@@ -86,7 +86,7 @@
   --ring: var(--electric-600);
 
   --link: var(--forest-800);
-  --link-hover: var(--electric-700);
+  --link-hover: var(--forest-700);
 
   --chart-1: var(--forest-800);
   --chart-2: var(--electric-600);
@@ -123,9 +123,9 @@
   --popover: var(--forest-800);
   --popover-foreground: var(--sand-100);
 
-  --primary: var(--sand-100);
-  --primary-hover: #ffffff;
-  --primary-foreground: var(--forest-900);
+  --primary: var(--sand-200);
+  --primary-hover: var(--sand-50);
+  --primary-foreground: var(--forest-800);
 
   --secondary: var(--forest-700);
   --secondary-hover: var(--forest-600);
@@ -147,13 +147,13 @@
 
   --border: rgb(241 234 220 / 0.14);
   --border-strong: rgb(241 234 220 / 0.42);
-  --outline-forest: rgb(241 234 220 / 0.42);
+  --outline-forest: var(--sand-200);
   --sand-tint: var(--forest-800);
   --input: rgb(241 234 220 / 0.42);
   --ring: var(--electric-300);
 
   --link: var(--sand-100);
-  --link-hover: var(--electric-300);
+  --link-hover: var(--sand-50);
 
   --sidebar: var(--forest-950);
   --sidebar-foreground: var(--sand-100);
@@ -264,6 +264,7 @@
   --duration-fast: 180ms;
   --duration-base: 240ms;
   --duration-slow: 500ms;
+  /* Section reveal tokens live in the "Motion system" block below (plain :root, always emitted). */
 
   /* Breakpoints (Tailwind defaults, restated for documentation). */
   --breakpoint-sm: 40rem;
@@ -287,7 +288,7 @@
 }
 @utility type-h1 {
   font-family: var(--font-heading);
-  font-size: clamp(2.125rem, 1.45rem + 2.55vw, 3.5rem);
+  font-size: clamp(1.875rem, 1.35rem + 2.15vw, 3rem);
   font-weight: 600;
   line-height: 1.1;
   letter-spacing: -0.02em;
@@ -435,6 +436,7 @@
     @apply font-sans;
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
+    scroll-padding-top: 5.5rem;
     scrollbar-width: thin;
     scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
   }
@@ -526,5 +528,124 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Motion system ----------
+ * One set of timing tokens for every entrance on the site:
+ *   micro-interactions  --duration-fast / --duration-base (180–240ms)
+ *   reveals             --duration-reveal (600ms), --duration-reveal-media (650ms)
+ *   stagger             --motion-stagger (80ms; timeline 100ms, gallery 60ms)
+ *   distance            --motion-distance (16px; 12px on small screens)
+ *
+ * Scroll reveals: mark an element with `data-reveal` ("", "media", "line-x", "line-y"),
+ * optionally `style={{ "--reveal-index": n }}` for stagger. <RevealObserver /> sets
+ * `data-revealed` once, when the element first enters the viewport.
+ *
+ * Progressive enhancement: elements are only hidden while <html> has `.motion-armed`,
+ * which an inline head script adds (skipped for reduced motion) and removes again if
+ * the observer has not started within 4s. Without JS everything stays visible.
+ * Reveals use `animation-fill-mode: backwards`, so after they finish the element
+ * returns to its own styles and hover transforms/transitions are never overridden.
+ */
+:root {
+  --duration-reveal: 600ms;
+  --duration-reveal-media: 650ms;
+  --motion-stagger: 80ms;
+  --motion-distance: 16px;
+}
+@media (max-width: 47.99rem) {
+  :root {
+    --duration-reveal: 500ms;
+    --duration-reveal-media: 550ms;
+    --motion-stagger: 60ms;
+    --motion-distance: 12px;
+  }
+}
+
+@keyframes motion-rise {
+  from {
+    opacity: 0;
+    translate: 0 var(--motion-distance);
+  }
+}
+@keyframes motion-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes motion-settle {
+  from {
+    scale: 1.04;
+  }
+}
+@keyframes motion-draw-x {
+  from {
+    scale: 0 1;
+  }
+}
+@keyframes motion-draw-y {
+  from {
+    scale: 1 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Hidden state, only while armed and not yet revealed. */
+  .motion-armed [data-reveal]:not([data-revealed]) {
+    opacity: 0;
+    translate: 0 var(--motion-distance);
+  }
+  .motion-armed [data-reveal="media"]:not([data-revealed]) {
+    translate: none;
+  }
+  .motion-armed [data-reveal="line-x"]:not([data-revealed]) {
+    opacity: 1;
+    translate: none;
+    scale: 0 1;
+  }
+  .motion-armed [data-reveal="line-y"]:not([data-revealed]) {
+    opacity: 1;
+    translate: none;
+    scale: 1 0;
+  }
+
+  [data-reveal][data-revealed] {
+    animation: motion-rise var(--duration-reveal) var(--ease-reveal) backwards;
+    animation-delay: calc(var(--reveal-index, 0) * var(--motion-stagger));
+  }
+  [data-reveal="media"][data-revealed] {
+    animation-name: motion-fade;
+    animation-duration: var(--duration-reveal-media);
+  }
+  /* The image inside a media reveal settles from a slight zoom (scale, not transform). */
+  [data-reveal="media"][data-revealed] :where(img) {
+    animation: motion-settle calc(var(--duration-reveal-media) * 1.6) var(--ease-reveal) backwards;
+    animation-delay: inherit;
+  }
+  [data-reveal="line-x"][data-revealed] {
+    transform-origin: left center;
+    animation-name: motion-draw-x;
+    animation-delay: calc(var(--reveal-index, 0) * var(--motion-stagger) + 120ms);
+  }
+  [data-reveal="line-y"][data-revealed] {
+    transform-origin: center top;
+    animation-name: motion-draw-y;
+    animation-delay: calc(var(--reveal-index, 0) * var(--motion-stagger) + 120ms);
+  }
+
+  /* Hero entrance: runs on first paint with no JS. The headline only moves (never
+   * transparent) so the largest text is painted immediately; supporting copy fades in. */
+  .motion-hero-rise {
+    animation: motion-rise var(--duration-reveal) var(--ease-reveal) backwards;
+    animation-delay: calc(var(--reveal-index, 0) * var(--motion-stagger));
+  }
+  .motion-hero-title {
+    animation: motion-hero-title var(--duration-reveal) var(--ease-reveal) backwards;
+  }
+  @keyframes motion-hero-title {
+    from {
+      translate: 0 var(--motion-distance);
+    }
   }
 }

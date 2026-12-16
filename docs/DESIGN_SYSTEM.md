@@ -9,7 +9,8 @@ Soft Architectural Luxury: warm Light Ivory and Sand Beige grounds, anchored by 
 
 - **Editorial hierarchy.** `Cormorant Garamond` headlines (including italic emphasis spans) set an architectural tone, balanced by `Inter` UI copy, uppercase tracked eyebrows (`12px`, `tracking-[0.1em]`), and tabular numerals.
 - **Restraint over decoration.** Photography of the built work and generous whitespace carry the visual weight.
-- **Electric Purple (`#6A2BE0`) as primary CTA & focus signal.** Used for high-intent primary CTAs (`variant="electric"`), focus outlines, and active states.
+- **Forest Green (`#1F4430`) as primary action color.** Primary buttons on light surfaces use Forest Green (`#1F4430`) with Light Ivory (`#FAF6EE`) text and Deep Forest Green (`#113724`) hover; primary buttons on dark surfaces (including the hero) use Sand Beige (`#EEE5D3`) with Forest Green text.
+- **Electric Purple (`#6A2BE0`) as restrained accent & focus indicator.** Reserved for accessible keyboard focus outlines (`outline-ring`) and subtle restrained accents (such as status badges or selection tint), not primary CTAs.
 - **Consistent architectural radii.** `12px` on buttons, inputs, and standard images; `16px` on cards; `24px` on hero media; `999px` pill radius on badges and circular icon buttons.
 
 ## 2. Color
@@ -31,9 +32,9 @@ Soft Architectural Luxury: warm Light Ivory and Sand Beige grounds, anchored by 
 | `--sand-300` | `#CEC6B4` | Hairline borders |
 | `--sand-500` | `#8E8270` | Control borders (meets 3:1) |
 | `--sand-700` | `#414843` | Muted secondary text |
-| `--electric-700` | `#5600CA` | Electric Purple hover, link hover |
-| `--electric-600` | `#6A2BE0` | **Electric Purple** — primary CTA, accent, focus ring |
-| `--electric-300` | `#B39DFF` | Accent on forest surfaces |
+| `--electric-700` | `#5600CA` | Restrained accent hover |
+| `--electric-600` | `#6A2BE0` | **Electric Purple** — restrained accent, accessible focus ring |
+| `--electric-300` | `#B39DFF` | Restrained accent & focus ring on forest surfaces |
 | `--electric-100` | `#ECE6FF` | Selection, subtle accent fill |
 | `--danger-600` | `#B3261E` | Errors |
 
@@ -44,19 +45,19 @@ Soft Architectural Luxury: warm Light Ivory and Sand Beige grounds, anchored by 
 | `bg-background` / `text-foreground` | sand-50 / forest-900 | forest-900 / sand-100 | Page |
 | `bg-surface-sunken` | sand-200 | forest-950 | Banded section, sunken card |
 | `bg-surface-raised`, `bg-card` | `#FFFDF9` | forest-800 | Cards, inputs, popovers |
-| `bg-primary` / `text-primary-foreground` | forest-800 / sand-50 | sand-100 / forest-900 | Primary forest action / band |
-| `hover:bg-primary-hover` | `#113724` | white | Primary hover |
+| `bg-primary` / `text-primary-foreground` | forest-800 / sand-50 | sand-200 / forest-800 | Primary action / forest band |
+| `hover:bg-primary-hover` | `#113724` | sand-50 | Primary hover |
 | `bg-secondary` | sand-200 | forest-700 | Low-emphasis action / band |
 | `text-muted-foreground` | `#414843` | `#A9B5AA` | Secondary text, metadata |
 | `bg-accent` | sand-200 | forest-700 | Hover/selected background (shadcn neutral surface) |
-| `bg-electric` / `text-electric` | `#6A2BE0` | `#B39DFF` | Brand primary CTA & accent |
-| `hover:bg-electric-hover` | `#5600CA` | `#C9BAFF` | Electric CTA hover |
+| `bg-electric` / `text-electric` | `#6A2BE0` | `#B39DFF` | Restrained brand accent (badges, highlights) |
+| `hover:bg-electric-hover` | `#5600CA` | `#C9BAFF` | Restrained accent hover |
 | `bg-electric-subtle` | electric-100 | purple 16% | Accent tint, selection |
 | `border-border` | `#CEC6B4` | sand 14% | Decorative hairlines |
-| `border-outline-forest` | `#416650` | sand 42% | Secondary outlined button borders |
+| `border-outline-forest` | `#416650` | sand-200 | Secondary outlined button borders |
 | `border-border-strong`, `border-input` | sand-500 | sand 42% | Control and input borders |
 | `outline-ring` | electric-600 | electric-300 | Focus |
-| `text-link` / `hover:text-link-hover` | forest-800 / `#5600CA` | sand-100 / electric-300 | Inline links |
+| `text-link` / `hover:text-link-hover` | forest-800 / `#113724` | sand-100 / sand-50 | Inline links |
 | `text-destructive` | danger-600 | `#FF9A8F` | Errors |
 
 > Note: shadcn's `accent` token remains the neutral hover background for outline/ghost controls; the Electric Purple brand accent is **`electric`**.
@@ -70,6 +71,7 @@ Soft Architectural Luxury: warm Light Ivory and Sand Beige grounds, anchored by 
 | sand-50 (`#FAF6EE`) on forest-800 (`#1F4430`) | 10.11 | AAA |
 | `#414843` on sand-50 (`#FAF6EE`) | ~8.7 | AAA |
 | `#414843` on sand-200 (`#EEE5D3`) | ~7.5 | AAA |
+| forest-800 (`#1F4430`) on sand-200 (`#EEE5D3`) | ~8.77 | AAA |
 | electric-600 (`#6A2BE0`) on sand-50 (`#FAF6EE`) | 6.42 | AA |
 | white on electric-600 (`#6A2BE0`) | 6.92 | AA |
 | `#416650` (`outline-forest`) on sand-50 (`#FAF6EE`) | ~6.3 | AA |
@@ -152,10 +154,12 @@ Both fonts are self-hosted by Next.js at build time with zero runtime external f
 
 | Variant | Use |
 | --- | --- |
-| `electric` | Primary Electric Purple CTA (`#6A2BE0` / hover `#5600CA`). |
-| `default` | Forest Green action (`#1F4430` / hover `#113724`). |
-| `outline` | Secondary outlined button (`border-outline-forest`). |
+| `default` | Primary action on light backgrounds: Forest Green (`#1F4430`), Light Ivory (`#FAF6EE`) text, Deep Forest Green (`#113724`) hover. |
+| `outline` | Secondary action on light backgrounds: Forest Green border and text. |
+| `inverse` | Primary action on dark backgrounds (hero, dark banners): Sand Beige (`#EEE5D3`) with Forest Green (`#1F4430`) text, Light Ivory hover. |
+| `inverse-outline` | Secondary action on dark backgrounds: transparent with Sand Beige (`#EEE5D3`) border and Light Ivory (`#FAF6EE`) text. |
 | `secondary` | Sand Beige low-emphasis action. |
+| `electric` | Restrained Electric Purple accent (`#6A2BE0` / hover `#5600CA`). |
 | `ghost` | Navigation toggles, icon actions. |
 | `destructive` | Irreversible admin actions only. |
 | `link` | Inline text action styled as a link. |
@@ -190,6 +194,8 @@ Variants: `default` (raised + border), `sunken` (sand band, no border), `elevate
 - **Focus**: Every focusable element shows a 2px `outline-ring` (Electric Purple) with 2px offset on `:focus-visible` (inputs use 0 offset).
 - **Motion tokens**: `--duration-fast` (`180ms`), `--duration-base` (`240ms`), `--duration-slow` (`500ms`); `--ease-standard` (`cubic-bezier(0.2, 0, 0, 1)`), `--ease-reveal` (`cubic-bezier(0.16, 1, 0.3, 1)`).
 - **Reduced motion**: `prefers-reduced-motion: reduce` collapses animations and transitions to `0.01ms` and disables smooth scrolling globally.
+- **Scroll reveals** (`globals.css` → "Motion system", `src/lib/motion.ts`, `src/components/motion/reveal-observer.tsx`): add `data-reveal` (`""` fade + rise, `"media"` fade + image settle, `"line-x"`/`"line-y"` connector draw) and optionally `style={revealIndex(n)}` for stagger. Tokens: `--duration-reveal` 600ms (500ms mobile), `--duration-reveal-media` 650ms, `--motion-stagger` 80ms (60ms mobile; override per group, e.g. `[--motion-stagger:100ms]`), `--motion-distance` 16px (12px mobile). Each element animates once. Content is hidden only while `<html>` has `.motion-armed` (head script; skipped for reduced motion, removed after 4s if the observer never starts), so no-JS and failed hydration stay fully visible. Reveals use `animation-fill-mode: backwards`, so they never override hover transforms.
+- **Hero entrance**: `.motion-hero-title` (headline moves only, never transparent, so LCP is not delayed) and `.motion-hero-rise` for supporting copy, CTAs, and controls; pure CSS on first paint.
 
 ## 8. Content separation
 

@@ -8,24 +8,30 @@ import { cn } from "@/lib/utils"
  * nesting a <button> inside an <a>.
  *
  * Variant roles (see docs/DESIGN_SYSTEM.md → Buttons):
- *   default     Forest Green, primary action.
- *   electric    Electric Purple, the single emphasis action in a view (e.g. "Book a site visit").
- *   outline     Secondary action next to a primary.
- *   secondary   Sand surface, low-emphasis action.
- *   ghost       Toolbar / icon actions.
- *   destructive Irreversible actions (admin only).
- *   link        Inline text action.
+ *   default         Forest Green, primary action on light backgrounds.
+ *   outline         Secondary action on light backgrounds (Forest Green border & text).
+ *   inverse         Primary action on dark backgrounds (Sand Beige with Forest Green text).
+ *   inverse-outline Secondary action on dark backgrounds (Sand Beige border, Light Ivory text).
+ *   secondary       Sand surface, low-emphasis action.
+ *   electric        Electric Purple, restrained accent only.
+ *   ghost           Toolbar / icon actions.
+ *   destructive     Irreversible actions (admin only).
+ *   link            Inline text action.
  */
 const buttonVariantsBase = cva(
-  "group/button inline-flex shrink-0 cursor-pointer items-center justify-center rounded-button border border-transparent bg-clip-padding font-sans font-medium whitespace-nowrap select-none transition-[color,background-color,border-color,box-shadow] duration-(--duration-fast) ease-(--ease-standard) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/button inline-flex shrink-0 cursor-pointer items-center justify-center rounded-button border border-transparent bg-clip-padding font-sans font-medium whitespace-nowrap select-none transition-[color,background-color,border-color,box-shadow] duration-(--duration-fast) ease-(--ease-standard) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:not-aria-[haspopup]:translate-y-px [&_[data-icon=inline-end]]:transition-transform [&_[data-icon=inline-end]]:duration-(--duration-base) [&_[data-icon=inline-end]]:ease-(--ease-standard) hover:[&_[data-icon=inline-end]]:translate-x-0.5 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
         default: "bg-primary text-primary-foreground hover:bg-primary-hover",
+        outline:
+          "border-primary bg-transparent text-primary hover:border-primary-hover hover:bg-accent hover:text-primary-hover aria-expanded:bg-accent",
+        inverse:
+          "bg-secondary text-primary hover:bg-background hover:text-primary-hover",
+        "inverse-outline":
+          "border-secondary bg-transparent text-primary-foreground hover:border-primary-foreground hover:bg-primary-foreground/15 hover:text-primary-foreground",
         electric:
           "bg-electric text-electric-foreground hover:bg-electric-hover",
-        outline:
-          "border-outline-forest bg-transparent text-foreground hover:border-foreground hover:bg-accent aria-expanded:bg-accent",
         secondary:
           "bg-secondary text-secondary-foreground hover:bg-secondary-hover aria-expanded:bg-secondary-hover",
         ghost:

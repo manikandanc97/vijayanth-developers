@@ -6,6 +6,7 @@ import type {
   WhyVijayanthIcon,
   WhyVijayanthSection as WhyVijayanthContent,
 } from "@/types/content"
+import { revealIndex } from "@/lib/motion"
 
 const FEATURE_ICONS: Record<WhyVijayanthIcon, typeof LayoutGrid> = {
   planning: LayoutGrid,
@@ -28,7 +29,7 @@ export function WhyVijayanthSection({
     >
       <div className="page-container grid grid-cols-1 items-center gap-8 lg:grid-cols-[45fr_55fr] lg:gap-14">
         {/* Left Column (45%): 4:5 Portrait Image + Floating Location Card */}
-        <div className="relative pb-5 sm:pr-4">
+        <div data-reveal="media" className="relative pb-5 sm:pr-4">
           <div className="relative aspect-[4/5] w-full overflow-hidden rounded-hero bg-secondary">
             <Image
               src={content.image.src}
@@ -60,7 +61,7 @@ export function WhyVijayanthSection({
 
         {/* Right Column (55%): Editorial Heading, Concise Intro & Vertical Features */}
         <div className="flex flex-col items-start gap-8">
-          <div className="flex flex-col items-start gap-3.5">
+          <div data-reveal="" className="flex flex-col items-start gap-3.5">
             <PlaceholderTag show={Boolean(content.placeholder)}>
               {placeholderLabel}
             </PlaceholderTag>
@@ -79,10 +80,15 @@ export function WhyVijayanthSection({
           </div>
 
           <ul className="flex w-full flex-col gap-6 pt-1">
-            {content.features.map((feature) => {
+            {content.features.map((feature, index) => {
               const Icon = FEATURE_ICONS[feature.icon]
               return (
-                <li key={feature.id} className="flex items-start gap-4">
+                <li
+                  key={feature.id}
+                  data-reveal=""
+                  style={revealIndex(index + 1)}
+                  className="flex items-start gap-4"
+                >
                   <span
                     className="inline-flex size-12 shrink-0 items-center justify-center rounded-full border border-border bg-secondary text-primary"
                     aria-hidden="true"

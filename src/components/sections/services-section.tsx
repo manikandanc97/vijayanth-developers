@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { SectionHeading } from "@/components/sections/section-heading";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
@@ -9,6 +10,7 @@ import type {
   ServiceItem,
   ServicesSection as ServicesContent,
 } from "@/types/content";
+import { revealIndex } from "@/lib/motion";
 
 function ServiceVisualBadge({ label }: { label?: string }) {
   if (!label) return null;
@@ -50,19 +52,24 @@ export function ServicesSection({
           />
           <Link
             href={content.action.href}
-            className={buttonVariants({ variant: "electric" })}
+            data-reveal=""
+            style={revealIndex(1)}
+            className={buttonVariants({ variant: "default" })}
           >
             {content.action.label}
+            <ArrowRight aria-hidden data-icon="inline-end" />
           </Link>
         </div>
 
         <div className="mt-10 grid grid-cols-1 gap-6 md:mt-12 md:grid-cols-2">
-          {services.map((service) => {
+          {services.map((service, index) => {
             if (service.variant === "featured-horizontal") {
               return (
                 <article
                   key={service.id}
-                  className="grid grid-cols-1 overflow-hidden rounded-card border border-border bg-surface-raised md:col-span-2 lg:grid-cols-[2fr_3fr]"
+                  data-reveal=""
+                  style={revealIndex(index)}
+                  className="group grid grid-cols-1 overflow-hidden rounded-card border border-border bg-surface-raised transition-[border-color,box-shadow] duration-(--duration-base) ease-(--ease-standard) hover:border-border-strong hover:shadow-sm md:col-span-2 lg:grid-cols-[2fr_3fr]"
                 >
                   <div className="relative aspect-16/10 overflow-hidden bg-secondary lg:aspect-auto lg:min-h-[300px]">
                     <Image
@@ -71,7 +78,7 @@ export function ServicesSection({
                       fill
                       loading="lazy"
                       sizes="(min-width: 1280px) 460px, (min-width: 1024px) 40vw, 100vw"
-                      className="object-cover object-center"
+                      className="object-cover object-center transition-[scale] duration-(--duration-slow) ease-(--ease-reveal) group-hover:scale-[1.03]"
                     />
                     <ServiceVisualBadge label={service.visualNote} />
                   </div>
@@ -103,11 +110,13 @@ export function ServicesSection({
             return (
               <article
                 key={service.id}
+                data-reveal=""
+                style={revealIndex(index)}
                 className={cn(
-                  "flex h-full flex-col overflow-hidden rounded-card border p-6 lg:p-8",
+                  "group flex h-full flex-col overflow-hidden rounded-card border p-6 transition-[border-color,box-shadow] duration-(--duration-base) ease-(--ease-standard) hover:shadow-sm lg:p-8",
                   isForest
                     ? "border-primary bg-primary text-primary-foreground"
-                    : "border-border bg-surface-raised text-card-foreground"
+                    : "border-border bg-surface-raised text-card-foreground hover:border-border-strong"
                 )}
               >
                 <div className="flex flex-1 flex-col gap-3">
@@ -152,7 +161,7 @@ export function ServicesSection({
                     fill
                     loading="lazy"
                     sizes="(min-width: 1280px) 540px, (min-width: 768px) 46vw, 100vw"
-                    className="object-cover object-center"
+                    className="object-cover object-center transition-[scale] duration-(--duration-slow) ease-(--ease-reveal) group-hover:scale-[1.03]"
                   />
                   <ServiceVisualBadge label={service.visualNote} />
                 </div>

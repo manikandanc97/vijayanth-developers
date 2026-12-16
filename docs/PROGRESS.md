@@ -30,6 +30,8 @@
   - Main navigation: Sticky Sand Beige (`bg-surface-sunken`) bar with original client logo (`public/logo/Vijayan Groups Full logo.webp`, no text beside it), centered nav with Electric Purple active underline and accessible `Services` dropdown, Electric Purple `Enquire Now` button on the right, and responsive `MobileNav` disclosure drawer below `lg`.
   - Visually verified at `1280×800`, `768×1024`, and `375×812` with no horizontal overflow or console errors.
 
+- [x] **Motion Phase 1** (scroll reveals & micro-interactions): centralized motion tokens and `data-reveal` system (see design doc §7), one page-level `IntersectionObserver` (`RevealObserver`, rendered last in `page.tsx`), CSS-only hero entrance, rAF-throttled header scroll state, sequential methodology timeline with drawn connectors, staggered stats/services/gallery/footer, service-card hover (border, shadow, image settle), button trailing-icon nudge, nav underline easing. No new dependencies; slider logic untouched. Next phase: slider optimization and performance audit.
+
 ## Placeholder content to replace before launch
 Everything flagged `placeholder: true` in `src/content/site.ts` shows a dashed "Placeholder" tag on the page:
 - Hero drawing and caption, intro paragraphs, services section, both projects (fictional samples, including their areas and years), and the "How we work" principles.

@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import type { GalleryGridPlacement, GalleryItem } from "@/types/content";
+import { revealIndex } from "@/lib/motion";
 
 interface GalleryLightboxProps {
   header: ReactNode;
@@ -174,7 +175,9 @@ export function GalleryLightbox({
         {header}
         <Button
           type="button"
-          variant="electric"
+          variant="default"
+          data-reveal=""
+          style={revealIndex(1)}
           onClick={() => openLightbox(0)}
           disabled={availableItems.length === 0}
           className="shrink-0"
@@ -185,8 +188,8 @@ export function GalleryLightbox({
       </div>
 
       {/* 4-column, 3-row explicit desktop Bento Grid (2-col tablet/mobile, 1-col <360px) */}
-      <div className="mt-8 grid grid-cols-2 gap-3.5 max-[359px]:grid-cols-1 sm:gap-4 md:mt-10 md:gap-5 lg:grid-cols-4 lg:grid-rows-[repeat(3,214px)]">
-        {items.map((item) => {
+      <div className="mt-8 grid grid-cols-2 [--motion-stagger:60ms] gap-3.5 max-[359px]:grid-cols-1 sm:gap-4 md:mt-10 md:gap-5 lg:grid-cols-4 lg:grid-rows-[repeat(3,214px)]">
+        {items.map((item, index) => {
           const availableIdx = availableIndexById.get(item.id);
           const placementClass = PLACEMENT_CLASSES[item.placement];
 
@@ -197,6 +200,8 @@ export function GalleryLightbox({
                 type="button"
                 onClick={() => openLightbox(availableIdx)}
                 aria-label={`View gallery image: ${item.caption}`}
+                data-reveal=""
+                style={revealIndex(index)}
                 className={cn(
                   "group relative block w-full overflow-hidden rounded-card bg-secondary text-left",
                   placementClass
@@ -227,6 +232,8 @@ export function GalleryLightbox({
               key={item.id}
               role="img"
               aria-label={item.image.alt}
+              data-reveal=""
+              style={revealIndex(index)}
               className={cn(
                 "relative flex w-full flex-col items-center justify-center gap-2 overflow-hidden rounded-card border border-border/80 bg-secondary/75 p-4 text-center",
                 placementClass

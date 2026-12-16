@@ -1,4 +1,5 @@
 import type { StatsSection as StatsContent } from "@/types/content";
+import { revealIndex } from "@/lib/motion";
 
 export function StatsSection({ content }: { content: StatsContent }) {
   return (
@@ -9,9 +10,11 @@ export function StatsSection({ content }: { content: StatsContent }) {
     >
       <div className="page-container">
         <ul className="grid grid-cols-1 divide-y divide-outline-forest md:grid-cols-3 md:divide-x md:divide-y-0">
-          {content.items.map((item) => (
+          {content.items.map((item, index) => (
             <li
               key={item.id}
+              data-reveal=""
+              style={revealIndex(index)}
               className="flex flex-col items-center justify-center py-6 text-center first:pt-0 last:pb-0 md:px-6 md:py-1"
             >
               <span className="type-stat text-secondary">
