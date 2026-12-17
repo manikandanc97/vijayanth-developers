@@ -17,8 +17,9 @@ export function StatsSection({ content }: { content: StatsContent }) {
               style={revealIndex(index)}
               className="flex flex-col items-center justify-center py-6 text-center first:pt-0 last:pb-0 md:px-6 md:py-1"
             >
-              <span className="type-stat text-secondary">
+              <span className="type-stat inline-flex items-baseline justify-center text-[clamp(2rem,1.52rem+1.92vw,3.2rem)] text-secondary">
                 {item.value}
+                {item.isMinimum ? "+" : null}
               </span>
               <span className="type-label mt-2.5 text-primary-foreground">
                 {item.label}

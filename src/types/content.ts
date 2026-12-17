@@ -192,6 +192,7 @@ export interface IntroSection extends SectionBase {
 export interface StatItem {
   id: string;
   value: string;
+  isMinimum?: boolean;
   label: string;
   description: string;
 }

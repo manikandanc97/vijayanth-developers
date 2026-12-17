@@ -217,12 +217,14 @@ export const mockSiteContent: SiteContent = {
         {
           id: "ongoing-projects",
           value: "05",
+          isMinimum: true,
           label: "Ongoing Projects",
           description: "Residential developments",
         },
         {
           id: "key-locations",
           value: "03",
+          isMinimum: true,
           label: "Key Locations",
           description: "Across Tamil Nadu",
         },
