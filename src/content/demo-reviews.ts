@@ -1,39 +1,43 @@
 import type { GoogleReviewItem } from "@/types/content";
 
 /**
- * Development-only demonstration review cards for layout preview.
- * Never included in production builds; must be replaced by verified
- * server-side Google Reviews API data before public display.
+ * Sample review cards for layout preview and client demonstrations.
+ *
+ * Shown only in development, or in production when
+ * `REVIEWS_CLIENT_DEMO=true` is set (see `isReviewsClientDemoEnabled`).
+ * They carry no customer names and no ratings (`rating: null`), are marked
+ * `verified: false`, and are never emitted in structured data. Verified
+ * Google Reviews replace them automatically once available.
  */
 export const DEMO_PREVIEW_REVIEWS: GoogleReviewItem[] = [
   {
     id: "demo-review-1",
     googleReviewId: "demo-google-review-01",
-    reviewerName: "Reviewer Placeholder 01",
-    rating: 5,
+    reviewerName: "Sample review",
+    rating: null,
     reviewText:
-      "Placeholder review preview. Verified customer feedback from Vijayanth Developers' Google Business Profile will appear here once connected.",
-    publishedAt: "Verified date pending sync",
+      "This is a sample review shown for demonstration. Feedback from Vijayanth Developers' clients on Google will appear in this space.",
+    publishedAt: "Demo content",
     verified: false,
   },
   {
     id: "demo-review-2",
     googleReviewId: "demo-google-review-02",
-    reviewerName: "Reviewer Placeholder 02",
-    rating: 5,
+    reviewerName: "Sample review",
+    rating: null,
     reviewText:
-      "Placeholder review preview. Verified customer feedback from Vijayanth Developers' Google Business Profile will appear here once connected.",
-    publishedAt: "Verified date pending sync",
+      "This is a sample review shown for demonstration. Client experiences with our plotted developments will be featured here once published on Google.",
+    publishedAt: "Demo content",
     verified: false,
   },
   {
     id: "demo-review-3",
     googleReviewId: "demo-google-review-03",
-    reviewerName: "Reviewer Placeholder 03",
-    rating: 5,
+    reviewerName: "Sample review",
+    rating: null,
     reviewText:
-      "Placeholder review preview. Verified customer feedback from Vijayanth Developers' Google Business Profile will appear here once connected.",
-    publishedAt: "Verified date pending sync",
+      "This is a sample review shown for demonstration. Reviews from our Google Business Profile will be displayed here as they become available.",
+    publishedAt: "Demo content",
     verified: false,
   },
 ];

@@ -485,7 +485,6 @@ export const mockSiteContent: SiteContent = {
         verified: false,
       },
       items: [],
-      demoNotice: "Dev Preview",
     },
     strengths: {
       anchorId: "approach",

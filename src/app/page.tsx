@@ -48,6 +48,8 @@ export default async function Home() {
   ]);
   const label = settings.placeholderLabel;
 
+  // Reviews and ratings are intentionally omitted: demo/sample reviews must
+  // never appear in structured data. Add only `verified` Google data here.
   const organizationJsonLd = {
     "@context": "https://schema.org",
     "@type": "Organization",

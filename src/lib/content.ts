@@ -51,9 +51,43 @@ export async function getHomePageContent(): Promise<HomePageContent> {
 }
 
 /**
+ * Whether sample (demo) review cards may be shown.
+ * Always on in development; in production only when the explicit
+ * client-demo flag `REVIEWS_CLIENT_DEMO=true` is set (e.g. in Vercel).
+ */
+export function isReviewsClientDemoEnabled(): boolean {
+  return (
+    process.env.NODE_ENV === "development" ||
+    process.env.REVIEWS_CLIENT_DEMO === "true"
+  );
+}
+
+/**
+ * Accepts only https Google Business Profile / Maps links, so the
+ * "View Google Reviews" button stays disabled until a real URL is configured.
+ */
+export function isValidGoogleBusinessProfileUrl(
+  url: string | undefined
+): url is string {
+  if (!url) return false;
+  try {
+    const { protocol, hostname } = new URL(url);
+    if (protocol !== "https:") return false;
+    return (
+      /(^|\.)google\.[a-z.]+$/.test(hostname) ||
+      hostname === "g.page" ||
+      hostname === "maps.app.goo.gl"
+    );
+  } catch {
+    return false;
+  }
+}
+
+/**
  * Returns verified Google Reviews for public display.
- * Unverified/demo reviews are strictly excluded in production and only
- * exposed in development preview with clear demo identification.
+ * Verified reviews always take precedence. Unverified sample reviews are
+ * exposed only when `isReviewsClientDemoEnabled()` is true, and are never
+ * used for structured data.
  */
 export async function getReviewsSectionContent(): Promise<ReviewsSection> {
   const base = mockSiteContent.home.reviews;
@@ -67,7 +101,7 @@ export async function getReviewsSectionContent(): Promise<ReviewsSection> {
     };
   }
 
-  if (process.env.NODE_ENV === "development") {
+  if (isReviewsClientDemoEnabled()) {
     return {
       ...base,
       items: DEMO_PREVIEW_REVIEWS,

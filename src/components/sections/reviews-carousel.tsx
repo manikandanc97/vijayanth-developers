@@ -40,14 +40,18 @@ export function GoogleStarRating({
   rating,
   size = "md",
 }: {
-  rating: number;
+  /** `null` renders unfilled, decorative stars (no rating is claimed). */
+  rating: number | null;
   size?: "sm" | "md";
 }) {
-  const clamped = Math.max(0, Math.min(5, Math.round(rating)));
+  const clamped =
+    rating === null ? 0 : Math.max(0, Math.min(5, Math.round(rating)));
   return (
     <div
       className="flex items-center gap-0.5"
-      aria-label={`${clamped} out of 5 stars`}
+      {...(rating === null
+        ? { "aria-hidden": true }
+        : { role: "img", "aria-label": `${clamped} out of 5 stars` })}
     >
       {Array.from({ length: 5 }).map((_, index) => {
         const filled = index < clamped;

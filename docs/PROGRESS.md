@@ -32,6 +32,19 @@
 
 - [x] **Motion Phase 1** (scroll reveals & micro-interactions): centralized motion tokens and `data-reveal` system (see design doc §7), one page-level `IntersectionObserver` (`RevealObserver`, rendered last in `page.tsx`), CSS-only hero entrance, rAF-throttled header scroll state, sequential methodology timeline with drawn connectors, staggered stats/services/gallery/footer, service-card hover (border, shadow, image settle), button trailing-icon nudge, nav underline easing. No new dependencies; slider logic untouched. Next phase: slider optimization and performance audit.
 
+- [x] **Google Reviews client demo** (`reviews-section.tsx`, `reviews-carousel.tsx`, `src/content/demo-reviews.ts`, `src/lib/content.ts`):
+  - Sample review cards render in development, or in production when `REVIEWS_CLIENT_DEMO=true` (see "Environment variables" below). The "Dev Preview" eyebrow label was removed.
+  - Sample cards say "Sample review" / "Demo content", show no names and no ratings (`rating: null` renders unfilled, decorative stars), and are `verified: false`. The summary card reads "Verified reviews coming soon".
+  - Verified reviews always win: once `home.reviews.items` contains `verified` items and `summary.verified` is true, they replace the demo cards automatically, flag or not.
+  - "View Google Reviews" stays disabled until `summary.verified` is true and `summary.sourceUrl` is a valid https Google Business Profile / Maps link (`isValidGoogleBusinessProfileUrl`).
+  - Reviews are not emitted in JSON-LD; only verified data may ever be added there.
+- [x] **Favicon**: `src/app/favicon.ico` (16/32/48), `icon.png` (192), and `apple-icon.png` (180) generated from the client logo.
+
+## Environment variables
+| Name | Where | Value | Effect |
+| --- | --- | --- | --- |
+| `REVIEWS_CLIENT_DEMO` | Vercel → Project → Settings → Environment Variables (Production and/or Preview) | `true` | Shows sample Google Review cards in the deployed build while no verified reviews exist. Any other value or unset hides the section in production. Read at build time: redeploy after changing it. Remove it once the real Google integration is live. |
+
 ## Placeholder content to replace before launch
 Everything flagged `placeholder: true` in `src/content/site.ts` shows a dashed "Placeholder" tag on the page:
 - Hero drawing and caption, intro paragraphs, services section, both projects (fictional samples, including their areas and years), and the "How we work" principles.

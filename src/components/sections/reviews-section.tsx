@@ -5,6 +5,10 @@ import {
 } from "@/components/sections/reviews-carousel";
 import type { ReviewsSection as ReviewsContent } from "@/types/content";
 import { revealIndex } from "@/lib/motion";
+import {
+  isReviewsClientDemoEnabled,
+  isValidGoogleBusinessProfileUrl,
+} from "@/lib/content";
 
 export function ReviewsSection({
   content,
@@ -12,9 +16,9 @@ export function ReviewsSection({
   content: ReviewsContent;
   placeholderLabel?: string;
 }) {
-  const isDevPreview =
-    Boolean(content.isDemoPreview) && process.env.NODE_ENV === "development";
-  const visibleItems = isDevPreview
+  const isDemoPreview =
+    Boolean(content.isDemoPreview) && isReviewsClientDemoEnabled();
+  const visibleItems = isDemoPreview
     ? content.items
     : content.items.filter((item) => item.verified);
 
@@ -29,7 +33,8 @@ export function ReviewsSection({
     content.summary.totalReviewCount !== null;
 
   const verifiedSourceUrl =
-    content.summary.verified && content.summary.sourceUrl
+    content.summary.verified &&
+    isValidGoogleBusinessProfileUrl(content.summary.sourceUrl)
       ? content.summary.sourceUrl
       : undefined;
 
@@ -44,16 +49,9 @@ export function ReviewsSection({
           {/* Two-column header: eyebrow/heading/lead on left, Google Rating Summary card on right */}
           <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">
             <div data-reveal="" className="flex max-w-xl flex-col gap-3">
-              <div className="flex flex-wrap items-center gap-2">
-                <p className="type-label text-muted-foreground">
-                  {content.eyebrow}
-                </p>
-                {isDevPreview ? (
-                  <span className="font-sans text-[11px] font-medium tracking-[0.06em] text-muted-foreground/75 uppercase">
-                    · {content.demoNotice ?? "Dev Preview"}
-                  </span>
-                ) : null}
-              </div>
+              <p className="type-label text-muted-foreground">
+                {content.eyebrow}
+              </p>
               <h2 id={`${content.anchorId}-heading`} className="type-h1">
                 {content.heading}
               </h2>
@@ -81,9 +79,7 @@ export function ReviewsSection({
                   </span>
                   <GoogleStarRating
                     rating={
-                      hasVerifiedSummary
-                        ? content.summary.overallRating ?? 5
-                        : 5
+                      hasVerifiedSummary ? content.summary.overallRating : null
                     }
                     size="sm"
                   />
@@ -91,7 +87,7 @@ export function ReviewsSection({
                 <p className="type-small mt-0.5 text-muted-foreground tabular-nums">
                   {hasVerifiedSummary
                     ? `${content.summary.overallRating?.toFixed(1)} / 5.0 · ${content.summary.totalReviewCount} Google Reviews`
-                    : "— / 5.0 · Pending Google Business Profile sync"}
+                    : "Verified reviews coming soon"}
                 </p>
               </div>
             </div>

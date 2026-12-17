@@ -304,7 +304,8 @@ export interface GoogleReviewItem {
   googleReviewId: string;
   reviewerName: string;
   profileImage?: ImageAsset;
-  rating: number;
+  /** Star rating; `null` for demo/sample cards, which never show a rating. */
+  rating: number | null;
   reviewText: string;
   publishedAt: string;
   sourceUrl?: string;
@@ -325,7 +326,6 @@ export interface ReviewsSection extends SectionBase {
   summary: GoogleReviewsSummary;
   items: GoogleReviewItem[];
   isDemoPreview?: boolean;
-  demoNotice?: string;
 }
 
 export interface ContactSection extends SectionBase {
