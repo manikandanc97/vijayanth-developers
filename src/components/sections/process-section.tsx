@@ -1,9 +1,25 @@
 import Image from "next/image"
-import { ImageIcon } from "lucide-react"
+import {
+  ImageIcon,
+  Layers,
+  LayoutGrid,
+  MapPin,
+  ShieldCheck,
+} from "lucide-react"
 import { SectionHeading } from "@/components/sections/section-heading"
 import { Badge } from "@/components/ui/badge"
-import type { ProcessSection as ProcessContent } from "@/types/content"
+import type {
+  ProcessSection as ProcessContent,
+  ProcessStepIcon,
+} from "@/types/content"
 import { revealIndex } from "@/lib/motion"
+
+const STEP_ICONS: Record<ProcessStepIcon, typeof MapPin> = {
+  study: MapPin,
+  planning: LayoutGrid,
+  execution: Layers,
+  support: ShieldCheck,
+}
 
 export function ProcessSection({ content }: { content: ProcessContent }) {
   if (content.steps.length === 0) return null
@@ -77,48 +93,48 @@ export function ProcessSection({ content }: { content: ProcessContent }) {
           ) : null}
         </div>
 
-        {/* Bottom 4-column horizontal timeline (desktop) / vertical timeline (mobile) */}
-        {/* Sequential reveal: each step rises 100ms after the previous; its connector draws in after it. */}
-        <ol className="grid grid-cols-1 [--motion-stagger:100ms] lg:grid-flow-col lg:auto-cols-fr lg:gap-x-8">
+        {/* Bottom 4-column step cards with horizontal connectors on desktop */}
+        {/* Sequential reveal: each card rises 100ms after the previous; its connector draws in after it. */}
+        <ol className="grid grid-cols-1 gap-5 [--motion-stagger:100ms] sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
           {content.steps.map((step, index) => {
             const isLast = index === content.steps.length - 1
+            const Icon = STEP_ICONS[step.icon]
 
             return (
               <li
                 key={step.id}
                 data-reveal=""
                 style={revealIndex(index)}
-                className="relative flex gap-5 pb-8 last:pb-0 lg:flex-col lg:gap-0 lg:pb-0"
+                className="relative flex flex-col rounded-card border border-border/70 bg-card p-6 shadow-xs"
               >
-                {/* Mobile vertical connector line */}
+                {/* Desktop horizontal connector line bridging the gap between cards */}
                 {!isLast ? (
                   <span
                     aria-hidden="true"
-                    data-reveal="line-y"
-                    className="absolute top-13 bottom-1 left-[23px] w-px bg-border-strong/45 lg:hidden"
+                    data-reveal="line-x"
+                    style={revealIndex(index)}
+                    className="hidden h-px bg-border-strong/45 lg:block lg:absolute lg:top-11 lg:-right-6 lg:w-6"
                   />
                 ) : null}
 
-                {/* Numbered Ivory circle + thin horizontal connector line */}
-                <div className="relative flex shrink-0 items-start lg:w-full lg:items-center">
+                {/* Top row: icon badge on left, step number on right */}
+                <div className="flex items-center justify-between gap-3">
                   <span
                     aria-hidden="true"
-                    className="relative z-10 inline-flex size-12 shrink-0 items-center justify-center rounded-full border border-border bg-background font-sans text-xs font-semibold text-primary tabular-nums"
+                    className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-secondary text-primary"
+                  >
+                    <Icon className="size-[18px]" strokeWidth={1.6} />
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="font-sans text-xs font-semibold text-foreground/80 tabular-nums"
                   >
                     {step.stepNumber}
                   </span>
-
-                  {!isLast ? (
-                    <span
-                      aria-hidden="true"
-                      data-reveal="line-x"
-                      className="hidden h-px flex-1 bg-border-strong/45 lg:block lg:-mr-8"
-                    />
-                  ) : null}
                 </div>
 
-                {/* Left-aligned compact title & description */}
-                <div className="flex flex-1 flex-col gap-1.5 pt-1 lg:mt-5 lg:pt-0">
+                {/* Title & description */}
+                <div className="mt-5 flex flex-1 flex-col gap-1.5">
                   <h3 className="font-sans text-[17px] font-semibold leading-snug tracking-[-0.005em] text-foreground">
                     {step.title}
                   </h3>

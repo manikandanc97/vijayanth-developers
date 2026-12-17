@@ -204,6 +204,7 @@ export interface StatsSection {
 
 export interface ServicesSection extends SectionBase {
   eyebrow: string;
+  headingAccent?: string;
   action: ActionLink;
   /** Intended inner-page route deferred until dedicated service pages exist. */
   deferredHref?: string;

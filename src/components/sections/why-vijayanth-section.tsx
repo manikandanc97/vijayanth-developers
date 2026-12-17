@@ -35,7 +35,7 @@ export function WhyVijayanthSection({
               src={content.image.src}
               alt={content.image.alt}
               fill
-              loading="lazy"
+              loading="eager"
               sizes="(min-width: 1280px) 520px, (min-width: 1024px) 42vw, 100vw"
               className="object-cover object-center"
             />
@@ -49,7 +49,11 @@ export function WhyVijayanthSection({
             ) : null}
           </div>
 
-          <div className="absolute right-3 bottom-0 max-w-[280px] rounded-card border border-outline-forest/60 bg-primary px-6 py-4 text-primary-foreground shadow-md sm:right-0">
+          <div
+            data-reveal=""
+            style={revealIndex(1)}
+            className="absolute right-3 bottom-0 max-w-[280px] rounded-card border border-outline-forest/60 bg-primary px-6 py-4 text-primary-foreground shadow-md sm:right-0"
+          >
             <p className="font-heading text-[22px] font-semibold leading-snug text-primary-foreground">
               {content.locationCard.title}
             </p>

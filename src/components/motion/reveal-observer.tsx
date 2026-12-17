@@ -24,8 +24,9 @@ export function RevealObserver() {
         }
       },
       // A small visible fraction, not a shrunken root: elements at the very end of the
-      // page (footer bar) can never cross a negative bottom margin.
-      { threshold: 0.15 }
+      // page (footer bar) can never cross a negative bottom margin, while 0.08 still
+      // triggers tall sections promptly on entry.
+      { threshold: 0.08 }
     )
 
     document

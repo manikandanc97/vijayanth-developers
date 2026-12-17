@@ -238,6 +238,8 @@ export const mockSiteContent: SiteContent = {
       anchorId: "services",
       eyebrow: "OUR EXPERTISE",
       heading: "Expertise across land and future living.",
+      headingAccent: "future living.",
+      lead: "Thoughtfully planned residential plots, organized land layouts, and upcoming living spaces across Tamil Nadu.",
       action: { label: "Explore All Services", href: "/#contact" },
       deferredHref: "/services",
     },

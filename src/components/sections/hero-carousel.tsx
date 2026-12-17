@@ -164,8 +164,8 @@ export function HeroCarousel({
             <div
               key={slide.id}
               className={cn(
-                "absolute inset-0 transition-opacity duration-(--duration-slow) ease-(--ease-reveal)",
-                isActive ? "opacity-100" : "pointer-events-none opacity-0"
+                "absolute inset-0 transition-[opacity,transform] duration-(--duration-reveal-media) ease-(--ease-reveal)",
+                isActive ? "scale-100 opacity-100" : "pointer-events-none scale-[1.03] opacity-0"
               )}
             >
               <Image
@@ -200,6 +200,7 @@ export function HeroCarousel({
       <div className="page-container relative z-10 flex min-h-[100svh] flex-col justify-between pt-24 pb-8 sm:pt-28 sm:pb-10 lg:pt-32 lg:pb-12">
         {/* Left-aligned editorial content */}
         <div
+          key={activeSlide.id}
           role="group"
           aria-roledescription="slide"
           aria-label={`${activeIndex + 1} of ${slideCount}`}

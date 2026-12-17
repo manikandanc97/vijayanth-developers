@@ -7,6 +7,7 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import type { GoogleReviewItem } from "@/types/content";
+import { revealIndex } from "@/lib/motion";
 
 export function GoogleLogoIcon({ className }: { className?: string }) {
   return (
@@ -87,6 +88,7 @@ export function ReviewsCarousel({
   verifiedSourceUrl?: string;
 }) {
   const [startIndex, setStartIndex] = useState(0);
+  const [hasPaged, setHasPaged] = useState(false);
   const pageSize = 3;
   const maxStart = Math.max(0, items.length - pageSize);
   const canPrev = startIndex > 0;
@@ -102,6 +104,7 @@ export function ReviewsCarousel({
           return (
             <Card
               key={review.id}
+              {...(!hasPaged ? { "data-reveal": "", style: revealIndex(offset) } : {})}
               className="flex h-full min-h-[280px] flex-col justify-between p-8"
             >
               <CardContent className="flex flex-1 flex-col p-0">
@@ -154,13 +157,16 @@ export function ReviewsCarousel({
       </div>
 
       {/* Bottom controls: circular prev/next on left, Forest Green View Google Reviews CTA on right */}
-      <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
+      <div data-reveal="" className="mt-8 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <Button
             type="button"
             variant="outline"
             size="icon"
-            onClick={() => setStartIndex((prev) => Math.max(0, prev - 1))}
+            onClick={() => {
+              setHasPaged(true);
+              setStartIndex((prev) => Math.max(0, prev - 1));
+            }}
             disabled={!canPrev}
             aria-label="Previous reviews"
             className="border-border bg-surface-raised text-foreground hover:bg-background"
@@ -171,9 +177,10 @@ export function ReviewsCarousel({
             type="button"
             variant="outline"
             size="icon"
-            onClick={() =>
-              setStartIndex((prev) => Math.min(maxStart, prev + 1))
-            }
+            onClick={() => {
+              setHasPaged(true);
+              setStartIndex((prev) => Math.min(maxStart, prev + 1));
+            }}
             disabled={!canNext}
             aria-label="Next reviews"
             className="border-border bg-surface-raised text-foreground hover:bg-background"

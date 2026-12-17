@@ -549,15 +549,15 @@
  * returns to its own styles and hover transforms/transitions are never overridden.
  */
 :root {
-  --duration-reveal: 600ms;
-  --duration-reveal-media: 650ms;
-  --motion-stagger: 80ms;
-  --motion-distance: 16px;
+  --duration-reveal: 700ms;
+  --duration-reveal-media: 750ms;
+  --motion-stagger: 90ms;
+  --motion-distance: 18px;
 }
 @media (max-width: 47.99rem) {
   :root {
-    --duration-reveal: 500ms;
-    --duration-reveal-media: 550ms;
+    --duration-reveal: 550ms;
+    --duration-reveal-media: 600ms;
     --motion-stagger: 60ms;
     --motion-distance: 12px;
   }
