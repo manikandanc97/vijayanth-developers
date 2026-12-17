@@ -36,6 +36,7 @@ export function GallerySection({
               />
             }
             actionLabel={content.action.label}
+            visualDisclosure={content.visualDisclosure}
             items={sortedItems}
             closeLabel={content.closeLabel}
             previousLabel={content.previousLabel}

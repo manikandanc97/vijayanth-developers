@@ -288,6 +288,7 @@ export interface GalleryItem {
 export interface GallerySection extends SectionBase {
   eyebrow: string;
   action: ActionLink;
+  visualDisclosure: string;
   /** Intended full-gallery route deferred until the dedicated /gallery page exists. */
   deferredHref?: string;
   closeLabel: string;

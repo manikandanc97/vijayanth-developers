@@ -350,6 +350,7 @@ export const mockSiteContent: SiteContent = {
       heading: "A glimpse into our world.",
       lead: "Explore our developments, landscapes and progress.",
       action: { label: "View Full Gallery", href: "/gallery" },
+      visualDisclosure: "Visuals are illustrative unless marked Conceptual.",
       deferredHref: "/gallery",
       closeLabel: "Close gallery viewer",
       previousLabel: "Previous image",

@@ -12,6 +12,7 @@
 
 # testing
 /coverage
+.edge-reviews-*/
 
 # next.js
 /.next/

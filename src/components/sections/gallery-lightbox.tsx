@@ -13,6 +13,7 @@ import { revealIndex } from "@/lib/motion";
 interface GalleryLightboxProps {
   header: ReactNode;
   actionLabel: string;
+  visualDisclosure: string;
   items: GalleryItem[];
   closeLabel: string;
   previousLabel: string;
@@ -38,6 +39,15 @@ const PLACEMENT_CLASSES: Record<GalleryGridPlacement, string> = {
     "aspect-4/3 lg:aspect-auto lg:h-full lg:col-start-3 lg:col-span-1 lg:row-start-3 lg:row-span-1",
 };
 
+const MOBILE_FEATURED_ORDER = [2, 0, 1, 3] as const;
+
+const MOBILE_PLACEMENT_CLASSES = [
+  "col-span-2 aspect-[16/10]",
+  "aspect-[3/4]",
+  "aspect-[3/4]",
+  "col-span-2 aspect-[16/10]",
+] as const;
+
 function getImageSizes(placement: GalleryGridPlacement): string {
   if (
     placement === "slot-3-wide-top-right" ||
@@ -51,6 +61,7 @@ function getImageSizes(placement: GalleryGridPlacement): string {
 export function GalleryLightbox({
   header,
   actionLabel,
+  visualDisclosure,
   items,
   closeLabel,
   previousLabel,
@@ -63,6 +74,14 @@ export function GalleryLightbox({
 
   const availableItems = useMemo(
     () => items.filter((item) => Boolean(item.image.src)),
+    [items]
+  );
+
+  const mobileFeaturedItems = useMemo(
+    () =>
+      MOBILE_FEATURED_ORDER.map((index) => items[index]).filter(
+        (item): item is GalleryItem => Boolean(item)
+      ),
     [items]
   );
 
@@ -180,15 +199,94 @@ export function GalleryLightbox({
           style={revealIndex(1)}
           onClick={() => openLightbox(0)}
           disabled={availableItems.length === 0}
-          className="shrink-0"
+          className="hidden shrink-0 lg:inline-flex"
         >
           {actionLabel}
           <ArrowRight aria-hidden data-icon="inline-end" />
         </Button>
       </div>
 
-      {/* 4-column, 3-row explicit desktop Bento Grid (2-col tablet/mobile, 1-col <360px) */}
-      <div className="mt-8 grid grid-cols-2 [--motion-stagger:60ms] gap-3.5 max-[359px]:grid-cols-1 sm:gap-4 md:mt-10 md:gap-5 lg:grid-cols-4 lg:grid-rows-[repeat(3,214px)]">
+      {/* Four-image editorial bento for mobile and tablet. */}
+      <div className="mt-8 grid min-w-0 grid-cols-2 gap-3 [--motion-stagger:60ms] lg:hidden">
+        {mobileFeaturedItems.map((item, index) => {
+          const availableIdx = availableIndexById.get(item.id);
+
+          if (availableIdx !== undefined && item.image.src) {
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => openLightbox(availableIdx)}
+                aria-label={`View gallery image: ${item.caption}`}
+                data-reveal=""
+                style={revealIndex(index)}
+                className={cn(
+                  "group relative block min-w-0 overflow-hidden rounded-image bg-secondary text-left",
+                  MOBILE_PLACEMENT_CLASSES[index]
+                )}
+              >
+                <Image
+                  src={item.image.src}
+                  alt={item.image.alt}
+                  fill
+                  loading="lazy"
+                  sizes={
+                    index === 0 || index === 3
+                      ? "(max-width: 1023px) calc(100vw - 40px), 1px"
+                      : "(max-width: 1023px) calc((100vw - 52px) / 2), 1px"
+                  }
+                  className="object-cover object-center transition-transform duration-slow ease-reveal group-hover:scale-[1.03]"
+                />
+              </button>
+            );
+          }
+
+          return (
+            <div
+              key={item.id}
+              role="img"
+              aria-label={item.image.alt}
+              data-reveal=""
+              style={revealIndex(index)}
+              className={cn(
+                "relative flex min-w-0 flex-col items-center justify-center gap-2 overflow-hidden rounded-image border border-border/80 bg-secondary/75 p-3 text-center",
+                MOBILE_PLACEMENT_CLASSES[index]
+              )}
+            >
+              <span
+                aria-hidden="true"
+                className="inline-flex size-8 items-center justify-center rounded-full border border-border bg-background/90 text-muted-foreground"
+              >
+                <ImageIcon className="size-4" strokeWidth={1.6} />
+              </span>
+              <p className="type-label text-muted-foreground/85">
+                {item.visualNote ?? "Photography Pending"}
+              </p>
+            </div>
+          );
+        })}
+      </div>
+
+      <div className="mt-3 flex min-w-0 flex-col items-start gap-4 lg:hidden">
+        <p className="type-meta text-muted-foreground">
+          {visualDisclosure}
+        </p>
+        <Button
+          type="button"
+          variant="default"
+          data-reveal=""
+          style={revealIndex(mobileFeaturedItems.length)}
+          onClick={() => openLightbox(0)}
+          disabled={availableItems.length === 0}
+          className="w-full sm:w-auto"
+        >
+          {actionLabel}
+          <ArrowRight aria-hidden data-icon="inline-end" />
+        </Button>
+      </div>
+
+      {/* Existing 4-column, 3-row desktop Bento Grid. */}
+      <div className="mt-10 hidden grid-cols-4 grid-rows-[repeat(3,214px)] gap-5 [--motion-stagger:60ms] lg:grid">
         {items.map((item, index) => {
           const availableIdx = availableIndexById.get(item.id);
           const placementClass = PLACEMENT_CLASSES[item.placement];

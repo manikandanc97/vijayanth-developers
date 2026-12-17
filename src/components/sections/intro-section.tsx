@@ -1,8 +1,7 @@
 import Image from "next/image"
-import { Building2, LayoutGrid, MapPin } from "lucide-react"
+import { ArrowUpRight, Building2, LayoutGrid, MapPin } from "lucide-react"
 import { SectionHeading } from "@/components/sections/section-heading"
 import { Badge } from "@/components/ui/badge"
-import { TextLink } from "@/components/ui/text-link"
 import { cn } from "@/lib/utils"
 import type { AboutValueIcon, IntroSection as IntroContent } from "@/types/content"
 import { revealIndex } from "@/lib/motion"
@@ -33,7 +32,7 @@ export function IntroSection({
       className="scroll-mt-20 bg-background py-section"
     >
       <div className="page-container flex flex-col gap-8">
-        {/* Top eyebrow, editorial serif heading, concise intro, and story link */}
+        {/* Top eyebrow, editorial serif heading, and concise intro */}
         <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-12">
           <SectionHeading
             id={`${content.anchorId}-heading`}
@@ -51,13 +50,6 @@ export function IntroSection({
             <p className="type-body max-w-none text-muted-foreground">
               {content.description}
             </p>
-            <TextLink
-              href={content.action.href}
-              withArrow
-              className="gap-2 border-b border-primary pb-1 font-sans text-sm font-semibold text-primary hover:border-link-hover hover:text-link-hover hover:no-underline"
-            >
-              {content.action.label}
-            </TextLink>
           </div>
         </div>
 
@@ -123,9 +115,18 @@ export function IntroSection({
               <p className="font-heading text-[28px] font-semibold leading-[1.18] text-primary-foreground text-balance">
                 {content.vision.heading}
               </p>
-              <p className="type-body max-w-none text-secondary">
-                {content.vision.description}
-              </p>
+              <div className="flex items-end gap-3">
+                <p className="type-body min-w-0 flex-1 text-secondary">
+                  {content.vision.description}
+                </p>
+                <a
+                  href={content.action.href}
+                  aria-label={content.action.label}
+                  className="relative inline-flex size-8 shrink-0 items-center justify-center rounded-full border border-secondary/70 bg-transparent text-secondary transition-colors after:absolute after:-inset-1.5 after:rounded-full hover:border-secondary hover:bg-secondary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-primary"
+                >
+                  <ArrowUpRight className="size-4" aria-hidden="true" />
+                </a>
+              </div>
             </div>
           </div>
         </div>
