@@ -23,7 +23,7 @@ export const mockSiteContent: SiteContent = {
     phone: "+91 98765 43210",
     contactVerified: false,
     regionLabel: "Tamil Nadu · Real Estate & Developments",
-    address: "Bengaluru, Karnataka",
+    address: "Tamil Nadu",
     businessHours: "Mon – Sat, 9:30 AM – 6:30 PM",
     socialLinks: [
       {
@@ -113,9 +113,9 @@ export const mockSiteContent: SiteContent = {
 
   home: {
     seo: {
-      title: "Vijayanth Developers | Real Estate & Construction in Bengaluru",
+      title: "Vijayanth Developers | Real Estate & Construction in Tamil Nadu",
       description:
-        "Vijayanth Developers plans, builds, and delivers residential and commercial spaces in Bengaluru, Karnataka.",
+        "Vijayanth Developers plans, builds, and delivers residential and commercial spaces across Tamil Nadu.",
     },
     hero: {
       anchorId: "home",

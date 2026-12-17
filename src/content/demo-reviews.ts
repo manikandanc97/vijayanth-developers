@@ -3,8 +3,8 @@ import type { GoogleReviewItem } from "@/types/content";
 /**
  * Sample review cards for layout preview and client demonstrations.
  *
- * Shown only in development, or in production when
- * `REVIEWS_CLIENT_DEMO=true` is set (see `isReviewsClientDemoEnabled`).
+ * Shown by default while no verified reviews exist; opt out with
+ * `REVIEWS_CLIENT_DEMO=false` (see `isReviewsClientDemoEnabled`).
  * They carry no customer names and no ratings (`rating: null`), are marked
  * `verified: false`, and are never emitted in structured data. Verified
  * Google Reviews replace them automatically once available.

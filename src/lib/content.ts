@@ -51,15 +51,12 @@ export async function getHomePageContent(): Promise<HomePageContent> {
 }
 
 /**
- * Whether sample (demo) review cards may be shown.
- * Always on in development; in production only when the explicit
- * client-demo flag `REVIEWS_CLIENT_DEMO=true` is set (e.g. in Vercel).
+ * Whether sample (demo) review cards may be shown while no verified reviews
+ * exist. On by default in every environment, production included; set
+ * `REVIEWS_CLIENT_DEMO=false` to hide the section until real reviews arrive.
  */
 export function isReviewsClientDemoEnabled(): boolean {
-  return (
-    process.env.NODE_ENV === "development" ||
-    process.env.REVIEWS_CLIENT_DEMO === "true"
-  );
+  return process.env.REVIEWS_CLIENT_DEMO !== "false";
 }
 
 /**

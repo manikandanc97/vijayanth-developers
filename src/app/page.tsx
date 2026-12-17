@@ -57,7 +57,7 @@ export default async function Home() {
     url: settings.siteUrl,
     email: settings.email,
     description: home.seo.description,
-    address: { "@type": "PostalAddress", addressLocality: settings.address, addressCountry: "IN" },
+    address: { "@type": "PostalAddress", addressRegion: settings.address, addressCountry: "IN" },
   };
 
   return (
