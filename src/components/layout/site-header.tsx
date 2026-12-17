@@ -3,8 +3,8 @@
 import { useEffect, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { Send } from "lucide-react"
-import { buttonVariants } from "@/components/ui/button"
+import { Phone, Send } from "lucide-react"
+import { Button, buttonVariants } from "@/components/ui/button"
 import { DesktopNav } from "@/components/layout/desktop-nav"
 import { MobileNav } from "@/components/layout/mobile-nav"
 import { cn } from "@/lib/utils"
@@ -13,6 +13,7 @@ import type { SiteSettings } from "@/types/content"
 export function SiteHeader({ settings }: { settings: SiteSettings }) {
   const [isScrolled, setIsScrolled] = useState(false)
   const isContactVerified = Boolean(settings.contactVerified)
+  const phoneHref = `tel:${settings.phone.replace(/[^\d+]/g, "")}`
 
   useEffect(() => {
     // One read per frame; React skips the render when the boolean is unchanged.
@@ -75,15 +76,53 @@ export function SiteHeader({ settings }: { settings: SiteSettings }) {
             <DesktopNav items={settings.navigation} transparent={isTransparent} />
 
             <div className="justify-self-end flex shrink-0 items-center gap-3">
+              {isContactVerified ? (
+                <a
+                  href={phoneHref}
+                  aria-label={settings.headerCallLabel}
+                  className={buttonVariants({
+                    variant: "outline",
+                    size: "default",
+                    className: cn(
+                      "px-4 lg:px-5",
+                      isTransparent &&
+                        "border-white/75 text-white hover:border-white hover:bg-white/10 hover:text-white"
+                    ),
+                  })}
+                >
+                  <Phone aria-hidden data-icon="inline-start" />
+                  <span className="hidden lg:inline">
+                    {settings.headerCallLabel}
+                  </span>
+                </a>
+              ) : (
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="default"
+                  disabled
+                  aria-label={settings.headerCallLabel}
+                  title="Available once the phone number is verified"
+                  className={cn(
+                    "px-4 disabled:opacity-100 lg:px-5",
+                    isTransparent &&
+                      "border-white/75 text-white"
+                  )}
+                >
+                  <Phone aria-hidden data-icon="inline-start" />
+                  <span className="hidden lg:inline">
+                    {settings.headerCallLabel}
+                  </span>
+                </Button>
+              )}
+
               <Link
                 href={settings.headerAction.href}
                 className={buttonVariants({
                   variant: "default",
                   size: "default",
-                  className: cn(
-                    "hidden px-6 sm:inline-flex",
-                    isTransparent && "border-primary-foreground/20"
-                  ),
+                  className:
+                    "hidden border-primary-hover px-6 sm:inline-flex",
                 })}
               >
                 {settings.headerAction.label}
@@ -97,6 +136,8 @@ export function SiteHeader({ settings }: { settings: SiteSettings }) {
                 contactVerified={isContactVerified}
                 regionLabel={settings.regionLabel}
                 transparent={isTransparent}
+                brandName={settings.brandName}
+                logo={settings.logo}
               />
             </div>
           </div>

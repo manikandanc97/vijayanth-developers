@@ -20,7 +20,7 @@ export const mockSiteContent: SiteContent = {
     tagline: "Crafting enduring spaces across residential and commercial landscapes.",
     siteUrl: "https://www.vijayanthdevelopers.com",
     email: "contact@vijayanthdevelopers.com",
-    phone: "+91 00000 00000",
+    phone: "+91 98765 43210",
     contactVerified: false,
     regionLabel: "Tamil Nadu · Real Estate & Developments",
     address: "Bengaluru, Karnataka",
@@ -56,6 +56,7 @@ export const mockSiteContent: SiteContent = {
       { label: "Contact", href: "/#contact" },
     ],
     headerAction: { label: "Enquire Now", href: "/#contact" },
+    headerCallLabel: "Call Us",
     footer: {
       description:
         "Thoughtfully planned residential plotted developments and future living spaces across Tamil Nadu, built on trust and transparency.",
@@ -530,7 +531,7 @@ export const mockSiteContent: SiteContent = {
       },
       secondaryAction: {
         label: "Call Us",
-        href: "tel:+910000000000",
+        href: "tel:+919876543210",
       },
       addressLabel: "Office",
       deferredHref: "/contact",

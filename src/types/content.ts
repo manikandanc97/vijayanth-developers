@@ -90,6 +90,7 @@ export interface SiteSettings {
   socialLinks: SocialLink[];
   navigation: NavItem[];
   headerAction: ActionLink;
+  headerCallLabel: string;
   footer: FooterContent;
   /** Label shown next to any content flagged as placeholder. */
   placeholderLabel: string;
