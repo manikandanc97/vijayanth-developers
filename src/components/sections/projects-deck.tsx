@@ -736,8 +736,9 @@ export function ProjectsDeck({
                   aria-label={`${index + 1} of ${projectCount}: ${project.title}`}
                   aria-hidden={!isActive}
                   inert={!isActive}
+                  style={{ "--project-reveal-index": index } as React.CSSProperties}
                   className={cn(
-                    "flex h-full flex-col overflow-hidden rounded-hero border border-border/80 bg-surface-raised will-change-transform",
+                    "motion-project-card interaction-image-group flex h-full flex-col overflow-hidden rounded-hero border border-border/80 bg-surface-raised will-change-transform",
                     getStackLayerClasses(signedOffset, index === 0)
                   )}
                 >
@@ -750,7 +751,7 @@ export function ProjectsDeck({
                       loading="eager"
                       draggable={false}
                       sizes="(min-width: 1024px) 400px, (min-width: 640px) 400px, 86vw"
-                      className="object-cover object-center"
+                      className="interaction-image-zoom object-cover object-center"
                     />
                     {project.visualNote ? (
                       <Badge
@@ -787,10 +788,13 @@ export function ProjectsDeck({
                     <TextLink
                       href={actionHref}
                       tabIndex={isActive ? undefined : -1}
-                      className="inline-flex shrink-0 items-center gap-1 font-sans text-sm font-semibold text-primary no-underline hover:text-primary-hover hover:no-underline"
+                      className="group/project-link inline-flex shrink-0 items-center gap-1 font-sans text-sm font-semibold text-primary no-underline hover:text-electric-hover hover:no-underline"
                     >
                       <span>{actionLabel}</span>
-                      <ArrowUpRight aria-hidden className="size-4 shrink-0" />
+                      <ArrowUpRight
+                        aria-hidden
+                        className="size-4 shrink-0 transition-transform duration-(--duration-interaction) ease-(--ease-reveal) group-hover/project-link:translate-x-1"
+                      />
                     </TextLink>
                   </div>
                 </article>
@@ -811,7 +815,7 @@ export function ProjectsDeck({
             className="type-meta text-muted-foreground select-none"
             aria-hidden="true"
           >
-            <span className="font-semibold text-foreground">
+            <span className="font-semibold text-electric">
               {formatCounter(safeActiveIndex)}
             </span>
             <span className="mx-1.5 text-border-strong">/</span>
@@ -826,7 +830,7 @@ export function ProjectsDeck({
               onClick={handlePrevious}
               disabled={safeActiveIndex <= 0}
               aria-label={previousLabel}
-              className="size-10 border-primary/50 bg-surface-raised text-primary hover:border-primary hover:bg-accent hover:text-primary-hover disabled:cursor-not-allowed disabled:opacity-40 sm:size-11"
+              className="interaction-carousel-control size-10 border-primary/50 bg-surface-raised text-primary disabled:cursor-not-allowed disabled:opacity-40 sm:size-11"
             >
               <ChevronLeft aria-hidden />
             </Button>
@@ -837,7 +841,7 @@ export function ProjectsDeck({
               onClick={handleNext}
               disabled={safeActiveIndex >= projectCount - 1}
               aria-label={nextLabel}
-              className="size-10 border-primary/50 bg-surface-raised text-primary hover:border-primary hover:bg-accent hover:text-primary-hover disabled:cursor-not-allowed disabled:opacity-40 sm:size-11"
+              className="interaction-carousel-control size-10 border-primary/50 bg-surface-raised text-primary disabled:cursor-not-allowed disabled:opacity-40 sm:size-11"
             >
               <ChevronRight aria-hidden />
             </Button>

@@ -42,12 +42,13 @@ export function ProcessSection({ content }: { content: ProcessContent }) {
             lead={content.lead}
             placeholder={false}
             placeholderLabel=""
+            revealVariant="left"
             className="[&>h2]:type-h1 [&>h2]:max-w-[12ch] [&>p:first-child]:text-muted-foreground [&>p:last-child]:type-body [&>p:last-child]:max-w-[42ch] [&>p:last-child]:text-muted-foreground"
           />
 
           {content.image ? (
             <div
-              data-reveal="media"
+              data-image-reveal=""
               className="relative aspect-video w-full overflow-hidden rounded-image border border-border bg-surface-raised"
             >
               {hasRenderableImage ? (
@@ -103,9 +104,9 @@ export function ProcessSection({ content }: { content: ProcessContent }) {
             return (
               <li
                 key={step.id}
-                data-reveal=""
+                data-reveal="right"
                 style={revealIndex(index)}
-                className="relative flex flex-col rounded-card border border-border/70 bg-card p-6 shadow-xs"
+                className="interaction-card-lift relative flex flex-col rounded-card border border-border/70 bg-card p-6 shadow-xs"
               >
                 {/* Desktop horizontal connector line bridging the gap between cards */}
                 {!isLast ? (
@@ -127,7 +128,7 @@ export function ProcessSection({ content }: { content: ProcessContent }) {
                   </span>
                   <span
                     aria-hidden="true"
-                    className="font-sans text-xs font-semibold text-foreground/80 tabular-nums"
+                    className="font-sans text-xs font-semibold text-electric tabular-nums"
                   >
                     {step.stepNumber}
                   </span>

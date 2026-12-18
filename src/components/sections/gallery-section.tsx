@@ -32,6 +32,7 @@ export function GallerySection({
                 lead={content.lead}
                 placeholder={Boolean(content.placeholder)}
                 placeholderLabel={placeholderLabel}
+                revealVariant="right"
                 className="max-w-2xl [&>h2]:type-h1 [&>p:first-child]:text-muted-foreground [&>p:last-child]:type-body [&>p:last-child]:text-muted-foreground"
               />
             }

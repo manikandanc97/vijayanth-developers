@@ -3,7 +3,14 @@
 import type { ReactNode } from "react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
-import { ArrowRight, ChevronLeft, ChevronRight, ImageIcon, X } from "lucide-react";
+import {
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+  ImageIcon,
+  Maximize2,
+  X,
+} from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -207,7 +214,7 @@ export function GalleryLightbox({
       </div>
 
       {/* Four-image editorial bento for mobile and tablet. */}
-      <div className="mt-8 grid min-w-0 grid-cols-2 gap-3 [--motion-stagger:60ms] lg:hidden">
+      <div className="mt-8 grid min-w-0 grid-cols-2 gap-3 [--motion-stagger:90ms] lg:hidden">
         {mobileFeaturedItems.map((item, index) => {
           const availableIdx = availableIndexById.get(item.id);
 
@@ -218,10 +225,13 @@ export function GalleryLightbox({
                 type="button"
                 onClick={() => openLightbox(availableIdx)}
                 aria-label={`View gallery image: ${item.caption}`}
-                data-reveal=""
+                aria-haspopup="dialog"
+                aria-controls="gallery-lightbox"
+                aria-expanded={activeIndex === availableIdx}
+                data-image-reveal=""
                 style={revealIndex(index)}
                 className={cn(
-                  "group relative block min-w-0 overflow-hidden rounded-image bg-secondary text-left",
+                  "interaction-image-group group relative block min-w-0 overflow-hidden rounded-image bg-secondary text-left after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:border-2 after:border-transparent after:transition-colors after:duration-(--duration-base) after:ease-(--ease-standard) hover:after:border-electric active:after:bg-electric-subtle aria-expanded:after:border-electric",
                   MOBILE_PLACEMENT_CLASSES[index]
                 )}
               >
@@ -235,8 +245,14 @@ export function GalleryLightbox({
                       ? "(max-width: 1023px) calc(100vw - 40px), 1px"
                       : "(max-width: 1023px) calc((100vw - 52px) / 2), 1px"
                   }
-                  className="object-cover object-center transition-transform duration-slow ease-reveal group-hover:scale-[1.03]"
+                  className="interaction-image-zoom object-cover object-center"
                 />
+                <span
+                  aria-hidden="true"
+                  className="interaction-expand-icon pointer-events-none absolute right-2.5 bottom-2.5 z-10 inline-flex size-8 items-center justify-center rounded-full border border-border/70 bg-background/90 text-foreground shadow-xs"
+                >
+                  <Maximize2 className="size-3.5" strokeWidth={1.75} />
+                </span>
               </button>
             );
           }
@@ -246,7 +262,7 @@ export function GalleryLightbox({
               key={item.id}
               role="img"
               aria-label={item.image.alt}
-              data-reveal=""
+              data-reveal="gallery"
               style={revealIndex(index)}
               className={cn(
                 "relative flex min-w-0 flex-col items-center justify-center gap-2 overflow-hidden rounded-image border border-border/80 bg-secondary/75 p-3 text-center",
@@ -286,7 +302,7 @@ export function GalleryLightbox({
       </div>
 
       {/* Existing 4-column, 3-row desktop Bento Grid. */}
-      <div className="mt-10 hidden grid-cols-4 grid-rows-[repeat(3,214px)] gap-5 [--motion-stagger:60ms] lg:grid">
+      <div className="mt-10 hidden grid-cols-4 grid-rows-[repeat(3,214px)] gap-5 [--motion-stagger:90ms] lg:grid">
         {items.map((item, index) => {
           const availableIdx = availableIndexById.get(item.id);
           const placementClass = PLACEMENT_CLASSES[item.placement];
@@ -298,10 +314,13 @@ export function GalleryLightbox({
                 type="button"
                 onClick={() => openLightbox(availableIdx)}
                 aria-label={`View gallery image: ${item.caption}`}
-                data-reveal=""
+                aria-haspopup="dialog"
+                aria-controls="gallery-lightbox"
+                aria-expanded={activeIndex === availableIdx}
+                data-image-reveal=""
                 style={revealIndex(index)}
                 className={cn(
-                  "group relative block w-full overflow-hidden rounded-card bg-secondary text-left",
+                  "interaction-image-group group relative block w-full overflow-hidden rounded-card bg-secondary text-left after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:border-2 after:border-transparent after:transition-colors after:duration-(--duration-base) after:ease-(--ease-standard) hover:after:border-electric active:after:bg-electric-subtle aria-expanded:after:border-electric",
                   placementClass
                 )}
               >
@@ -311,8 +330,14 @@ export function GalleryLightbox({
                   fill
                   loading="lazy"
                   sizes={getImageSizes(item.placement)}
-                  className="object-cover object-center transition-transform duration-slow ease-reveal group-hover:scale-[1.03]"
+                  className="interaction-image-zoom object-cover object-center"
                 />
+                <span
+                  aria-hidden="true"
+                  className="interaction-expand-icon pointer-events-none absolute right-3 bottom-3 z-10 inline-flex size-8 items-center justify-center rounded-full border border-border/70 bg-background/90 text-foreground shadow-xs"
+                >
+                  <Maximize2 className="size-3.5" strokeWidth={1.75} />
+                </span>
                 {item.isIllustrative ? (
                   <Badge
                     variant="outline"
@@ -330,7 +355,7 @@ export function GalleryLightbox({
               key={item.id}
               role="img"
               aria-label={item.image.alt}
-              data-reveal=""
+              data-reveal="gallery"
               style={revealIndex(index)}
               className={cn(
                 "relative flex w-full flex-col items-center justify-center gap-2 overflow-hidden rounded-card border border-border/80 bg-secondary/75 p-4 text-center",
@@ -353,6 +378,7 @@ export function GalleryLightbox({
 
       {/* Accessible fullscreen lightbox using native <dialog> top layer */}
       <dialog
+        id="gallery-lightbox"
         ref={dialogRef}
         closedby="any"
         aria-label="Gallery image viewer"

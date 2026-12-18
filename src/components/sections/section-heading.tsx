@@ -1,4 +1,5 @@
 import { PlaceholderTag } from "@/components/ui/placeholder-tag"
+import { revealIndex, type RevealVariant } from "@/lib/motion"
 import { cn } from "@/lib/utils"
 
 /* Section title block: optional eyebrow, h2, optional lead, optional placeholder marker. */
@@ -10,7 +11,10 @@ export function SectionHeading({
   align = "left",
   placeholder,
   placeholderLabel,
+  eyebrowClassName,
   className,
+  revealVariant = "",
+  revealOrder = 0,
 }: {
   id: string
   eyebrow?: string
@@ -19,11 +23,15 @@ export function SectionHeading({
   align?: "left" | "center"
   placeholder?: boolean
   placeholderLabel: string
+  eyebrowClassName?: string
   className?: string
+  revealVariant?: RevealVariant
+  revealOrder?: number
 }) {
   return (
     <div
-      data-reveal=""
+      data-reveal={revealVariant}
+      style={revealIndex(revealOrder)}
       className={cn(
         "flex flex-col gap-3.5",
         align === "center" && "items-center text-center",
@@ -31,7 +39,11 @@ export function SectionHeading({
       )}
     >
       <PlaceholderTag show={placeholder}>{placeholderLabel}</PlaceholderTag>
-      {eyebrow ? <p className="type-label text-primary">{eyebrow}</p> : null}
+      {eyebrow ? (
+        <p className={cn("type-label text-primary", eyebrowClassName)}>
+          {eyebrow}
+        </p>
+      ) : null}
       <h2 id={id} className="type-h2">
         {heading}
       </h2>

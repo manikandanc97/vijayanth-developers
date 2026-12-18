@@ -96,9 +96,12 @@ function ReviewCard({
   return (
     <Card
       {...(revealOffset !== undefined
-        ? { "data-reveal": "", style: revealIndex(revealOffset) }
+        ? { "data-reveal": "review", style: revealIndex(revealOffset) }
         : {})}
-      className={cn("flex flex-col justify-between p-8", className)}
+      className={cn(
+        "interaction-card-shadow flex flex-col justify-between p-8",
+        className
+      )}
     >
       <CardContent className="flex min-h-0 flex-1 flex-col p-0">
         <div className="flex items-center justify-between gap-3">
@@ -228,7 +231,6 @@ export function ReviewsCarousel({
         aria-roledescription="carousel"
         aria-label="Google reviews"
         onScroll={handleMobileScroll}
-        data-reveal=""
         className="mt-10 flex w-full max-w-full snap-x snap-mandatory overflow-x-auto overflow-y-hidden overscroll-x-contain scroll-smooth [scrollbar-width:none] motion-reduce:scroll-auto md:hidden [&::-webkit-scrollbar]:hidden"
       >
         {items.map((review, index) => (
@@ -236,6 +238,7 @@ export function ReviewsCarousel({
             key={review.id}
             review={review}
             index={index}
+            revealOffset={0}
             className="h-[340px] w-full min-w-full shrink-0 snap-start snap-always"
           />
         ))}
@@ -298,7 +301,7 @@ export function ReviewsCarousel({
             onClick={() => scrollToMobileReview(mobileIndex - 1)}
             disabled={mobileIndex === 0}
             aria-label="Previous review"
-            className="border-border bg-surface-raised text-foreground hover:bg-background"
+            className="interaction-carousel-control border-border bg-surface-raised text-foreground"
           >
             <ChevronLeft className="size-4" />
           </Button>
@@ -309,7 +312,7 @@ export function ReviewsCarousel({
             onClick={() => scrollToMobileReview(mobileIndex + 1)}
             disabled={mobileIndex >= items.length - 1}
             aria-label="Next review"
-            className="border-border bg-surface-raised text-foreground hover:bg-background"
+            className="interaction-carousel-control border-border bg-surface-raised text-foreground"
           >
             <ChevronRight className="size-4" />
           </Button>
@@ -326,7 +329,7 @@ export function ReviewsCarousel({
             }}
             disabled={!canPrev}
             aria-label="Previous reviews"
-            className="border-border bg-surface-raised text-foreground hover:bg-background"
+            className="interaction-carousel-control border-border bg-surface-raised text-foreground"
           >
             <ChevronLeft className="size-4" />
           </Button>
@@ -340,7 +343,7 @@ export function ReviewsCarousel({
             }}
             disabled={!canNext}
             aria-label="Next reviews"
-            className="border-border bg-surface-raised text-foreground hover:bg-background"
+            className="interaction-carousel-control border-border bg-surface-raised text-foreground"
           >
             <ChevronRight className="size-4" />
           </Button>

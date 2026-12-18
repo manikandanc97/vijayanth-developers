@@ -26,7 +26,7 @@ function TextLink({
 }: TextLinkProps) {
   const classes = cn(
     "link-inline",
-    withArrow && "group/link inline-flex items-center gap-1.5 no-underline hover:underline",
+    withArrow && "group/link inline-flex items-center gap-1.5 no-underline",
     className
   )
   const tabProps = newTab ? { target: "_blank", rel: "noopener noreferrer" } : {}
@@ -35,7 +35,7 @@ function TextLink({
       {children}
       {withArrow ? (
         <ArrowRight
-          className="size-4 shrink-0 transition-transform duration-(--duration-fast) ease-(--ease-standard) group-hover/link:translate-x-0.5"
+          className="size-4 shrink-0 transition-transform duration-(--duration-interaction) ease-(--ease-reveal) group-hover/link:translate-x-1"
           aria-hidden="true"
         />
       ) : null}

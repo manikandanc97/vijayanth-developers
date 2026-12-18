@@ -29,8 +29,8 @@ export function WhyVijayanthSection({
     >
       <div className="page-container grid grid-cols-1 items-center gap-8 lg:grid-cols-[45fr_55fr] lg:gap-14">
         {/* Left Column (45%): 4:5 Portrait Image + Floating Location Card */}
-        <div data-reveal="media" className="relative pb-5 sm:pr-4">
-          <div className="relative aspect-[4/5] w-full overflow-hidden rounded-hero bg-secondary">
+        <div data-image-reveal="" className="relative pb-5 sm:pr-4">
+          <div data-parallax="" className="motion-parallax relative aspect-[4/5] w-full overflow-hidden rounded-hero bg-secondary">
             <Image
               src={content.image.src}
               alt={content.image.alt}
@@ -65,7 +65,7 @@ export function WhyVijayanthSection({
 
         {/* Right Column (55%): Editorial Heading, Concise Intro & Vertical Features */}
         <div className="flex flex-col items-start gap-8">
-          <div data-reveal="" className="flex flex-col items-start gap-3.5">
+          <div data-reveal="left" className="flex flex-col items-start gap-3.5">
             <PlaceholderTag show={Boolean(content.placeholder)}>
               {placeholderLabel}
             </PlaceholderTag>
@@ -89,12 +89,12 @@ export function WhyVijayanthSection({
               return (
                 <li
                   key={feature.id}
-                  data-reveal=""
+                  data-reveal="right"
                   style={revealIndex(index + 1)}
-                  className="flex items-start gap-4"
+                  className="interaction-icon-trigger flex items-start gap-4"
                 >
                   <span
-                    className="inline-flex size-12 shrink-0 items-center justify-center rounded-full border border-border bg-secondary text-primary"
+                    className="interaction-icon-color inline-flex size-12 shrink-0 items-center justify-center rounded-full border border-border bg-secondary text-electric"
                     aria-hidden="true"
                   >
                     <Icon className="size-5 shrink-0" strokeWidth={1.75} />

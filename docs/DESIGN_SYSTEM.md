@@ -35,7 +35,7 @@ Soft Architectural Luxury: warm Light Ivory and Sand Beige grounds, anchored by 
 | `--electric-700` | `#5600CA` | Restrained accent hover |
 | `--electric-600` | `#6A2BE0` | **Electric Purple** — restrained accent, accessible focus ring |
 | `--electric-300` | `#B39DFF` | Restrained accent & focus ring on forest surfaces |
-| `--electric-100` | `#ECE6FF` | Selection, subtle accent fill |
+| `--electric-100` | `#EFE7FC` | Soft accent background for selection and badges |
 | `--danger-600` | `#B3261E` | Errors |
 
 ### Semantic tokens (use these via Tailwind)
@@ -61,6 +61,22 @@ Soft Architectural Luxury: warm Light Ivory and Sand Beige grounds, anchored by 
 | `text-destructive` | danger-600 | `#FF9A8F` | Errors |
 
 > Note: shadcn's `accent` token remains the neutral hover background for outline/ghost controls; the Electric Purple brand accent is **`electric`**.
+
+### Electric Purple usage
+
+Electric Purple is a restrained luxury accent, targeted at roughly 5% of visible UI color. Use semantic `electric` tokens only; never duplicate the palette hex values in components.
+
+- Header: active navigation underline on the light navbar only. Transparent hero navigation keeps white indicators.
+- About Us: section eyebrow and value icons.
+- Our Expertise: Upcoming badge and active carousel indicator.
+- Our Developments: active slide number and secondary-link hover.
+- Why Vijayanth: feature icons only; icon backgrounds remain Sand Beige.
+- Methodology: step numbers only; cards and step icons remain unchanged.
+- Gallery: image hover and selected-image borders/tints.
+- Google Reviews: enabled carousel-control hover only. Google logo colors and rating stars remain unchanged.
+- Focus: `electric-600` on light surfaces and the lighter `electric-300` token on `.dark` or `.focus-on-dark` forest/photographic surfaces.
+
+Do not use Electric Purple for primary CTAs, gradients, neon effects, large surfaces, the hero, statistics, contact banner, footer, Google branding, or rating stars. Primary CTA buttons remain Forest Green.
 
 ### Verified contrast (WCAG 2.1)
 
@@ -154,12 +170,12 @@ Both fonts are self-hosted by Next.js at build time with zero runtime external f
 
 | Variant | Use |
 | --- | --- |
-| `default` | Primary action on light backgrounds: Forest Green (`#1F4430`), Light Ivory (`#FAF6EE`) text, Deep Forest Green (`#113724`) hover. |
-| `outline` | Secondary action on light backgrounds: Forest Green border and text. |
+| `default` | Primary action on light backgrounds: Forest Green (`#1F4430`), Light Ivory (`#FAF6EE`) text, Deep Forest Green (`#113724`) hover; trailing arrows translate 4px. |
+| `outline` | Secondary action on light backgrounds: Forest Green border and text, filling Forest Green with contrasting text on hover. |
 | `inverse` | Primary action on dark backgrounds (hero, dark banners): Sand Beige (`#EEE5D3`) with Forest Green (`#1F4430`) text, Light Ivory hover. |
 | `inverse-outline` | Secondary action on dark backgrounds: transparent with Sand Beige (`#EEE5D3`) border and Light Ivory (`#FAF6EE`) text. |
 | `secondary` | Sand Beige low-emphasis action. |
-| `electric` | Restrained Electric Purple accent (`#6A2BE0` / hover `#5600CA`). |
+| `electric` | Restrained non-primary status/action accent (`#6A2BE0` / hover `#5600CA`); never a primary marketing CTA. |
 | `ghost` | Navigation toggles, icon actions. |
 | `destructive` | Irreversible admin actions only. |
 | `link` | Inline text action styled as a link. |
@@ -187,15 +203,71 @@ Variants: `default` (raised + border), `sunken` (sand band, no border), `elevate
 
 ### Section Heading — `section-heading.tsx`
 
-`<SectionHeading id eyebrow heading lead align placeholder placeholderLabel />` renders optional `PlaceholderTag`, optional `eyebrow` (`type-label`), `h2` (`type-h2`), and optional `lead` (`type-lead`).
+`<SectionHeading id eyebrow heading lead align placeholder placeholderLabel eyebrowClassName revealVariant revealOrder />` renders optional `PlaceholderTag`, optional `eyebrow` (`type-label`), `h2` (`type-h2`), and optional `lead` (`type-lead`). Use `eyebrowClassName` only for section-specific semantic color treatment; use `revealVariant` to opt into the section's directional motion rather than repeating a universal heading effect.
 
 ## 7. Interaction, focus & motion
 
-- **Focus**: Every focusable element shows a 2px `outline-ring` (Electric Purple) with 2px offset on `:focus-visible` (inputs use 0 offset).
-- **Motion tokens**: `--duration-fast` (`180ms`), `--duration-base` (`240ms`), `--duration-slow` (`500ms`); `--ease-standard` (`cubic-bezier(0.2, 0, 0, 1)`), `--ease-reveal` (`cubic-bezier(0.16, 1, 0.3, 1)`).
+- **Focus**: Every focusable element shows a 2px `outline-ring` with 2px offset on `:focus-visible` (inputs use 0 offset). Light surfaces use Electric Purple (`electric-600`); `.dark` forest surfaces and dark photographic surfaces marked `.focus-on-dark` use the lighter contrasting `electric-300` without changing their other theme tokens.
+- **Motion tokens**: `--duration-fast` (`180ms`) for non-hover state feedback, `--duration-base` (`240ms`) and `--duration-interaction` (`300ms`) for hover interactions, and `--duration-slow` (`500ms`) for non-hover transitions. Scroll motion uses `--duration-reveal` (`760ms`), `--duration-reveal-media` (`800ms`), `--duration-image-reveal` (`800ms`), `--duration-count` (`850ms`), `--motion-stagger` (`90ms`), and `--motion-distance` (`22px`). The shared luxury ease is `--ease-reveal: cubic-bezier(0.22, 1, 0.36, 1)`.
 - **Reduced motion**: `prefers-reduced-motion: reduce` collapses animations and transitions to `0.01ms` and disables smooth scrolling globally.
-- **Scroll reveals** (`globals.css` → "Motion system", `src/lib/motion.ts`, `src/components/motion/reveal-observer.tsx`): add `data-reveal` (`""` fade + rise, `"media"` fade + image settle, `"line-x"`/`"line-y"` connector draw) and optionally `style={revealIndex(n)}` for stagger. Tokens: `--duration-reveal` 600ms (500ms mobile), `--duration-reveal-media` 650ms, `--motion-stagger` 80ms (60ms mobile; override per group, e.g. `[--motion-stagger:100ms]`), `--motion-distance` 16px (12px mobile). Each element animates once. Content is hidden only while `<html>` has `.motion-armed` (head script; skipped for reduced motion, removed after 4s if the observer never starts), so no-JS and failed hydration stay fully visible. Reveals use `animation-fill-mode: backwards`, so they never override hover transforms.
-- **Hero entrance**: `.motion-hero-title` (headline moves only, never transparent, so LCP is not delayed) and `.motion-hero-rise` for supporting copy, CTAs, and controls; pure CSS on first paint.
+- **Scroll reveals** (`globals.css` → "Motion system", `src/lib/motion.ts`, `src/components/motion/reveal-observer.tsx`): one page-level `IntersectionObserver` uses a `0 0 -10% 0` root margin and adaptive `15%`, `20%`, or `25%` target visibility. Exceptionally tall targets cap the ratio at 80% of their maximum reachable intersection so they cannot become permanently pending. Text/card targets (`data-reveal`) and independent image targets (`data-image-reveal`) animate once and are immediately unobserved. Resize, `pageshow`, hash navigation, and the initial restored viewport receive geometry checks without scroll-frame React updates.
+- **Hero entrance**: `.motion-hero-title` uses a bottom-up editorial mask; `.motion-hero-rise` staggers supporting content; `.motion-hero-cinematic` provides the active image's 900ms settle without changing layout or carousel behavior.
+
+### Reusable scroll-motion variants
+
+Use `data-reveal` with `revealIndex(n)` rather than component-local observers or scroll listeners:
+
+| Variant | Use |
+| --- | --- |
+| `data-reveal=""` | Standard opacity + rise for quiet supporting UI only. Do not use it as a universal section-heading effect. |
+| `data-reveal="left"` / `"right"` | Editorial directional entrances for split-layout copy and sequential features. |
+| `data-reveal="stat"` | Opacity-only support for one-time statistic count-up. |
+| `data-reveal="subtle"` | Minimal 16px fade-up for contact banners, footer groups, and quiet supporting UI. |
+| `data-image-reveal` | Visible-by-default image entrance: scale `1.03` to `1` over `800ms`. No opacity, visibility, clip-path, or wrapper concealment. |
+| `data-reveal="coverflow"` | Right-side translate and `0.985` scale entrance on the expertise carousel wrapper; no scroll-related opacity. |
+| `data-reveal="project-deck"` | Sequentially animates `.motion-project-card` with CSS longhand transforms, preserving each card's carousel-owned `transform`; no scroll-related opacity. |
+| `data-reveal="gallery"` | Opacity entrance for empty gallery placeholders only; real image tiles use `data-image-reveal`. |
+| `data-reveal="review"` | Restrained horizontal card entrance without opacity, so profile images remain visible. |
+| `data-reveal="contact"` | Staggered copy only; its image uses `data-image-reveal`. |
+| `data-reveal="footer"` | Opacity only. |
+| `data-reveal="line-x"` / `"line-y"` | Connector-line drawing only. |
+
+- Scroll-reveal durations stay between 600–800ms, translations between 16–24px, and stagger intervals between 80–100ms. The separate hero cinematic settle may run for `900ms`.
+- Mobile uses 620–680ms, 16px translation, and 80ms stagger; spatial complexity and parallax are removed.
+- Numeric statistics use `data-count-to` inside an observed reveal. Keep the final formatted value in the server-rendered text and keep suffixes such as `+` outside the animated span.
+- `data-image-reveal` keeps wrappers and images visible at every lifecycle stage. Before entry the image is scaled to `1.03`; entry animates it to `1` using `800ms cubic-bezier(0.22, 1, 0.36, 1)`. Reduced motion renders it immediately at `1`. The observer also removes stale inline `opacity`, `visibility`, and `clip-path` values without touching Next.js Image positioning or dimensions.
+- Restrained Why Vijayanth image parallax uses `data-parallax` and `.motion-parallax`, is capped at 10px, runs only on desktop with hover/fine-pointer input and without reduced motion, and is coordinated by the existing `RevealObserver` requestAnimationFrame loop.
+- Inner pages must render exactly one `<RevealObserver />` after their content. Never create per-section observers, duplicate animation initialization, scroll hijacking, pinned sections, or custom smooth-scroll behavior.
+- Observe logical content groups, cards, and media individually. Never put a reveal target on an entire long section or trigger below-fold groups from the section's top boundary. Content is visible by default; `.motion-armed` is added only after registration and is removed on cleanup.
+- Put reveal motion on stable outer wrappers when a child already owns `transform` for hover, dragging, coverflow, or stacked-card positioning. Reveal animations use `animation-fill-mode: backwards` and return control to component interaction styles after completion.
+
+### Homepage editorial sequence
+
+| Section | Motion treatment |
+| --- | --- |
+| Hero | Masked headline, staggered supporting copy, cinematic active-image settle and crossfade. |
+| About | Visible image scale settle, opposing copy directions, and staggered vision/value entrances. |
+| Statistics | One-time count-up with final server-rendered values as the fallback. |
+| Expertise | Left-column reveal and transform-isolated coverflow entrance. |
+| Developments | Left editorial copy followed by sequential stacked cards. |
+| Why Vijayanth | Desktop-only subtle image parallax and sequential feature entrances. |
+| Methodology | Sequential cards with connector-line progression. |
+| Gallery | Staggered, always-visible `1.03` to `1` image settles. |
+| Reviews | Subtle horizontal card stagger. |
+| Contact | Visible image scale settle and staggered text/actions. |
+| Footer | Minimal opacity transition. |
+
+### Hover interaction standards
+
+- Hover effects run only inside `(hover: hover) and (pointer: fine)` behavior, either through Tailwind hover variants or the shared interaction utilities in `globals.css`.
+- Hover motion lasts 200–400ms and uses smooth ease-out timing. Animate only `color`, `background-color`, `border-color`, `box-shadow`, `opacity`, `scale`, `translate`, or `transform` as needed; never use `transition-all`.
+- Primary buttons darken to Deep Forest Green; outline buttons fill Forest Green; trailing arrows move at most 4px.
+- `.link-inline` uses an animated 1px underline reveal. Arrow links move at most 4px.
+- `.interaction-image-group` with `.interaction-image-zoom` provides a maximum `1.03` image-only zoom, keeping carousel/card transforms isolated.
+- `.interaction-card-lift` lifts cards by at most 3px with `shadow-sm`; `.interaction-card-shadow` adds only `shadow-sm` without movement.
+- `.interaction-carousel-control` uses Electric Purple hover states on light surfaces only and excludes disabled controls. Dark-surface controls retain their contrasting local treatment.
+- `.interaction-expand-icon`, `.interaction-icon-color`, and `.interaction-icon-northeast` provide restrained icon reveal, color, and directional movement without hiding essential content.
+- Keyboard focus remains independent of hover. Reduced-motion mode suppresses zoom, lift, and directional movement while preserving immediate color and visibility feedback.
 
 ## 8. Content separation
 

@@ -7,7 +7,7 @@ import type { SiteSettings } from "@/types/content"
 import { revealIndex } from "@/lib/motion"
 
 const FOOTER_LINK_CLASS =
-  "inline-flex min-h-9 w-fit items-center rounded-sm type-footer text-primary-foreground/90 transition-colors duration-(--duration-fast) ease-(--ease-standard) hover:text-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
+  "inline-flex min-h-9 w-fit items-center rounded-sm type-footer text-primary-foreground/90 transition-colors duration-(--duration-base) ease-(--ease-standard) hover:text-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
 
 export function SiteFooter({ settings }: { settings: SiteSettings }) {
   const { footer } = settings
@@ -20,12 +20,12 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
       className="bg-primary pt-16 pb-8 text-primary-foreground lg:pt-20 lg:pb-10"
     >
       <div className="page-container">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+        <div
+          data-reveal="footer"
+          className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-8"
+        >
           {/* Column 1: Brand Logo, Introduction & Social Links */}
-          <div
-            data-reveal=""
-            className="flex flex-col items-start gap-5 md:col-span-2 lg:col-span-4 lg:pr-6"
-          >
+          <div className="flex flex-col items-start gap-5 md:col-span-2 lg:col-span-4 lg:pr-6">
             <Link
               href="/"
               aria-label={`${settings.brandName} Home`}
@@ -51,7 +51,7 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
             >
               {settings.socialLinks.map((item) => {
                 const iconClasses =
-                  "inline-flex size-10 items-center justify-center rounded-full border border-outline-forest text-secondary/90 transition-colors duration-(--duration-fast) ease-(--ease-standard)"
+                  "inline-flex size-10 items-center justify-center rounded-full border border-outline-forest text-secondary/90 transition-[color,background-color,border-color] duration-(--duration-base) ease-(--ease-standard)"
 
                 if (item.verified && item.href) {
                   return (
@@ -89,8 +89,6 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
           {/* Column 2: Quick Links */}
           <nav
             aria-labelledby="footer-quick-links-heading"
-            data-reveal=""
-            style={revealIndex(1)}
             className="lg:col-span-2"
           >
             <h2
@@ -113,8 +111,6 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
           {/* Column 3: Our Developments */}
           <nav
             aria-labelledby="footer-developments-heading"
-            data-reveal=""
-            style={revealIndex(2)}
             className="lg:col-span-3"
           >
             <h2
@@ -135,7 +131,7 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
           </nav>
 
           {/* Column 4: Contact Us */}
-          <div data-reveal="" style={revealIndex(3)} className="md:col-span-2 lg:col-span-3">
+          <div className="md:col-span-2 lg:col-span-3">
             <h2 className="font-sans type-label text-secondary">
               {footer.contactHeading}
             </h2>
@@ -153,7 +149,7 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
               {isContactVerified ? (
                 <a
                   href={phoneHref}
-                  className="inline-flex min-h-9 w-fit items-center gap-2.5 tabular-nums text-primary-foreground/90 transition-colors duration-(--duration-fast) hover:text-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
+                  className="inline-flex min-h-9 w-fit items-center gap-2.5 tabular-nums text-primary-foreground/90 transition-colors duration-(--duration-base) ease-(--ease-standard) hover:text-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
                 >
                   <Phone
                     aria-hidden="true"
@@ -174,7 +170,7 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
               {isContactVerified ? (
                 <a
                   href={`mailto:${settings.email}`}
-                  className="inline-flex min-h-9 w-fit items-center gap-2.5 break-all text-primary-foreground/90 transition-colors duration-(--duration-fast) hover:text-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
+                  className="inline-flex min-h-9 w-fit items-center gap-2.5 break-all text-primary-foreground/90 transition-colors duration-(--duration-base) ease-(--ease-standard) hover:text-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
                 >
                   <Mail
                     aria-hidden="true"
@@ -206,7 +202,7 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
         </div>
 
         {/* Bottom Divider & Copyright Bar */}
-        <div data-reveal="" style={revealIndex(1)} className="mt-12 flex flex-col gap-3 border-t border-outline-forest pt-6 type-footer text-secondary/85 sm:flex-row sm:items-center sm:justify-between">
+        <div data-reveal="footer" style={revealIndex(1)} className="mt-12 flex flex-col gap-3 border-t border-outline-forest pt-6 type-footer text-secondary/85 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-none">
             &copy; <CopyrightYear /> {footer.copyrightName}. All rights reserved.
           </p>
@@ -216,7 +212,7 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
               href={footer.developerUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-medium text-primary-foreground underline decoration-secondary/50 underline-offset-4 transition-colors duration-(--duration-fast) hover:text-secondary hover:decoration-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
+              className="font-medium text-primary-foreground underline decoration-secondary/50 underline-offset-4 transition-[color,text-decoration-color] duration-(--duration-base) ease-(--ease-standard) hover:text-secondary hover:decoration-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
             >
               {footer.developerName}
               <span className="sr-only"> (opens in a new tab)</span>

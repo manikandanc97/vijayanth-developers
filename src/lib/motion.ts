@@ -5,8 +5,60 @@ import type { CSSProperties } from "react"
  * these helpers only wire elements to them.
  */
 
-/** Values for the `data-reveal` attribute. "" = fade + 16px rise. */
-export type RevealVariant = "" | "media" | "line-x" | "line-y"
+/** Values for the `data-reveal` attribute. "" = fade + tokenized rise. */
+export type RevealVariant =
+  | ""
+  | "left"
+  | "right"
+  | "stat"
+  | "subtle"
+  | "coverflow"
+  | "project-deck"
+  | "gallery"
+  | "review"
+  | "contact"
+  | "footer"
+  | "line-x"
+  | "line-y"
+
+/**
+ * Shared viewport policy for every scroll-triggered entrance.
+ *
+ * Dense observer thresholds let each target choose an adaptive activation point
+ * without creating an observer per element. The preferred range is 15-25%; the
+ * calculation only drops below it when a target is too tall to ever reach 15%.
+ */
+export const VIEWPORT_MOTION = {
+  rootMargin: "0px 0px -10% 0px",
+  compactThreshold: 0.25,
+  defaultThreshold: 0.2,
+  tallThreshold: 0.15,
+  reachableThresholdRatio: 0.8,
+  observerThresholds: Array.from({ length: 26 }, (_, index) => index / 100),
+} as const
+
+export function getRevealVisibilityThreshold(
+  targetHeight: number,
+  viewportHeight: number
+) {
+  if (targetHeight <= 0 || viewportHeight <= 0) {
+    return VIEWPORT_MOTION.tallThreshold
+  }
+
+  const heightRatio = targetHeight / viewportHeight
+  const preferredThreshold =
+    heightRatio <= 0.5
+      ? VIEWPORT_MOTION.compactThreshold
+      : heightRatio <= 1
+        ? VIEWPORT_MOTION.defaultThreshold
+        : VIEWPORT_MOTION.tallThreshold
+  const maximumReachableRatio = Math.min(1, viewportHeight / targetHeight)
+
+  return Math.min(
+    preferredThreshold,
+    maximumReachableRatio * VIEWPORT_MOTION.reachableThresholdRatio
+  )
+}
 
 /** Position in a staggered group (delay = index × --motion-stagger). */
 export function revealIndex(index: number): CSSProperties {
@@ -20,13 +72,3 @@ export function reveal(variant: RevealVariant = "", index?: number) {
     ...(index ? { style: revealIndex(index) } : {}),
   }
 }
-
-/** How long the head script waits for <RevealObserver /> before un-hiding everything. */
-export const REVEAL_FAILSAFE_MS = 4000
-
-/*
- * Runs in <head> before first paint. Arms the hidden state only when motion is allowed and
- * IntersectionObserver exists; disarms again if the observer has not started in time
- * (e.g. JS failed to hydrate), so content can never stay invisible.
- */
-export const MOTION_BOOT_SCRIPT = `(function(){try{var d=document.documentElement;if(!("IntersectionObserver" in window)||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;d.classList.add("motion-armed");setTimeout(function(){if(!d.hasAttribute("data-motion-ready"))d.classList.remove("motion-armed")},${REVEAL_FAILSAFE_MS})}catch(e){}})();`

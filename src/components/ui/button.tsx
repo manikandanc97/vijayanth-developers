@@ -19,13 +19,13 @@ import { cn } from "@/lib/utils"
  *   link            Inline text action.
  */
 const buttonVariantsBase = cva(
-  "group/button inline-flex shrink-0 cursor-pointer items-center justify-center rounded-button border border-transparent bg-clip-padding font-sans font-medium whitespace-nowrap select-none transition-[color,background-color,border-color,box-shadow] duration-(--duration-fast) ease-(--ease-standard) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:not-aria-[haspopup]:translate-y-px [&_[data-icon=inline-end]]:transition-transform [&_[data-icon=inline-end]]:duration-(--duration-base) [&_[data-icon=inline-end]]:ease-(--ease-standard) hover:[&_[data-icon=inline-end]]:translate-x-0.5 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/button inline-flex shrink-0 cursor-pointer items-center justify-center rounded-button border border-transparent bg-clip-padding font-sans font-medium whitespace-nowrap select-none transition-[color,background-color,border-color,box-shadow] duration-(--duration-base) ease-(--ease-standard) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:not-aria-[haspopup]:translate-y-px [&_[data-icon=inline-end]]:transition-transform [&_[data-icon=inline-end]]:duration-(--duration-interaction) [&_[data-icon=inline-end]]:ease-(--ease-reveal) hover:[&_[data-icon=inline-end]]:translate-x-1 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
         default: "bg-primary text-primary-foreground hover:bg-primary-hover",
         outline:
-          "border-primary bg-transparent text-primary hover:border-primary-hover hover:bg-accent hover:text-primary-hover aria-expanded:bg-accent",
+          "border-primary bg-transparent text-primary hover:border-primary hover:bg-primary hover:text-primary-foreground aria-expanded:bg-primary aria-expanded:text-primary-foreground",
         inverse:
           "bg-secondary text-primary hover:bg-background hover:text-primary-hover",
         "inverse-outline":

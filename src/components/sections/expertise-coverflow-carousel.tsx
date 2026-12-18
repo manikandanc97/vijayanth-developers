@@ -203,7 +203,7 @@ export function ExpertiseCoverflowCarousel({
                 }
               }}
               className={cn(
-                "absolute flex h-[430px] w-[280px] flex-col overflow-hidden rounded-card border border-border bg-background will-change-transform sm:w-[360px] lg:w-[380px]",
+                "interaction-image-group absolute flex h-[430px] w-[280px] flex-col overflow-hidden rounded-card border border-border bg-background will-change-transform sm:w-[360px] lg:w-[380px]",
                 isCenter && "shadow-[0_18px_40px_-14px_rgba(22,38,28,0.14)]"
               )}
               style={{
@@ -222,7 +222,7 @@ export function ExpertiseCoverflowCarousel({
                   loading="lazy"
                   sizes="(min-width: 1024px) 380px, (min-width: 640px) 360px, 280px"
                   draggable={false}
-                  className="pointer-events-none object-cover object-center"
+                  className="interaction-image-zoom pointer-events-none object-cover object-center"
                 />
                 {service.visualNote ? (
                   <Badge
@@ -238,8 +238,8 @@ export function ExpertiseCoverflowCarousel({
                 <div className="flex flex-col items-start gap-1">
                   {service.status ? (
                     <Badge
-                      variant="secondary"
-                      className="px-2 py-1 text-primary"
+                      variant="electric"
+                      className="px-2 py-1"
                     >
                       {service.status}
                     </Badge>
@@ -274,7 +274,7 @@ export function ExpertiseCoverflowCarousel({
           id="expertise-prev"
           onClick={() => goTo(activeIndex - 1)}
           aria-label="Previous service"
-          className="inline-flex size-[44px] cursor-pointer items-center justify-center rounded-full border border-border bg-background text-foreground transition-colors duration-(--duration-fast) ease-(--ease-standard) hover:border-primary hover:bg-primary hover:text-primary-foreground active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          className="interaction-carousel-control inline-flex size-[44px] cursor-pointer items-center justify-center rounded-full border border-border bg-background text-foreground active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
           <ChevronLeft
             className="size-[18px] shrink-0"
@@ -304,8 +304,8 @@ export function ExpertiseCoverflowCarousel({
                 <span
                   data-dot-pill=""
                   className={cn(
-                    "block h-2 rounded-full transition-all duration-(--duration-fast)",
-                    active ? "w-6 bg-primary" : "w-2 bg-border"
+                    "block h-2 rounded-full transition-[width,background-color] duration-(--duration-base) ease-(--ease-standard)",
+                    active ? "w-6 bg-electric" : "w-2 bg-border"
                   )}
                 />
               </button>
@@ -318,7 +318,7 @@ export function ExpertiseCoverflowCarousel({
           id="expertise-next"
           onClick={() => goTo(activeIndex + 1)}
           aria-label="Next service"
-          className="inline-flex size-[44px] cursor-pointer items-center justify-center rounded-full border border-border bg-background text-foreground transition-colors duration-(--duration-fast) ease-(--ease-standard) hover:border-primary hover:bg-primary hover:text-primary-foreground active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          className="interaction-carousel-control inline-flex size-[44px] cursor-pointer items-center justify-center rounded-full border border-border bg-background text-foreground active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
           <ChevronRight
             className="size-[18px] shrink-0"

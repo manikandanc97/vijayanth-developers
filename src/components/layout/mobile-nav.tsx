@@ -114,7 +114,7 @@ export function MobileNav({
             "fixed top-[max(1rem,env(safe-area-inset-top))] right-[var(--spacing-gutter)] z-50",
           transparent && !open
             ? "border-secondary/60 bg-foreground/55 text-primary-foreground backdrop-blur-xs hover:border-secondary hover:bg-foreground/75 hover:text-primary-foreground"
-            : "border-primary bg-background text-primary hover:border-primary-hover hover:bg-accent hover:text-primary-hover"
+            : "border-primary bg-background text-primary hover:border-primary hover:bg-primary hover:text-primary-foreground"
         )}
       >
         <span className="relative size-5" aria-hidden="true">

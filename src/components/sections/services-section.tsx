@@ -45,32 +45,35 @@ export function ServicesSection({
       <div className="page-container">
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[30fr_70fr] lg:gap-12">
           {/* Left Column (30% Desktop): Eyebrow, Heading, Description & Forest Green CTA */}
-          <div
-            data-reveal=""
-            className="flex flex-col items-start gap-4 text-left md:items-center md:text-center lg:items-start lg:text-left"
-          >
+          <div className="flex flex-col items-start gap-4 text-left md:items-center md:text-center lg:items-start lg:text-left">
             <PlaceholderTag show={Boolean(content.placeholder)}>
               {placeholderLabel}
             </PlaceholderTag>
 
-            <p className="type-label tracking-widest text-muted-foreground">
+            <p data-reveal="left" className="type-label tracking-widest text-muted-foreground">
               {content.eyebrow}
             </p>
 
             <h2
               id={`${content.anchorId}-heading`}
+              data-reveal="left"
+              style={revealIndex(1)}
               className="type-h1 text-foreground"
             >
               {renderAccentHeading(content.heading, content.headingAccent)}
             </h2>
 
             {content.lead ? (
-              <p className="type-lead max-w-md text-muted-foreground">
+              <p
+                data-reveal="left"
+                style={revealIndex(2)}
+                className="type-lead max-w-md text-muted-foreground"
+              >
                 {content.lead}
               </p>
             ) : null}
 
-            <div className="pt-1">
+            <div data-reveal="left" style={revealIndex(3)} className="pt-1">
               <Link
                 href={content.action.href}
                 className={buttonVariants({
@@ -85,7 +88,7 @@ export function ServicesSection({
           </div>
 
           {/* Right Column (70% Desktop): 3D Coverflow Service Carousel */}
-          <div data-reveal="" style={revealIndex(1)} className="min-w-0">
+          <div data-reveal="coverflow" style={revealIndex(2)} className="min-w-0">
             <ExpertiseCoverflowCarousel services={services} />
           </div>
         </div>

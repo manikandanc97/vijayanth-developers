@@ -48,7 +48,7 @@ export function ReviewsSection({
         <div className="mx-auto w-full max-w-[1152px]">
           {/* Two-column header: eyebrow/heading/lead on left, Google Rating Summary card on right */}
           <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">
-            <div data-reveal="" className="flex max-w-xl flex-col gap-3">
+            <div data-reveal="left" className="flex max-w-xl flex-col gap-3">
               <p className="type-label text-muted-foreground">
                 {content.eyebrow}
               </p>
@@ -62,7 +62,7 @@ export function ReviewsSection({
 
             {/* Compact Google Rating Summary card */}
             <div
-              data-reveal=""
+              data-reveal="right"
               style={revealIndex(1)}
               className="flex items-center gap-3.5 rounded-card border border-border bg-surface-raised px-5 py-3.5 shadow-xs"
             >

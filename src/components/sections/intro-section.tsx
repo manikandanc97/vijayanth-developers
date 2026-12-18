@@ -40,10 +40,12 @@ export function IntroSection({
             heading={content.heading}
             placeholder={Boolean(content.placeholder)}
             placeholderLabel={placeholderLabel}
-            className="lg:col-span-7 [&>h2]:type-h1 [&>h2]:max-w-[18ch] [&>p]:text-muted-foreground"
+            eyebrowClassName="text-electric"
+            revealVariant="left"
+            className="lg:col-span-7 [&>h2]:type-h1 [&>h2]:max-w-[18ch]"
           />
           <div
-            data-reveal=""
+            data-reveal="right"
             style={revealIndex(1)}
             className="flex flex-col items-start gap-2.5 lg:col-span-5 lg:pb-1"
           >
@@ -56,7 +58,7 @@ export function IntroSection({
         {/* 75:25 landscape visual + Forest Green vision card (equal 400px height on desktop) */}
         <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
           <div
-            data-reveal="media"
+            data-image-reveal=""
             className="relative aspect-[16/10] overflow-hidden rounded-image bg-secondary lg:col-span-9 lg:aspect-auto lg:h-[400px]"
           >
             <Image
@@ -78,7 +80,7 @@ export function IntroSection({
           </div>
 
           <div
-            data-reveal=""
+            data-reveal="right"
             style={revealIndex(1)}
             className="relative flex flex-col justify-between gap-6 overflow-hidden rounded-card bg-primary p-6 text-primary-foreground lg:col-span-3 lg:h-[400px]"
           >
@@ -122,9 +124,12 @@ export function IntroSection({
                 <a
                   href={content.action.href}
                   aria-label={content.action.label}
-                  className="relative inline-flex size-8 shrink-0 items-center justify-center rounded-full border border-secondary/70 bg-transparent text-secondary transition-colors after:absolute after:-inset-1.5 after:rounded-full hover:border-secondary hover:bg-secondary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-primary"
+                  className="interaction-icon-trigger relative inline-flex size-8 shrink-0 items-center justify-center rounded-full border border-secondary/70 bg-transparent text-secondary transition-[color,background-color,border-color] duration-(--duration-base) ease-(--ease-standard) after:absolute after:-inset-1.5 after:rounded-full hover:border-secondary hover:bg-secondary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-primary"
                 >
-                  <ArrowUpRight className="size-4" aria-hidden="true" />
+                  <ArrowUpRight
+                    className="interaction-icon-northeast size-4"
+                    aria-hidden="true"
+                  />
                 </a>
               </div>
             </div>
@@ -140,13 +145,13 @@ export function IntroSection({
             return (
               <div
                 key={value.id}
-                data-reveal=""
-                style={revealIndex(index)}
+                data-reveal="right"
+                style={revealIndex(index + 1)}
                 className={cn("flex items-center justify-start", alignment)}
               >
                 <div className="inline-flex items-center gap-3">
                   <Icon
-                    className="size-7 shrink-0 text-primary"
+                    className="size-7 shrink-0 text-electric"
                     strokeWidth={1.75}
                     aria-hidden="true"
                   />

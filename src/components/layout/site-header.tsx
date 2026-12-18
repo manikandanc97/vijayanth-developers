@@ -49,9 +49,9 @@ export function SiteHeader({ settings }: { settings: SiteSettings }) {
       <header
         id="site-header"
         className={cn(
-          "fixed inset-x-0 top-0 z-40 border-b transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300 ease-(--ease-standard) motion-reduce:transition-none",
+          "fixed inset-x-0 top-0 z-40 border-b transition-[background-color,border-color,box-shadow,backdrop-filter] duration-[400ms] ease-(--ease-reveal) motion-reduce:transition-none",
           isTransparent
-            ? "border-white/20 bg-transparent"
+            ? "focus-on-dark border-white/20 bg-transparent"
             : "border-border bg-background/95 shadow-xs backdrop-blur-md"
         )}
       >

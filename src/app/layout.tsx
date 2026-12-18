@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Inter } from "next/font/google";
 import { getSiteSettings } from "@/lib/content";
-import { MOTION_BOOT_SCRIPT } from "@/lib/motion";
 import "./globals.css";
 
 /*
@@ -40,12 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       className={`${cormorant.variable} ${inter.variable} h-full antialiased`}
-      // The motion boot script adds `motion-armed` to <html> before hydration.
-      suppressHydrationWarning
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: MOTION_BOOT_SCRIPT }} />
-      </head>
       <body className="flex min-h-full flex-col">{children}</body>
     </html>
   );

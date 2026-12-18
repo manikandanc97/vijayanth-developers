@@ -36,7 +36,7 @@
   --electric-700: #5600ca; /* restrained accent hover */
   --electric-600: #6a2be0; /* Electric Purple — restrained accent & focus ring */
   --electric-300: #b39dff; /* restrained accent on forest surfaces */
-  --electric-100: #ece6ff;
+  --electric-100: #efe7fc; /* soft accent background */
 
   --danger-600: #b3261e;
   --danger-300: #ff9a8f;
@@ -170,6 +170,11 @@
   color-scheme: dark;
 }
 
+/* Dark photographic/brand surfaces that do not otherwise use the full `.dark` theme. */
+.focus-on-dark {
+  --ring: var(--electric-300);
+}
+
 /* ---------- 3. Tailwind theme mapping ---------- */
 @theme inline {
   --color-background: var(--background);
@@ -259,10 +264,11 @@
 
   /* Motion */
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
-  --ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-reveal: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-exit: cubic-bezier(0.4, 0, 1, 1);
   --duration-fast: 180ms;
   --duration-base: 240ms;
+  --duration-interaction: 300ms;
   --duration-slow: 500ms;
   /* Section reveal tokens live in the "Motion system" block below (plain :root, always emitted). */
 
@@ -411,17 +417,132 @@
 
 /* Inline text link (body copy, footers). Buttons-as-links use buttonVariants instead. */
 @utility link-inline {
+  position: relative;
   color: var(--link);
-  text-decoration-line: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.22em;
-  text-decoration-color: color-mix(in oklab, currentColor 45%, transparent);
-  transition:
-    color var(--duration-fast) var(--ease-standard),
-    text-decoration-color var(--duration-fast) var(--ease-standard);
-  &:hover {
-    color: var(--link-hover);
-    text-decoration-color: currentColor;
+  text-decoration: none;
+  transition: color var(--duration-base) var(--ease-standard);
+  &::after {
+    position: absolute;
+    right: 0;
+    bottom: -0.08em;
+    left: 0;
+    height: 1px;
+    content: "";
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform var(--duration-interaction) var(--ease-reveal);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      color: var(--link-hover);
+    }
+    &:hover::after {
+      transform: scaleX(1);
+      transform-origin: left center;
+    }
+  }
+}
+
+/* ---------- Shared hover micro-interactions ---------- */
+@layer components {
+  .interaction-image-zoom {
+    transition: scale var(--duration-interaction) var(--ease-reveal);
+  }
+
+  .interaction-card-lift {
+    transition:
+      translate var(--duration-interaction) var(--ease-reveal),
+      box-shadow var(--duration-interaction) var(--ease-standard);
+  }
+
+  .interaction-card-shadow {
+    transition: box-shadow var(--duration-interaction) var(--ease-standard);
+  }
+
+  .interaction-icon-color {
+    transition:
+      color var(--duration-base) var(--ease-standard),
+      border-color var(--duration-base) var(--ease-standard),
+      background-color var(--duration-base) var(--ease-standard);
+  }
+
+  .interaction-icon-northeast {
+    transition: transform var(--duration-interaction) var(--ease-reveal);
+  }
+
+  .interaction-expand-icon {
+    opacity: 0;
+    translate: 0 3px;
+    transition:
+      opacity var(--duration-base) var(--ease-standard),
+      translate var(--duration-interaction) var(--ease-reveal);
+  }
+
+  .interaction-carousel-control {
+    transition:
+      color var(--duration-base) var(--ease-standard),
+      background-color var(--duration-base) var(--ease-standard),
+      border-color var(--duration-base) var(--ease-standard);
+  }
+
+  .interaction-image-group:focus-visible .interaction-expand-icon {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .interaction-image-group:hover .interaction-image-zoom {
+      scale: 1.03;
+    }
+
+    .interaction-card-lift:hover {
+      box-shadow: var(--shadow-sm);
+    }
+
+    .interaction-card-shadow:hover {
+      box-shadow: var(--shadow-sm);
+    }
+
+    .interaction-icon-trigger:hover .interaction-icon-color {
+      color: var(--electric-hover);
+    }
+
+    .interaction-icon-trigger:hover .interaction-icon-northeast {
+      transform: translate(2px, -2px);
+    }
+
+    .interaction-image-group:hover .interaction-expand-icon {
+      opacity: 1;
+      translate: 0 0;
+    }
+
+    .interaction-carousel-control.interaction-carousel-control:not(:disabled):hover {
+      border-color: var(--electric);
+      background-color: var(--electric);
+      color: var(--electric-foreground);
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .interaction-card-lift:hover {
+      translate: 0 -3px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .interaction-image-zoom {
+      scale: 1 !important;
+    }
+    .interaction-card-lift {
+      translate: none !important;
+    }
+    .interaction-icon-northeast {
+      transform: none !important;
+    }
+    .interaction-expand-icon {
+      translate: none !important;
+    }
   }
 }
 
@@ -533,33 +654,39 @@
 
 /* ---------- Motion system ----------
  * One set of timing tokens for every entrance on the site:
- *   micro-interactions  --duration-fast / --duration-base (180–240ms)
- *   reveals             --duration-reveal (600ms), --duration-reveal-media (650ms)
- *   stagger             --motion-stagger (80ms; timeline 100ms, gallery 60ms)
- *   distance            --motion-distance (16px; 12px on small screens)
+ *   micro-interactions  --duration-base / --duration-interaction (240–300ms)
+ *   reveals             --duration-reveal (760ms), --duration-reveal-media (800ms)
+ *   stagger             --motion-stagger (90ms; methodology 100ms)
+ *   distance            --motion-distance (22px; 16px on small screens)
  *
- * Scroll reveals: mark an element with `data-reveal` ("", "media", "line-x", "line-y"),
- * optionally `style={{ "--reveal-index": n }}` for stagger. <RevealObserver /> sets
+ * Scroll reveals use section-specific `data-reveal` variants wired through the
+ * single page-level <RevealObserver />.
+ * Add `style={{ "--reveal-index": n }}` for stagger. <RevealObserver /> sets
  * `data-revealed` once, when the element first enters the viewport.
  *
- * Progressive enhancement: elements are only hidden while <html> has `.motion-armed`,
- * which an inline head script adds (skipped for reduced motion) and removes again if
- * the observer has not started within 4s. Without JS everything stays visible.
+ * Progressive enhancement: content is visible by default. <RevealObserver /> adds
+ * `.motion-armed` only after observer initialization and target registration succeeds,
+ * and removes it during cleanup. Without JS or after interruption everything is visible.
  * Reveals use `animation-fill-mode: backwards`, so after they finish the element
  * returns to its own styles and hover transforms/transitions are never overridden.
  */
 :root {
-  --duration-reveal: 700ms;
-  --duration-reveal-media: 750ms;
+  --duration-reveal: 760ms;
+  --duration-reveal-media: 800ms;
+  --duration-image-reveal: 800ms;
+  --duration-count: 850ms;
   --motion-stagger: 90ms;
-  --motion-distance: 18px;
+  --motion-distance: 22px;
+  --motion-distance-subtle: 16px;
 }
 @media (max-width: 47.99rem) {
   :root {
-    --duration-reveal: 550ms;
-    --duration-reveal-media: 600ms;
-    --motion-stagger: 60ms;
-    --motion-distance: 12px;
+    --duration-reveal: 620ms;
+    --duration-reveal-media: 680ms;
+    --duration-count: 700ms;
+    --motion-stagger: 80ms;
+    --motion-distance: 16px;
+    --motion-distance-subtle: 16px;
   }
 }
 
@@ -574,9 +701,58 @@
     opacity: 0;
   }
 }
-@keyframes motion-settle {
+@keyframes motion-from-left {
   from {
-    scale: 1.04;
+    opacity: 0;
+    translate: calc(var(--motion-distance) * -1) 0;
+  }
+}
+@keyframes motion-from-right {
+  from {
+    opacity: 0;
+    translate: var(--motion-distance) 0;
+  }
+}
+@keyframes motion-image-reveal {
+  from {
+    scale: 1.03;
+  }
+  to {
+    scale: 1;
+  }
+}
+@keyframes motion-subtle-rise {
+  from {
+    opacity: 0;
+    translate: 0 var(--motion-distance-subtle);
+  }
+}
+@keyframes motion-coverflow {
+  from {
+    translate: var(--motion-distance) 0;
+    scale: 0.985;
+  }
+}
+@keyframes motion-project-card {
+  from {
+    translate: 0 24px;
+    scale: 0.97;
+  }
+}
+@keyframes motion-review-slide {
+  from {
+    translate: var(--motion-distance) 0;
+  }
+}
+@keyframes motion-hero-cinematic {
+  from {
+    scale: 1.035;
+  }
+}
+@keyframes motion-hero-mask {
+  from {
+    clip-path: inset(0 0 100% 0);
+    translate: 0 var(--motion-distance);
   }
 }
 @keyframes motion-draw-x {
@@ -596,8 +772,37 @@
     opacity: 0;
     translate: 0 var(--motion-distance);
   }
-  .motion-armed [data-reveal="media"]:not([data-revealed]) {
+  .motion-armed [data-reveal="left"]:not([data-revealed]) {
+    translate: calc(var(--motion-distance) * -1) 0;
+  }
+  .motion-armed [data-reveal="right"]:not([data-revealed]),
+  .motion-armed [data-reveal="review"]:not([data-revealed]) {
+    translate: var(--motion-distance) 0;
+  }
+  .motion-armed [data-reveal="review"]:not([data-revealed]) {
+    opacity: 1;
+  }
+  .motion-armed [data-reveal="coverflow"]:not([data-revealed]) {
+    opacity: 1;
+    scale: 0.985;
+    translate: var(--motion-distance) 0;
+  }
+  .motion-armed [data-reveal="project-deck"]:not([data-revealed]),
+  .motion-armed [data-reveal="gallery"]:not([data-revealed]),
+  .motion-armed [data-reveal="stat"]:not([data-revealed]),
+  .motion-armed [data-reveal="footer"]:not([data-revealed]) {
     translate: none;
+  }
+  .motion-armed [data-reveal="project-deck"]:not([data-revealed]) {
+    opacity: 1;
+  }
+  .motion-armed [data-reveal="contact"]:not([data-revealed]) {
+    opacity: 1;
+    translate: none;
+  }
+  .motion-armed [data-reveal="contact"]:not([data-revealed]) .motion-contact-copy {
+    opacity: 0;
+    translate: calc(var(--motion-distance-subtle) * -1) 0;
   }
   .motion-armed [data-reveal="line-x"]:not([data-revealed]) {
     opacity: 1;
@@ -614,14 +819,55 @@
     animation: motion-rise var(--duration-reveal) var(--ease-reveal) backwards;
     animation-delay: calc(var(--reveal-index, 0) * var(--motion-stagger));
   }
-  [data-reveal="media"][data-revealed] {
+  [data-reveal="left"][data-revealed] {
+    animation-name: motion-from-left;
+  }
+  [data-reveal="right"][data-revealed] {
+    animation-name: motion-from-right;
+  }
+  [data-reveal="subtle"][data-revealed] {
+    animation-name: motion-subtle-rise;
+  }
+  [data-reveal="stat"][data-revealed] {
     animation-name: motion-fade;
+    animation-duration: 600ms;
+  }
+  [data-reveal="coverflow"][data-revealed] {
+    animation-name: motion-coverflow;
     animation-duration: var(--duration-reveal-media);
   }
-  /* The image inside a media reveal settles from a slight zoom (scale, not transform). */
-  [data-reveal="media"][data-revealed] :where(img) {
-    animation: motion-settle calc(var(--duration-reveal-media) * 1.6) var(--ease-reveal) backwards;
-    animation-delay: inherit;
+  [data-reveal="project-deck"][data-revealed] {
+    animation: none;
+  }
+  [data-reveal="project-deck"][data-revealed] .motion-project-card {
+    animation: motion-project-card var(--duration-reveal-media) var(--ease-reveal) backwards;
+    animation-delay: calc(var(--project-reveal-index, 0) * var(--motion-stagger));
+  }
+  [data-reveal="gallery"][data-revealed] {
+    animation-name: motion-fade;
+  }
+  [data-reveal="review"][data-revealed] {
+    animation-name: motion-review-slide;
+  }
+  [data-reveal="contact"][data-revealed] {
+    animation: none;
+  }
+  [data-reveal="contact"][data-revealed] .motion-contact-copy {
+    animation: motion-from-left var(--duration-reveal) var(--ease-reveal) backwards;
+    animation-delay: calc(var(--reveal-index, 0) * var(--motion-stagger));
+  }
+  [data-reveal="footer"][data-revealed] {
+    animation-name: motion-fade;
+    animation-duration: 600ms;
+  }
+  /* Images have an independent, visible-by-default path. No wrapper or image is
+   * concealed while waiting for IntersectionObserver. */
+  [data-image-reveal]:not([data-image-revealed]) :where(img) {
+    scale: 1.03;
+  }
+  [data-image-reveal][data-image-revealed] :where(img) {
+    animation: motion-image-reveal var(--duration-image-reveal) var(--ease-reveal) backwards;
+    animation-delay: calc(var(--reveal-index, 0) * var(--motion-stagger));
   }
   [data-reveal="line-x"][data-revealed] {
     transform-origin: left center;
@@ -634,18 +880,20 @@
     animation-delay: calc(var(--reveal-index, 0) * var(--motion-stagger) + 120ms);
   }
 
-  /* Hero entrance: runs on first paint with no JS. The headline only moves (never
-   * transparent) so the largest text is painted immediately; supporting copy fades in. */
+  /* Hero entrance runs on first paint with no JS; the headline uses a true mask reveal. */
   .motion-hero-rise {
     animation: motion-rise var(--duration-reveal) var(--ease-reveal) backwards;
     animation-delay: calc(var(--reveal-index, 0) * var(--motion-stagger));
   }
   .motion-hero-title {
-    animation: motion-hero-title var(--duration-reveal) var(--ease-reveal) backwards;
+    animation: motion-hero-mask var(--duration-reveal-media) var(--ease-reveal) backwards;
+    animation-delay: calc(var(--reveal-index, 0) * var(--motion-stagger));
   }
-  @keyframes motion-hero-title {
-    from {
-      translate: 0 var(--motion-distance);
-    }
+  .motion-hero-cinematic {
+    animation: motion-hero-cinematic 900ms var(--ease-reveal) backwards;
   }
+  .motion-parallax {
+    translate: 0 var(--parallax-y, 0px);
+  }
+
 }

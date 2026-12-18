@@ -3,6 +3,7 @@ import Link from "next/link"
 import { ArrowUpRight, Phone } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { buttonVariants } from "@/components/ui/button"
+import { revealIndex } from "@/lib/motion"
 import type { ContactSection as ContactContent, SiteSettings } from "@/types/content"
 
 /* Compact image-based closing CTA banner on Light Ivory ground. */
@@ -24,8 +25,8 @@ export function ContactSection({
     >
       <div className="page-container">
         <div
-          data-reveal=""
-          className="relative flex min-h-[240px] items-center overflow-hidden rounded-card border border-outline-forest/30 bg-foreground lg:min-h-[260px]"
+          data-image-reveal=""
+          className="focus-on-dark relative flex min-h-[240px] items-center overflow-hidden rounded-card border border-outline-forest/30 bg-foreground lg:min-h-[260px]"
         >
           {content.image ? (
             <Image
@@ -58,27 +59,28 @@ export function ContactSection({
             </Badge>
           ) : null}
 
-          <div className="relative z-10 flex w-full flex-col items-start justify-between gap-6 p-7 sm:p-10 lg:flex-row lg:items-center lg:gap-10 lg:px-14 lg:py-12">
+          <div data-reveal="contact" className="relative z-10 flex w-full flex-col items-start justify-between gap-6 p-7 sm:p-10 lg:flex-row lg:items-center lg:gap-10 lg:px-14 lg:py-12">
             <div className="flex max-w-2xl flex-col items-start gap-2.5">
               {content.eyebrow ? (
-                <p className="type-label text-secondary">{content.eyebrow}</p>
+                <p className="motion-contact-copy type-label text-secondary">{content.eyebrow}</p>
               ) : null}
 
               <h2
                 id={`${content.anchorId}-heading`}
-                className="type-h1 text-primary-foreground text-balance"
+                style={revealIndex(1)}
+                className="motion-contact-copy type-h1 text-primary-foreground text-balance"
               >
                 {content.heading}
               </h2>
 
               {content.lead ? (
-                <p className="type-lead max-w-xl text-secondary/95 text-pretty">
+                <p style={revealIndex(2)} className="motion-contact-copy type-lead max-w-xl text-secondary/95 text-pretty">
                   {content.lead}
                 </p>
               ) : null}
             </div>
 
-            <div className="flex shrink-0 flex-wrap items-center gap-3">
+            <div style={revealIndex(3)} className="motion-contact-copy flex shrink-0 flex-wrap items-center gap-3">
               <a
                 href={content.primaryAction.href}
                 className={buttonVariants({ variant: "inverse", size: "lg" })}

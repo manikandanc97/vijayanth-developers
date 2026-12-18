@@ -151,7 +151,7 @@ export function HeroCarousel({
           setIsInteracting(false)
         }
       }}
-      className="relative overflow-hidden bg-foreground text-primary-foreground"
+      className="focus-on-dark relative overflow-hidden bg-foreground text-primary-foreground"
     >
       {/* Background slide images — only the initial slide is prioritized and mounted initially */}
       <div className="absolute inset-0" aria-hidden="true">
@@ -165,7 +165,7 @@ export function HeroCarousel({
               key={slide.id}
               className={cn(
                 "absolute inset-0 transition-[opacity,transform] duration-(--duration-reveal-media) ease-(--ease-reveal)",
-                isActive ? "scale-100 opacity-100" : "pointer-events-none scale-[1.03] opacity-0"
+                isActive ? "scale-100 opacity-100" : "pointer-events-none scale-[1.01] opacity-0"
               )}
             >
               <Image
@@ -174,7 +174,10 @@ export function HeroCarousel({
                 fill
                 priority={index === 0}
                 sizes="100vw"
-                className="object-cover object-center"
+                className={cn(
+                  "object-cover object-center",
+                  isActive && "motion-hero-cinematic"
+                )}
               />
             </div>
           )
@@ -223,7 +226,10 @@ export function HeroCarousel({
             </PlaceholderTag>
           </div>
 
-          <h1 className="motion-hero-title type-display mt-4 min-h-[2.15em] text-white">
+          <h1
+            className="motion-hero-title type-display mt-4 min-h-[2.15em] text-white"
+            style={revealIndex(1)}
+          >
             {activeSlide.headlineLead}{" "}
             <span className="font-normal italic text-secondary">
               {activeSlide.headlineAccent}
@@ -232,14 +238,14 @@ export function HeroCarousel({
 
           <p
             className="motion-hero-rise type-lead mt-5 min-h-[4.8em] max-w-xl text-primary-foreground/90"
-            style={revealIndex(1)}
+            style={revealIndex(2)}
           >
             {activeSlide.description}
           </p>
 
           <div
             className="motion-hero-rise mt-8 flex flex-wrap items-center gap-4"
-            style={revealIndex(2)}
+            style={revealIndex(3)}
           >
             <Link
               href={activeSlide.primaryAction.href}
