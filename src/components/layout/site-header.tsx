@@ -1,8 +1,9 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useLayoutEffect, useRef, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { Phone, Send } from "lucide-react"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { DesktopNav } from "@/components/layout/desktop-nav"
@@ -10,31 +11,140 @@ import { MobileNav } from "@/components/layout/mobile-nav"
 import { cn } from "@/lib/utils"
 import type { SiteSettings } from "@/types/content"
 
+const NAVBAR_ACTIVATION_Y = 72
+const NAVBAR_RESET_Y = 24
+const NAVBAR_EXIT_MS = 200
+const NAVBAR_ENTRANCE_MS = 400
+
+type NavbarTone = "transparent" | "solid"
+type NavbarMotion = "idle" | "exiting" | "entrance-ready" | "entering"
+
 export function SiteHeader({ settings }: { settings: SiteSettings }) {
-  const [isScrolled, setIsScrolled] = useState(false)
+  const pathname = usePathname()
+  const supportsHeroNavbar = pathname === "/"
+  const defaultTone: NavbarTone = supportsHeroNavbar ? "transparent" : "solid"
+  const [tone, setTone] = useState<NavbarTone>(defaultTone)
+  const [desiredTone, setDesiredTone] = useState<NavbarTone>(defaultTone)
+  const [motion, setMotion] = useState<NavbarMotion>("idle")
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [navigationFocused, setNavigationFocused] = useState(false)
+  const toneRef = useRef(tone)
+  const desiredToneRef = useRef(desiredTone)
   const isContactVerified = Boolean(settings.contactVerified)
   const phoneHref = `tel:${settings.phone.replace(/[^\d+]/g, "")}`
+  const interactionLocked = mobileMenuOpen || navigationFocused
 
-  useEffect(() => {
-    // One read per frame; React skips the render when the boolean is unchanged.
+  useLayoutEffect(() => {
     let frame = 0
-    const update = () => {
-      frame = 0
-      setIsScrolled(window.scrollY > 40)
-    }
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update)
+
+    const setDesired = (nextTone: NavbarTone) => {
+      if (desiredToneRef.current === nextTone) return
+      desiredToneRef.current = nextTone
+      setDesiredTone(nextTone)
     }
 
-    update()
+    const readScrollPosition = () => {
+      frame = 0
+
+      if (!supportsHeroNavbar) {
+        setDesired("solid")
+        return
+      }
+
+      if (
+        desiredToneRef.current === "transparent" &&
+        window.scrollY >= NAVBAR_ACTIVATION_Y
+      ) {
+        setDesired("solid")
+      } else if (
+        desiredToneRef.current === "solid" &&
+        window.scrollY <= NAVBAR_RESET_Y
+      ) {
+        setDesired("transparent")
+      }
+    }
+
+    const initialTone: NavbarTone =
+      supportsHeroNavbar && window.scrollY < NAVBAR_ACTIVATION_Y
+        ? "transparent"
+        : "solid"
+
+    toneRef.current = initialTone
+    desiredToneRef.current = initialTone
+    // Restored scroll must select the correct visual before the browser paints.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setTone(initialTone)
+    setDesiredTone(initialTone)
+    setMotion("idle")
+
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(readScrollPosition)
+    }
+
     window.addEventListener("scroll", onScroll, { passive: true })
+    window.addEventListener("pageshow", readScrollPosition)
+
     return () => {
       window.removeEventListener("scroll", onScroll)
+      window.removeEventListener("pageshow", readScrollPosition)
       if (frame) cancelAnimationFrame(frame)
     }
-  }, [])
+  }, [supportsHeroNavbar])
 
-  const isTransparent = !isScrolled
+  useEffect(() => {
+    let swapTimer = 0
+    let entranceTimer = 0
+    let firstFrame = 0
+    let secondFrame = 0
+
+    const clearMotion = () => {
+      window.clearTimeout(swapTimer)
+      window.clearTimeout(entranceTimer)
+      cancelAnimationFrame(firstFrame)
+      cancelAnimationFrame(secondFrame)
+    }
+
+    if (interactionLocked) {
+      // Freeze the state machine while navigation interaction owns the header.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setMotion("idle")
+      return clearMotion
+    }
+
+    if (desiredTone === toneRef.current) {
+      setMotion("idle")
+      return clearMotion
+    }
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      toneRef.current = desiredTone
+      setTone(desiredTone)
+      setMotion("idle")
+      return clearMotion
+    }
+
+    // A threshold crossing intentionally starts this finite transition state.
+    setMotion("exiting")
+    swapTimer = window.setTimeout(() => {
+      toneRef.current = desiredTone
+      setTone(desiredTone)
+      setMotion("entrance-ready")
+
+      firstFrame = requestAnimationFrame(() => {
+        secondFrame = requestAnimationFrame(() => {
+          setMotion("entering")
+          entranceTimer = window.setTimeout(
+            () => setMotion("idle"),
+            NAVBAR_ENTRANCE_MS
+          )
+        })
+      })
+    }, NAVBAR_EXIT_MS)
+
+    return clearMotion
+  }, [desiredTone, interactionLocked])
+
+  const isTransparent = tone === "transparent"
 
   return (
     <>
@@ -45,11 +155,27 @@ export function SiteHeader({ settings }: { settings: SiteSettings }) {
         Skip to content
       </a>
 
-      {/* Fixed Navigation — Transparent over Hero, Light Ivory on Scroll */}
       <header
         id="site-header"
+        onFocusCapture={() => setNavigationFocused(true)}
+        onBlurCapture={(event) => {
+          if (
+            !(event.relatedTarget instanceof Node) ||
+            !event.currentTarget.contains(event.relatedTarget)
+          ) {
+            setNavigationFocused(false)
+          }
+        }}
         className={cn(
-          "fixed inset-x-0 top-0 z-40 border-b transition-[background-color,border-color,box-shadow,backdrop-filter] duration-[400ms] ease-(--ease-reveal) motion-reduce:transition-none",
+          "fixed inset-x-0 top-0 z-40 border-b transition-[transform,opacity] ease-(--ease-reveal) motion-reduce:transform-none motion-reduce:transition-none",
+          motion === "exiting" &&
+            "-translate-y-full opacity-0 duration-[200ms]",
+          motion === "entrance-ready" &&
+            "-translate-y-full opacity-0 transition-none",
+          motion === "entering" &&
+            "translate-y-0 opacity-100 duration-[400ms]",
+          motion === "idle" &&
+            "translate-y-0 opacity-100 duration-[400ms]",
           isTransparent
             ? "focus-on-dark border-white/20 bg-transparent"
             : "border-border bg-background/95 shadow-xs backdrop-blur-md"
@@ -60,22 +186,39 @@ export function SiteHeader({ settings }: { settings: SiteSettings }) {
             <Link
               href="/"
               aria-label={`${settings.brandName} Home`}
-              className="justify-self-start inline-flex shrink-0 items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+              className="relative inline-flex size-[52px] shrink-0 items-center justify-center justify-self-start rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring lg:size-[72px]"
             >
               <Image
-                src={settings.logo.src}
-                alt={settings.logo.alt}
-                width={settings.logo.width}
-                height={settings.logo.height}
+                src={settings.logos.gold.src}
+                alt=""
+                width={settings.logos.gold.width}
+                height={settings.logos.gold.height}
+                sizes="(min-width: 1024px) 90px, 65px"
+                preload
+                aria-hidden="true"
+                className={cn(
+                  "pointer-events-none absolute size-full scale-125 object-contain",
+                  isTransparent ? "visible opacity-100" : "invisible opacity-0"
+                )}
+              />
+              <Image
+                src={settings.logos.green.src}
+                alt=""
+                width={settings.logos.green.width}
+                height={settings.logos.green.height}
                 sizes="(min-width: 1024px) 72px, 52px"
-                priority
-                className="size-[52px] object-contain lg:size-[72px]"
+                preload
+                aria-hidden="true"
+                className={cn(
+                  "pointer-events-none absolute size-full object-contain",
+                  isTransparent ? "invisible opacity-0" : "visible opacity-100"
+                )}
               />
             </Link>
 
             <DesktopNav items={settings.navigation} transparent={isTransparent} />
 
-            <div className="justify-self-end flex shrink-0 items-center gap-3">
+            <div className="flex shrink-0 items-center gap-3 justify-self-end">
               {isContactVerified ? (
                 <a
                   href={phoneHref}
@@ -105,8 +248,7 @@ export function SiteHeader({ settings }: { settings: SiteSettings }) {
                   title="Available once the phone number is verified"
                   className={cn(
                     "px-4 disabled:opacity-100 lg:px-5",
-                    isTransparent &&
-                      "border-white/75 text-white"
+                    isTransparent && "border-white/75 text-white"
                   )}
                 >
                   <Phone aria-hidden data-icon="inline-start" />
@@ -121,8 +263,7 @@ export function SiteHeader({ settings }: { settings: SiteSettings }) {
                 className={buttonVariants({
                   variant: "default",
                   size: "default",
-                  className:
-                    "hidden border-primary-hover px-6 sm:inline-flex",
+                  className: "hidden border-primary-hover px-6 sm:inline-flex",
                 })}
               >
                 {settings.headerAction.label}
@@ -137,7 +278,8 @@ export function SiteHeader({ settings }: { settings: SiteSettings }) {
                 regionLabel={settings.regionLabel}
                 transparent={isTransparent}
                 brandName={settings.brandName}
-                logo={settings.logo}
+                logo={settings.logos.green}
+                onOpenChange={setMobileMenuOpen}
               />
             </div>
           </div>

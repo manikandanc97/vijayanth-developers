@@ -47,6 +47,13 @@ export interface ImageAsset {
   placeholder?: boolean;
 }
 
+export interface BrandLogos {
+  /** Transparent gold artwork for dark or photographic surfaces. */
+  gold: ImageAsset;
+  /** Circular green artwork for light surfaces. */
+  green: ImageAsset;
+}
+
 export interface SeoMetadata {
   title: string;
   description: string;
@@ -75,7 +82,7 @@ export interface FooterContent {
 
 export interface SiteSettings {
   brandName: string;
-  logo: ImageAsset;
+  logos: BrandLogos;
   tagline: string;
   /** Canonical site origin, used for metadata and structured data. */
   siteUrl: string;

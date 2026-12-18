@@ -32,12 +32,12 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
               className="inline-flex shrink-0 items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary"
             >
               <Image
-                src={settings.logo.src}
-                alt={settings.logo.alt}
-                width={settings.logo.width}
-                height={settings.logo.height}
+                src={settings.logos.gold.src}
+                alt={settings.logos.gold.alt}
+                width={settings.logos.gold.width}
+                height={settings.logos.gold.height}
                 sizes="(min-width: 1024px) 72px, 64px"
-                className="size-16 object-contain lg:size-[72px]"
+                className="size-16 scale-125 object-contain lg:size-[72px]"
               />
             </Link>
 

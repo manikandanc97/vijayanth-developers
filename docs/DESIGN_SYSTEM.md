@@ -166,6 +166,21 @@ Both fonts are self-hosted by Next.js at build time with zero runtime external f
 
 ## 6. Components (`src/components/ui/` & `src/components/sections/`)
 
+### Brand logos & site header
+
+The approved logo assets are structured content under `settings.logos`; components must not duplicate their paths or add a separate wordmark.
+
+| Variant | Asset | Surface and placement |
+| --- | --- | --- |
+| Transparent gold | `public/logo/Vijayan D B.png` | Transparent homepage hero navbar and Forest Green footer |
+| Circular green | `public/logo/Vijayan D G.webp` | Solid Light Ivory navbar, light inner-page navbars, and the light mobile navigation panel |
+
+Both source files contain alpha transparency. The gold artwork occupies `(201,273)–(1299,1204)` within its 1500×1500 canvas, so it receives a uniform `1.25` scale inside the stable 52px mobile / 72px desktop logo slot. This compensates for transparent source padding without stretching, cropping, recoloring, or changing the navbar geometry. Both navbar variants are preloaded and layered inside one labelled home link; only the active image is visible.
+
+The homepage header starts transparent with light navigation text. Crossing 72px scroll depth starts a 200ms upward `translateY`/opacity exit; while off-canvas, the header changes to the existing solid Light Ivory treatment and green logo, then enters downward over 400ms. The shared `--ease-reveal` curve (`cubic-bezier(0.22, 1, 0.36, 1)`) applies to both phases. It remains solid until scroll returns to 24px or less, creating hysteresis around the activation point. Non-home routes initialize directly in the solid treatment.
+
+The transition runs only on threshold crossings, initializes from restored scroll position, cancels and redirects cleanly after rapid reversals, and becomes immediate under `prefers-reduced-motion`. It is deferred while the mobile menu is open or focus is within the header so navigation state and keyboard focus are not interrupted. The fixed header dimensions, sticky behavior, anchor offsets, links, and CTA controls remain unchanged.
+
 ### Buttons — `button.tsx`
 
 | Variant | Use |

@@ -24,6 +24,7 @@ export function MobileNav({
   transparent = false,
   brandName,
   logo,
+  onOpenChange,
 }: {
   items: NavItem[]
   action: ActionLink
@@ -34,6 +35,7 @@ export function MobileNav({
   transparent?: boolean
   brandName: string
   logo: ImageAsset
+  onOpenChange?: (open: boolean) => void
 }) {
   const [open, setOpen] = useState(false)
   const pathname = usePathname()
@@ -44,6 +46,10 @@ export function MobileNav({
   const activeItemLabel = items.find(
     (item) => (item.href.split("#")[0] || "/") === pathname
   )?.label
+
+  useEffect(() => {
+    onOpenChange?.(open)
+  }, [onOpenChange, open])
 
   useEffect(() => {
     if (!open) return
@@ -164,6 +170,7 @@ export function MobileNav({
                   width={logo.width}
                   height={logo.height}
                   sizes="52px"
+                  preload
                   className="size-[52px] object-contain"
                 />
               </Link>

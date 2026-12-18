@@ -11,11 +11,19 @@ import type { SiteContent } from "@/types/content";
 export const mockSiteContent: SiteContent = {
   settings: {
     brandName: "Vijayanth Developers",
-    logo: {
-      src: "/logo/Vijayan Groups Full logo.webp",
-      alt: "Vijayanth Groups",
-      width: 1468,
-      height: 1468,
+    logos: {
+      gold: {
+        src: "/logo/Vijayan D B.png",
+        alt: "Vijayanth Developers",
+        width: 1500,
+        height: 1500,
+      },
+      green: {
+        src: "/logo/Vijayan D G.webp",
+        alt: "Vijayanth Groups",
+        width: 1468,
+        height: 1468,
+      },
     },
     tagline: "Crafting enduring spaces across residential and commercial landscapes.",
     siteUrl: "https://www.vijayanthdevelopers.com",
