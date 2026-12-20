@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useLightboxDialog } from "@/components/shared/use-lightbox-dialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import type { ProjectGalleryItem, ProjectLabels } from "@/types/content";
@@ -16,67 +16,17 @@ export function ProjectGalleryGrid({
   heading: string;
   labels: Pick<ProjectLabels, "closeLabel" | "previousLabel" | "nextLabel">;
 }) {
-  const dialogRef = useRef<HTMLDialogElement>(null);
-  const stageRef = useRef<HTMLDivElement>(null);
-  const [activeIndex, setActiveIndex] = useState<number | null>(null);
-
-  const openLightbox = useCallback(
-    (index: number) => {
-      if (items.length === 0) return;
-      setActiveIndex(Math.max(0, Math.min(index, items.length - 1)));
-      const dialog = dialogRef.current;
-      if (dialog && !dialog.open) dialog.showModal();
-    },
-    [items.length]
-  );
-
-  const closeLightbox = useCallback(() => {
-    const dialog = dialogRef.current;
-    if (dialog?.open) dialog.close();
-    setActiveIndex(null);
-  }, []);
-
-  const showPrev = useCallback(() => {
-    setActiveIndex((prev) =>
-      prev === null || items.length <= 1 ? prev : (prev - 1 + items.length) % items.length
-    );
-  }, [items.length]);
-
-  const showNext = useCallback(() => {
-    setActiveIndex((prev) =>
-      prev === null || items.length <= 1 ? prev : (prev + 1) % items.length
-    );
-  }, [items.length]);
-
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog || "closedBy" in HTMLDialogElement.prototype) return;
-
-    const handlePointerDown = (event: PointerEvent) => {
-      const stage = stageRef.current;
-      if (!stage) return;
-      const rect = stage.getBoundingClientRect();
-      const inside =
-        event.clientX >= rect.left &&
-        event.clientX <= rect.right &&
-        event.clientY >= rect.top &&
-        event.clientY <= rect.bottom;
-      if (!inside && event.target === dialog) dialog.close();
-    };
-
-    dialog.addEventListener("pointerdown", handlePointerDown);
-    return () => dialog.removeEventListener("pointerdown", handlePointerDown);
-  }, []);
-
-  const handleKeyDown = (event: React.KeyboardEvent<HTMLDialogElement>) => {
-    if (event.key === "ArrowLeft") {
-      event.preventDefault();
-      showPrev();
-    } else if (event.key === "ArrowRight") {
-      event.preventDefault();
-      showNext();
-    }
-  };
+  const {
+    dialogRef,
+    stageRef,
+    activeIndex,
+    openLightbox,
+    closeLightbox,
+    showPrev,
+    showNext,
+    handleKeyDown,
+    handleClose,
+  } = useLightboxDialog(items.length);
 
   if (!items.length) return null;
 
@@ -133,7 +83,7 @@ export function ProjectGalleryGrid({
         ref={dialogRef}
         closedby="any"
         aria-label={heading}
-        onClose={() => setActiveIndex(null)}
+        onClose={handleClose}
         onKeyDown={handleKeyDown}
         className="m-0 h-dvh max-h-none w-dvw max-w-none bg-transparent p-4 text-primary-foreground backdrop:bg-foreground/92 backdrop:backdrop-blur-xs open:flex open:items-center open:justify-center sm:p-6"
       >
@@ -190,7 +140,7 @@ export function ProjectGalleryGrid({
                   alt={currentItem.alt}
                   fill
                   sizes="(min-width: 1280px) 896px, 95vw"
-                  priority
+                  loading="eager"
                   className="object-contain"
                 />
               </div>

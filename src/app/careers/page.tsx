@@ -5,7 +5,7 @@ import { PageShell } from "@/components/layout/page-shell";
 import { JsonLd } from "@/components/shared/json-ld";
 import { PageBanner } from "@/components/shared/page-banner";
 import { buttonVariants } from "@/components/ui/button";
-import { getCareersPageContent, getPublishedJobs, getSiteSettings } from "@/lib/content";
+import { getCareersPageContent, getPublishedJobs, getSiteSettings } from "@/lib/data/content";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { buildBreadcrumbJsonLd } from "@/lib/seo/structured-data";
 

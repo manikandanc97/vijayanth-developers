@@ -4,7 +4,7 @@ import { JsonLd } from "@/components/shared/json-ld";
 import { PageBanner } from "@/components/shared/page-banner";
 import { PageIntro } from "@/components/shared/page-intro";
 import { GalleryExplorer } from "@/features/gallery/gallery-explorer";
-import { getContactCta, getGalleryPageContent, getSiteSettings } from "@/lib/content";
+import { getContactCta, getGalleryPageContent, getSiteSettings } from "@/lib/data/content";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { buildBreadcrumbJsonLd } from "@/lib/seo/structured-data";
 

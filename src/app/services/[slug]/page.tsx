@@ -7,6 +7,7 @@ import { RevealObserver } from "@/components/motion/reveal-observer";
 import { ContactSection } from "@/components/shared/contact-section";
 import { JsonLd } from "@/components/shared/json-ld";
 import { PageBanner } from "@/components/shared/page-banner";
+import { ServiceDetailSkeleton } from "@/components/shared/page-skeletons";
 import { ApartmentSalesService } from "@/features/services/apartment-sales-service";
 import { PlottedDevelopmentService } from "@/features/services/plotted-development-service";
 import { RealEstateService } from "@/features/services/real-estate-service";
@@ -19,7 +20,7 @@ import {
   getServiceDetailLabels,
   getServiceDetails,
   getSiteSettings,
-} from "@/lib/content";
+} from "@/lib/data/content";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { buildBreadcrumbJsonLd } from "@/lib/seo/structured-data";
 import type { ServiceDetailTemplate } from "@/types/content";
@@ -44,30 +45,12 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
   return buildPageMetadata({ seo: content.seo, path: `/services/${slug}`, siteName: settings.brandName });
 }
 
-function ServiceDetailFallback() {
-  return (
-    <div aria-busy="true" aria-label="Loading service details" className="motion-safe:animate-pulse">
-      <div className="h-56 bg-secondary sm:h-64" />
-      <section className="py-section">
-        <div className="page-container grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-gutter">
-          <div className="space-y-5 lg:col-span-7">
-            <div className="h-3 w-28 rounded-badge bg-muted" />
-            <div className="h-24 w-4/5 rounded-card bg-muted" />
-          </div>
-          <div className="h-28 rounded-card bg-muted lg:col-span-5" />
-          <div className="aspect-16/9 rounded-hero bg-muted lg:col-span-12" />
-        </div>
-      </section>
-    </div>
-  );
-}
-
 export default async function ServiceDetailPage({ params }: ServicePageProps) {
   const settings = await getSiteSettings();
 
   return (
     <PageShell settings={settings} withRevealObserver={false}>
-      <Suspense fallback={<ServiceDetailFallback />}>
+      <Suspense fallback={<ServiceDetailSkeleton />}>
         <ServiceDetail params={params} settings={settings} />
       </Suspense>
     </PageShell>

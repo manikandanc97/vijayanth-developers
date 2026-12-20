@@ -27,7 +27,8 @@ export function AboutStorySection({
               src={content.image.src}
               alt={content.image.alt}
               fill
-              priority
+              loading="eager"
+              fetchPriority="high"
               sizes="(min-width: 1280px) 840px, (min-width: 768px) 66vw, 100vw"
               className="object-cover object-center"
             />

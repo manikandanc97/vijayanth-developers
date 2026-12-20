@@ -20,7 +20,7 @@ export function ApartmentSalesService({ content, labels }: ServiceTemplateProps)
           <ServiceFigure
             image={content.image}
             visualNote={content.visualNote}
-            priority
+            preload
             sizes="(min-width: 1280px) 900px, (min-width: 1024px) 70vw, 100vw"
             className="aspect-4/3 rounded-hero sm:aspect-16/10 lg:col-span-9 lg:col-start-1 lg:row-start-1 lg:aspect-auto lg:min-h-[36rem]"
           />

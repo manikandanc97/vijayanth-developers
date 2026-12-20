@@ -16,7 +16,7 @@ import {
   getReviewsSectionContent,
   getServices,
   getSiteSettings,
-} from "@/lib/content";
+} from "@/lib/data/content";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 
 export async function generateMetadata(): Promise<Metadata> {

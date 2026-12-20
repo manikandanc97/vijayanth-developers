@@ -1,0 +1,2167 @@
+{
+  "settings": {
+    "brandName": "Vijayanth Developers",
+    "logos": {
+      "gold": {
+        "src": "/logo/Vijayan D B.png",
+        "alt": "Vijayanth Developers",
+        "width": 1500,
+        "height": 1500
+      },
+      "green": {
+        "src": "/logo/Vijayan D G.webp",
+        "alt": "Vijayanth Groups",
+        "width": 1468,
+        "height": 1468
+      }
+    },
+    "tagline": "Crafting enduring spaces across residential and commercial landscapes.",
+    "siteUrl": "https://www.vijayanthdevelopers.com",
+    "email": "contact@vijayanthdevelopers.com",
+    "phone": "+91 98765 43210",
+    "contactVerified": false,
+    "regionLabel": "Tamil Nadu · Real Estate & Developments",
+    "address": "Tamil Nadu",
+    "businessHours": "Mon – Sat, 9:30 AM – 6:30 PM",
+    "socialLinks": [
+      {
+        "platform": "facebook",
+        "label": "Vijayanth Developers on Facebook",
+        "verified": false
+      },
+      {
+        "platform": "instagram",
+        "label": "Vijayanth Developers on Instagram",
+        "verified": false
+      },
+      {
+        "platform": "linkedin",
+        "label": "Vijayanth Developers on LinkedIn",
+        "verified": false
+      },
+      {
+        "platform": "youtube",
+        "label": "Vijayanth Developers on YouTube",
+        "verified": false
+      }
+    ],
+    "navigation": [
+      {
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "label": "About",
+        "href": "/about"
+      },
+      {
+        "label": "Services",
+        "children": [
+          {
+            "label": "Real Estate",
+            "href": "/services/real-estate"
+          },
+          {
+            "label": "Plotted Development",
+            "href": "/services/plotted-development"
+          },
+          {
+            "label": "Residential Construction",
+            "href": "/services/residential-construction"
+          },
+          {
+            "label": "Apartment Sales",
+            "href": "/services/apartment-sales"
+          }
+        ]
+      },
+      {
+        "label": "Projects",
+        "href": "/projects"
+      },
+      {
+        "label": "Gallery",
+        "href": "/gallery"
+      },
+      {
+        "label": "Careers",
+        "href": "/careers"
+      },
+      {
+        "label": "Blogs",
+        "href": "/blogs"
+      }
+    ],
+    "headerAction": {
+      "label": "Enquire Now",
+      "href": "/contact"
+    },
+    "headerCallLabel": "Call Us",
+    "footer": {
+      "description": "Thoughtfully planned residential plotted developments and future living spaces across Tamil Nadu, built on trust and transparency.",
+      "navigationHeading": "Quick Links",
+      "quickLinks": [
+        {
+          "label": "Home",
+          "href": "/"
+        },
+        {
+          "label": "About Us",
+          "href": "/about"
+        },
+        {
+          "label": "Projects",
+          "href": "/projects"
+        },
+        {
+          "label": "Careers",
+          "href": "/careers"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact"
+        }
+      ],
+      "developmentsHeading": "Our Developments",
+      "developmentLinks": [
+        {
+          "label": "Vruksha Garden",
+          "href": "/projects/vruksha-garden"
+        },
+        {
+          "label": "Jain Nagar",
+          "href": "/projects/jain-nagar"
+        },
+        {
+          "label": "Varsha Garden",
+          "href": "/projects/varsha-garden"
+        },
+        {
+          "label": "Residential Construction",
+          "href": "/services/residential-construction"
+        },
+        {
+          "label": "Plotted Development",
+          "href": "/services/plotted-development"
+        }
+      ],
+      "contactHeading": "Contact Us",
+      "copyrightName": "Vijayanth Developers",
+      "developerPrefix": "Designed & Developed by",
+      "developerName": "Simpluxe Technologies",
+      "developerUrl": "https://simpluxe.in/"
+    },
+    "placeholderLabel": "Placeholder",
+    "seo": {
+      "title": "Vijayanth Developers | Real Estate & Construction",
+      "description": "Premium real estate development and construction portfolio by Vijayanth Developers."
+    }
+  },
+  "home": {
+    "seo": {
+      "title": "Vijayanth Developers | Real Estate & Construction in Tamil Nadu",
+      "description": "Vijayanth Developers plans, builds, and delivers residential and commercial spaces across Tamil Nadu."
+    },
+    "hero": {
+      "anchorId": "home",
+      "ariaLabel": "Featured Vijayanth Developers highlights",
+      "slides": [
+        {
+          "id": "slide-real-estate-development",
+          "eyebrow": "Real Estate Development",
+          "headlineLead": "Crafting enduring",
+          "headlineAccent": "living spaces.",
+          "description": "Thoughtfully planned residential developments and land layouts across Tamil Nadu, built around clear titles, lasting infrastructure, and calm surroundings.",
+          "primaryAction": {
+            "label": "Explore Projects",
+            "href": "/projects"
+          },
+          "secondaryAction": {
+            "label": "Enquire Now",
+            "href": "/contact"
+          },
+          "image": {
+            "src": "/images/banner/Golden Hour Villas by the Mountains-1.png",
+            "alt": "Golden hour view of residential villas and landscaped avenues nestled by the mountains",
+            "width": 1376,
+            "height": 768
+          },
+          "visualNote": "Illustrative visual"
+        },
+        {
+          "id": "slide-plotted-layouts",
+          "eyebrow": "Plotted Layouts",
+          "headlineLead": "Well-demarcated",
+          "headlineAccent": "plotted communities.",
+          "description": "Organized residential plots with paved internal avenues, street lighting, and foundational site infrastructure designed for long-term family living.",
+          "primaryAction": {
+            "label": "View Developments",
+            "href": "/projects"
+          },
+          "secondaryAction": {
+            "label": "Our Services",
+            "href": "/services/real-estate"
+          },
+          "image": {
+            "src": "/images/banner/Golden Hour Mountain Development-2.png",
+            "alt": "Golden hour view of a planned residential plotted development with paved avenues and mountain backdrop",
+            "width": 1376,
+            "height": 768
+          },
+          "visualNote": "Illustrative visual"
+        },
+        {
+          "id": "slide-upcoming-chennai-apartments",
+          "eyebrow": "Residential Construction · Upcoming",
+          "headlineLead": "Future-ready homes",
+          "headlineAccent": "for Chennai.",
+          "description": "Extending our commitment to quality, clear documentation, and lasting design into contemporary residential apartment concepts planned for Chennai.",
+          "primaryAction": {
+            "label": "Explore Services",
+            "href": "/services/real-estate"
+          },
+          "secondaryAction": {
+            "label": "Get in Touch",
+            "href": "/contact"
+          },
+          "image": {
+            "src": "/images/banner/Golden Hour Modern Clubhouse-3.png",
+            "alt": "Golden hour architectural visual of a modern residential clubhouse and landscaped living spaces",
+            "width": 1376,
+            "height": 768
+          },
+          "visualNote": "Conceptual visual"
+        }
+      ]
+    },
+    "intro": {
+      "anchorId": "about",
+      "eyebrow": "ABOUT US",
+      "heading": "Developing land. Building tomorrow.",
+      "description": "Vijayanth Developers is a real estate development company focused on creating well-planned residential spaces across Tamil Nadu.",
+      "action": {
+        "label": "Discover Our Story",
+        "href": "/#services"
+      },
+      "image": {
+        "src": "/images/about/plotted-development-landscape.webp",
+        "alt": "Illustrative view of a planned residential plotted development in Tamil Nadu with organized plots, paved internal avenue roads, and greenery",
+        "width": 1376,
+        "height": 768
+      },
+      "visualNote": "Illustrative Visual",
+      "vision": {
+        "eyebrow": "OUR VISION",
+        "heading": "Land today. Possibilities tomorrow.",
+        "description": "Creating spaces for future homes and growing communities."
+      },
+      "values": [
+        {
+          "id": "residential-land-development",
+          "label": "Residential Land Development",
+          "icon": "land"
+        },
+        {
+          "id": "regional-presence",
+          "label": "Regional Presence",
+          "icon": "location"
+        },
+        {
+          "id": "future-residential-construction",
+          "label": "Future Residential Construction",
+          "icon": "building"
+        }
+      ]
+    },
+    "stats": {
+      "anchorId": "stats",
+      "ariaLabel": "Company statistics",
+      "items": [
+        {
+          "id": "ongoing-projects",
+          "value": "05",
+          "isMinimum": true,
+          "label": "Ongoing Projects",
+          "description": "Residential developments"
+        },
+        {
+          "id": "key-locations",
+          "value": "03",
+          "isMinimum": true,
+          "label": "Key Locations",
+          "description": "Across Tamil Nadu"
+        },
+        {
+          "id": "future-expansion",
+          "value": "Chennai",
+          "label": "Future Expansion",
+          "description": "Residential construction"
+        }
+      ]
+    },
+    "services": {
+      "anchorId": "services",
+      "eyebrow": "OUR EXPERTISE",
+      "heading": "Expertise across land and future living.",
+      "headingAccent": "future living.",
+      "lead": "Thoughtfully planned residential plots, organized land layouts, and upcoming living spaces across Tamil Nadu.",
+      "action": {
+        "label": "Explore All Services",
+        "href": "/services/real-estate"
+      }
+    },
+    "projects": {
+      "anchorId": "projects",
+      "eyebrow": "OUR DEVELOPMENTS",
+      "heading": "Discover your next destination.",
+      "lead": "Explore our ongoing real estate developments across Tamil Nadu, thoughtfully planned for lasting value.",
+      "locations": [
+        "Coimbatore",
+        "Dindigul",
+        "Theni"
+      ],
+      "action": {
+        "label": "Enquire About Projects",
+        "href": "/contact"
+      },
+      "ariaLabel": "Our Developments project carousel",
+      "previousLabel": "Previous project",
+      "nextLabel": "Next project",
+      "defaultActionLabel": "Enquire"
+    },
+    "whyVijayanth": {
+      "anchorId": "why-vijayanth",
+      "eyebrow": "WHY VIJAYANTH",
+      "heading": "Built on trust. Designed for tomorrow.",
+      "lead": "Shaping residential land and future living environments around practical layout planning, local context, and enduring utility.",
+      "image": {
+        "src": "/images/why-vijayanth/demarcated-plots-infrastructure.webp",
+        "alt": "Illustrative visual of a planned residential plotted layout with clearly demarcated plots, boundary stones, internal asphalt roads, streetlights, and greenery",
+        "width": 1000,
+        "height": 1250
+      },
+      "visualNote": "Illustrative Visual",
+      "locationCard": {
+        "title": "Rooted in Tamil Nadu",
+        "subtitle": "Coimbatore · Dindigul · Theni"
+      },
+      "features": [
+        {
+          "id": "thoughtfully-planned-developments",
+          "title": "Thoughtfully Planned Developments",
+          "description": "Organized plot layouts and internal avenues designed for comfortable everyday access and long-term usability.",
+          "icon": "planning"
+        },
+        {
+          "id": "regional-understanding",
+          "title": "Regional Understanding",
+          "description": "Grounded in the residential growth corridors of Coimbatore, Dindigul, and Theni across Tamil Nadu.",
+          "icon": "region"
+        },
+        {
+          "id": "future-focused-development",
+          "title": "Future-Focused Development",
+          "description": "Preparing plotted communities today while extending toward residential apartment living in Chennai.",
+          "icon": "future"
+        }
+      ]
+    },
+    "process": {
+      "anchorId": "process",
+      "eyebrow": "METHODOLOGY",
+      "heading": "From land to lasting value.",
+      "lead": "A clear four-stage real estate development approach from site study to customer support.",
+      "placeholder": true,
+      "steps": [
+        {
+          "id": "location-site-study",
+          "stepNumber": "01",
+          "title": "Location & Site Study",
+          "description": "Evaluating regional accessibility, surroundings, and residential suitability.",
+          "icon": "study"
+        },
+        {
+          "id": "planning-development",
+          "stepNumber": "02",
+          "title": "Planning & Development",
+          "description": "Shaping practical plot layouts, internal roads, and site organization.",
+          "icon": "planning"
+        },
+        {
+          "id": "infrastructure-execution",
+          "stepNumber": "03",
+          "title": "Infrastructure & Execution",
+          "description": "Developing on-site access, demarcation, and essential ground preparation.",
+          "icon": "execution"
+        },
+        {
+          "id": "customer-support",
+          "stepNumber": "04",
+          "title": "Customer Support",
+          "description": "Assisting buyers with clear information and ongoing guidance.",
+          "icon": "support"
+        }
+      ],
+      "image": {
+        "src": "/images/process/site-survey-blueprint-review.webp",
+        "alt": "Illustrative visual of a site survey and layout planning team reviewing residential development blueprints on site",
+        "width": 1376,
+        "height": 768
+      },
+      "visualNote": "Illustrative Visual"
+    },
+    "gallery": {
+      "anchorId": "gallery",
+      "eyebrow": "PROJECT GALLERY",
+      "heading": "A glimpse into our world.",
+      "lead": "Explore our developments, landscapes and progress.",
+      "action": {
+        "label": "View Full Gallery",
+        "href": "/gallery"
+      },
+      "visualDisclosure": "Visuals are illustrative unless marked Conceptual.",
+      "closeLabel": "Close gallery viewer",
+      "previousLabel": "Previous image",
+      "nextLabel": "Next image",
+      "items": [
+        {
+          "id": "gallery-1-palms-avenue",
+          "displayOrder": 1,
+          "placement": "slot-1-tall-left",
+          "caption": "Landscaped internal paved road lined with coconut palms",
+          "visualNote": "Illustrative",
+          "isIllustrative": true,
+          "image": {
+            "src": "/images/gallery/01-landscaped-residential-avenue.webp",
+            "alt": "Illustrative visual of a landscaped internal paved road lined with coconut palms across a planned residential layout",
+            "width": 900,
+            "height": 1200
+          }
+        },
+        {
+          "id": "gallery-2-shaded-avenue",
+          "displayOrder": 2,
+          "placement": "slot-2-top-mid",
+          "caption": "Modern residential plotted community entrance with natural stone and landscaping",
+          "visualNote": "Illustrative",
+          "isIllustrative": true,
+          "image": {
+            "src": "/images/gallery/02-modern-residential-entrance.webp",
+            "alt": "Illustrative visual of a modern South Indian residential plotted community entrance with stone pillars and landscaping",
+            "width": 1200,
+            "height": 900
+          }
+        },
+        {
+          "id": "gallery-3-aerial-layout",
+          "displayOrder": 3,
+          "placement": "slot-3-wide-top-right",
+          "caption": "Aerial view of planned plotted development with paved grid roads and coconut groves",
+          "visualNote": "Illustrative",
+          "isIllustrative": true,
+          "image": {
+            "src": "/images/stitch/plotted-layout-demarcated-plots.webp",
+            "alt": "Illustrative aerial view of a planned plotted development with paved grid roads and coconut groves",
+            "width": 1376,
+            "height": 768
+          }
+        },
+        {
+          "id": "gallery-4-demarcated-plots",
+          "displayOrder": 4,
+          "placement": "slot-4-mid-left",
+          "caption": "Site planning and land surveying team reviewing layout plans",
+          "visualNote": "Illustrative",
+          "isIllustrative": true,
+          "image": {
+            "src": "/images/gallery/04-site-planning-surveying.webp",
+            "alt": "Illustrative visual of civil engineers and land surveyors reviewing residential layout plans on site",
+            "width": 1200,
+            "height": 900
+          }
+        },
+        {
+          "id": "gallery-5-site-inspection",
+          "displayOrder": 5,
+          "placement": "slot-5-mid-center",
+          "caption": "Demarcated residential plots with boundary markers and paved internal road",
+          "visualNote": "Illustrative",
+          "isIllustrative": true,
+          "image": {
+            "src": "/images/gallery/05-residential-plot-demarcation.webp",
+            "alt": "Illustrative visual of residential plot demarcation with white stone boundary markers and paved internal roads",
+            "width": 1200,
+            "height": 900
+          }
+        },
+        {
+          "id": "gallery-6-infrastructure-progress",
+          "displayOrder": 6,
+          "placement": "slot-6-tall-right",
+          "caption": "Tree-lined internal road inside a residential plotted layout",
+          "visualNote": "Illustrative",
+          "isIllustrative": true,
+          "image": {
+            "src": "/images/stitch/hero-plotted-development-avenue.webp",
+            "alt": "Illustrative visual of a tree-lined internal road inside a residential plotted layout",
+            "width": 1376,
+            "height": 768
+          }
+        },
+        {
+          "id": "gallery-7-development-entrance",
+          "displayOrder": 7,
+          "placement": "slot-7-wide-bottom-left",
+          "caption": "Panoramic residential plotted development landscape in Tamil Nadu",
+          "visualNote": "Illustrative",
+          "isIllustrative": true,
+          "image": {
+            "src": "/images/gallery/07-panoramic-development-landscape.webp",
+            "alt": "Illustrative panoramic view of a residential plotted development in Tamil Nadu with paved avenues and palm groves",
+            "width": 1376,
+            "height": 768
+          }
+        },
+        {
+          "id": "gallery-8-survey-review",
+          "displayOrder": 8,
+          "placement": "slot-8-bottom-center",
+          "caption": "Contemporary residential architecture concept with landscaped verandas",
+          "visualNote": "Conceptual",
+          "isIllustrative": true,
+          "image": {
+            "src": "/images/stitch/design-system-veranda-residences.webp",
+            "alt": "Conceptual architectural visual of a contemporary South Indian residential building with landscaped verandas",
+            "width": 1376,
+            "height": 768
+          }
+        }
+      ]
+    },
+    "reviews": {
+      "anchorId": "reviews",
+      "eyebrow": "CUSTOMER EXPERIENCES",
+      "heading": "Trust, built over time.",
+      "lead": "Hear from the people who choose us.",
+      "action": {
+        "label": "View Google Reviews",
+        "href": "/#reviews"
+      },
+      "summary": {
+        "overallRating": null,
+        "totalReviewCount": null,
+        "verified": false
+      },
+      "items": []
+    },
+    "contact": {
+      "anchorId": "contact",
+      "eyebrow": "LET'S CONNECT",
+      "heading": "Your next chapter starts here.",
+      "lead": "Find the right property. Plan your next development. Let's build your future together.",
+      "primaryAction": {
+        "label": "Get in Touch",
+        "href": "/contact"
+      },
+      "secondaryAction": {
+        "label": "Call Us",
+        "href": "tel:+919876543210"
+      },
+      "addressLabel": "Office",
+      "image": {
+        "src": "/images/contact/cta-panoramic-development.webp",
+        "alt": "Illustrative panoramic view of a scenic residential plotted development in Tamil Nadu at golden hour",
+        "width": 1600,
+        "height": 768
+      },
+      "visualNote": "Illustrative"
+    }
+  },
+  "projects": [
+    {
+      "id": "vruksha-garden",
+      "slug": "vruksha-garden",
+      "title": "Vruksha Garden",
+      "location": "Coimbatore",
+      "projectType": "Plotted Development",
+      "displayOrder": 1,
+      "featured": true,
+      "image": {
+        "src": "/images/projects/vruksha-garden-coimbatore.webp",
+        "alt": "Illustrative visual of Vruksha Garden plotted residential development in Coimbatore with tree-lined avenue roads",
+        "width": 1250,
+        "height": 1000
+      },
+      "visualNote": "Illustrative Visual",
+      "summary": "A residential plotted development in Coimbatore. Further verified project information will be published as it becomes available.",
+      "action": {
+        "label": "Enquire",
+        "href": "/contact?project=vruksha-garden"
+      }
+    },
+    {
+      "id": "jain-nagar",
+      "slug": "jain-nagar",
+      "title": "Jain Nagar",
+      "location": "Periyakulam",
+      "projectType": "Plotted Development",
+      "displayOrder": 2,
+      "featured": true,
+      "image": {
+        "src": "/images/projects/jain-nagar-periyakulam.webp",
+        "alt": "Illustrative visual of Jain Nagar plotted residential layout in Periyakulam with demarcated plots and paved roads",
+        "width": 1250,
+        "height": 1000
+      },
+      "visualNote": "Illustrative Visual",
+      "summary": "A residential plotted development in Periyakulam. Further verified project information will be published as it becomes available.",
+      "action": {
+        "label": "Enquire",
+        "href": "/contact?project=jain-nagar"
+      }
+    },
+    {
+      "id": "varsha-garden",
+      "slug": "varsha-garden",
+      "title": "Varsha Garden",
+      "displayOrder": 3,
+      "featured": true,
+      "image": {
+        "src": "/images/projects/varsha-garden-development.webp",
+        "alt": "Illustrative visual representing Varsha Garden residential development",
+        "width": 1250,
+        "height": 1000
+      },
+      "visualNote": "Illustrative Visual",
+      "summary": "A Vijayanth Developers residential development. The location and further project information are pending client confirmation.",
+      "action": {
+        "label": "Enquire",
+        "href": "/contact?project=varsha-garden"
+      }
+    }
+  ],
+  "services": [
+    {
+      "id": "real-estate",
+      "title": "Real Estate",
+      "variant": "featured-horizontal",
+      "description": "Residential land and property development across Tamil Nadu.",
+      "image": {
+        "src": "/images/services/real-estate-development.webp",
+        "alt": "Illustrative elevated view of an organized residential land development",
+        "width": 1376,
+        "height": 768
+      },
+      "visualNote": "Illustrative Visual",
+      "action": {
+        "label": "Learn More",
+        "href": "/services/real-estate"
+      }
+    },
+    {
+      "id": "plotted-development",
+      "title": "Plotted Development",
+      "variant": "forest",
+      "description": "Thoughtfully organized residential plots, roads and site infrastructure.",
+      "image": {
+        "src": "/images/stitch/plotted-layout-demarcated-plots.webp",
+        "alt": "Illustrative visual of a planned residential layout with demarcated plots and paved internal roads",
+        "width": 1376,
+        "height": 768
+      },
+      "visualNote": "Illustrative Visual",
+      "action": {
+        "label": "Learn More",
+        "href": "/services/plotted-development"
+      }
+    },
+    {
+      "id": "residential-construction",
+      "title": "Residential Construction",
+      "status": "Upcoming",
+      "variant": "light",
+      "description": "Future residential apartment development planned in Chennai.",
+      "image": {
+        "src": "/images/stitch/chennai-residential-apartments-concept.webp",
+        "alt": "Conceptual contemporary residential apartment building planned for Chennai",
+        "width": 1376,
+        "height": 768
+      },
+      "visualNote": "Conceptual Visual",
+      "action": {
+        "label": "Learn More",
+        "href": "/services/residential-construction"
+      }
+    },
+    {
+      "id": "apartment-sales",
+      "title": "Apartment Sales",
+      "status": "Upcoming",
+      "variant": "light",
+      "description": "Future apartment offerings for prospective homebuyers in Chennai.",
+      "image": {
+        "src": "/images/stitch/design-system-veranda-residences.webp",
+        "alt": "Conceptual visual of contemporary apartment living in Chennai",
+        "width": 1376,
+        "height": 768
+      },
+      "visualNote": "Conceptual Visual",
+      "action": {
+        "label": "Learn More",
+        "href": "/services/apartment-sales"
+      }
+    }
+  ],
+  "blogArticles": [
+    {
+      "id": "blog-well-planned-plot-layout",
+      "slug": "well-planned-residential-plot-layout-tamil-nadu",
+      "title": "What to Look For in a Well-Planned Residential Plot Layout in Tamil Nadu",
+      "excerpt": "Beyond plot dimensions, thoughtful layouts depend on road width, natural drainage, boundary clarity, and long-term neighbourhood usability.",
+      "category": "plotted-development",
+      "publicationDate": "2026-11-18",
+      "readingTimeMinutes": 6,
+      "image": {
+        "src": "/images/stitch/hero-plotted-development-avenue.webp",
+        "alt": "Illustrative visual of a landscaped residential plotted avenue in Tamil Nadu",
+        "width": 1376,
+        "height": 768,
+        "placeholder": true
+      },
+      "body": [
+        {
+          "id": "p1",
+          "type": "paragraph",
+          "text": "Placeholder editorial draft: Evaluating a residential plot is easier when you look at the layout as a complete neighbourhood rather than an isolated rectangle on a map. How plots relate to internal roads, open spaces, and surrounding growth shapes everyday comfort for years to come."
+        },
+        {
+          "id": "h1",
+          "type": "heading",
+          "text": "Core elements worth reviewing on site"
+        },
+        {
+          "id": "l1",
+          "type": "list",
+          "items": [
+            "Clear corner demarcation and readable plot numbering across every block.",
+            "Internal road widths that accommodate turning, parking, and utility lines comfortably.",
+            "Natural terrain slope and stormwater drainage pathways during monsoon months.",
+            "Access to main connecting roads, schools, healthcare, and daily essentials."
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "paragraph",
+          "text": "Taking time to walk the site at different hours helps families assess sunlight, breeze, noise levels, and surrounding residential activity before making any long-term commitment."
+        }
+      ],
+      "relatedSlugs": [
+        "first-time-buyer-checklist-land-records",
+        "internal-roads-drainage-demarcation-matter"
+      ],
+      "status": "published",
+      "featured": true,
+      "displayOrder": 1,
+      "seo": {
+        "title": "Well-Planned Residential Plot Layouts in Tamil Nadu | Vijayanth Developers",
+        "description": "A practical placeholder guide to evaluating road planning, drainage, demarcation, and connectivity in residential plot layouts."
+      }
+    },
+    {
+      "id": "blog-first-time-buyer-checklist",
+      "slug": "first-time-buyer-checklist-land-records",
+      "title": "A First-Time Buyer's Checklist for Reviewing Land Records and Documents",
+      "excerpt": "A calm, structured overview of the records, verification steps, and professional reviews buyers typically complete before purchasing land.",
+      "category": "property-buying-guides",
+      "publicationDate": "2026-11-04",
+      "readingTimeMinutes": 7,
+      "image": {
+        "src": "/images/process/site-survey-blueprint-review.webp",
+        "alt": "Illustrative visual of site layout blueprints being reviewed during planning",
+        "width": 1376,
+        "height": 768,
+        "placeholder": true
+      },
+      "body": [
+        {
+          "id": "p1",
+          "type": "paragraph",
+          "text": "Placeholder editorial draft: Buying land for the first time involves unfamiliar terminology and multiple documents. Organising a clear review checklist early helps keep conversations transparent with sellers and independent legal advisors."
+        },
+        {
+          "id": "l1",
+          "type": "list",
+          "items": [
+            "Confirm ownership history and chain of title with a qualified property lawyer.",
+            "Cross-check survey numbers, plot boundaries, and measured area against site markings.",
+            "Verify applicable local planning and statutory requirements with the relevant authority.",
+            "Keep copies of every question asked and written clarification received during visits."
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "paragraph",
+          "text": "This general article is for informational purposes only and does not constitute legal advice or represent claims about any specific development."
+        }
+      ],
+      "relatedSlugs": [
+        "well-planned-residential-plot-layout-tamil-nadu",
+        "site-visit-questions-before-shortlisting"
+      ],
+      "status": "published",
+      "featured": false,
+      "displayOrder": 2,
+      "seo": {
+        "title": "First-Time Buyer's Land Record Checklist | Vijayanth Developers",
+        "description": "General placeholder guide outlining the records and independent verification steps buyers commonly review before buying land."
+      }
+    },
+    {
+      "id": "blog-regional-growth-corridors",
+      "slug": "regional-growth-corridors-tamil-nadu",
+      "title": "Understanding Regional Growth Corridors Across Western and Southern Tamil Nadu",
+      "excerpt": "How road networks, education hubs, and residential spill-over gradually shape emerging towns beyond major metropolitan centres.",
+      "category": "real-estate",
+      "publicationDate": "2026-10-21",
+      "readingTimeMinutes": 5,
+      "image": {
+        "src": "/images/gallery/07-panoramic-development-landscape.webp",
+        "alt": "Illustrative panoramic landscape of a developing residential corridor in Tamil Nadu",
+        "width": 1376,
+        "height": 768,
+        "placeholder": true
+      },
+      "body": [
+        {
+          "id": "p1",
+          "type": "paragraph",
+          "text": "Placeholder editorial draft: Across Tamil Nadu, residential demand is rarely limited to a single city core. Highways, bypasses, industrial clusters, and educational institutions steadily encourage families to consider surrounding towns with quieter living environments."
+        },
+        {
+          "id": "q1",
+          "type": "quote",
+          "text": "Lasting neighbourhood value is usually shaped by practical connectivity and livability rather than short-term speculation."
+        },
+        {
+          "id": "p2",
+          "type": "paragraph",
+          "text": "When studying a corridor, observing established social infrastructure—such as schools, clinics, public transport, and everyday retail—offers clearer signals than future rumours alone."
+        }
+      ],
+      "relatedSlugs": [
+        "site-visit-questions-before-shortlisting",
+        "plotted-land-vs-ready-apartment"
+      ],
+      "status": "published",
+      "featured": false,
+      "displayOrder": 3,
+      "seo": {
+        "title": "Regional Growth Corridors in Tamil Nadu | Vijayanth Developers",
+        "description": "Placeholder perspective on how connectivity, education hubs, and livability shape emerging residential corridors in Tamil Nadu."
+      }
+    },
+    {
+      "id": "blog-stages-residential-construction",
+      "slug": "stages-of-residential-construction-planning",
+      "title": "From Bare Plot to Home: Key Stages of Residential Construction Planning",
+      "excerpt": "An accessible walkthrough of soil testing, architectural briefs, structural planning, and milestone tracking before breaking ground.",
+      "category": "residential-construction",
+      "publicationDate": "2026-10-08",
+      "readingTimeMinutes": 6,
+      "image": {
+        "src": "/images/gallery/04-site-planning-surveying.webp",
+        "alt": "Illustrative visual of land surveying and residential site planning",
+        "width": 1376,
+        "height": 768,
+        "placeholder": true
+      },
+      "body": [
+        {
+          "id": "p1",
+          "type": "paragraph",
+          "text": "Placeholder editorial draft: Moving from owning a plot to building a home works best when decisions are sequenced carefully. Early clarity on family routines, ventilation, and storage saves costly changes later during construction."
+        },
+        {
+          "id": "l1",
+          "type": "list",
+          "items": [
+            "Site assessment including levels, soil conditions, and sunlight orientation.",
+            "Concept design balancing room proportions, airflow, and future flexibility.",
+            "Structural, electrical, and plumbing drawings coordinated before execution.",
+            "Scheduled stage reviews to keep materials, workmanship, and timelines aligned."
+          ]
+        }
+      ],
+      "relatedSlugs": [
+        "internal-roads-drainage-demarcation-matter",
+        "well-planned-residential-plot-layout-tamil-nadu"
+      ],
+      "status": "published",
+      "featured": false,
+      "displayOrder": 4,
+      "seo": {
+        "title": "Stages of Residential Construction Planning | Vijayanth Developers",
+        "description": "Placeholder overview of key planning phases involved in building a home on a residential plot."
+      }
+    },
+    {
+      "id": "blog-roads-drainage-demarcation",
+      "slug": "internal-roads-drainage-demarcation-matter",
+      "title": "Why Internal Roads, Drainage, and Demarcation Matter Long After Handover",
+      "excerpt": "Essential groundwork details may look subtle on day one, yet they define everyday convenience as a residential layout matures.",
+      "category": "plotted-development",
+      "publicationDate": "2026-09-24",
+      "readingTimeMinutes": 4,
+      "image": {
+        "src": "/images/why-vijayanth/demarcated-plots-infrastructure.webp",
+        "alt": "Illustrative visual of clearly demarcated residential plots with internal roads",
+        "width": 1376,
+        "height": 768,
+        "placeholder": true
+      },
+      "body": [
+        {
+          "id": "p1",
+          "type": "paragraph",
+          "text": "Placeholder editorial draft: Well-executed basic infrastructure is easy to overlook during a quick visit, especially before homes are built. Yet dependable road geometry, clear plot stones, and planned drainage prevent common frustrations years down the line."
+        },
+        {
+          "id": "p2",
+          "type": "paragraph",
+          "text": "Buyers considering a developing layout can look for clean boundary alignments, consistent road surfacing, and practical provisions for water flow during seasonal rains."
+        }
+      ],
+      "relatedSlugs": [
+        "well-planned-residential-plot-layout-tamil-nadu",
+        "stages-of-residential-construction-planning"
+      ],
+      "status": "published",
+      "featured": false,
+      "displayOrder": 5,
+      "seo": {
+        "title": "Internal Roads, Drainage & Demarcation | Vijayanth Developers",
+        "description": "Placeholder guide explaining why groundwork details shape long-term convenience in plotted developments."
+      }
+    },
+    {
+      "id": "blog-plotted-land-vs-apartment",
+      "slug": "plotted-land-vs-ready-apartment",
+      "title": "Plotted Land vs. Ready Apartment: How Families Weigh Long-Term Needs",
+      "excerpt": "Comparing flexibility, maintenance, move-in timelines, and neighbourhood character to match the right housing format to each stage of life.",
+      "category": "property-buying-guides",
+      "publicationDate": "2026-09-10",
+      "readingTimeMinutes": 5,
+      "image": {
+        "src": "/images/stitch/chennai-residential-apartments-concept.webp",
+        "alt": "Illustrative architectural concept of contemporary residential apartments",
+        "width": 1376,
+        "height": 768,
+        "placeholder": true
+      },
+      "body": [
+        {
+          "id": "p1",
+          "type": "paragraph",
+          "text": "Placeholder editorial draft: Neither plotted land nor apartments are universally better—each suits a different timeline and lifestyle. Families who prefer designing a home over time often lean toward plots, while those prioritising immediate city living may choose apartments."
+        },
+        {
+          "id": "l1",
+          "type": "list",
+          "items": [
+            "Timeline: immediate occupancy versus phased planning and construction.",
+            "Customisation: full architectural control versus ready-to-move layouts.",
+            "Upkeep: independent maintenance versus shared community management.",
+            "Location: emerging growth pockets versus established urban nodes."
+          ]
+        }
+      ],
+      "relatedSlugs": [
+        "first-time-buyer-checklist-land-records",
+        "regional-growth-corridors-tamil-nadu"
+      ],
+      "status": "published",
+      "featured": false,
+      "displayOrder": 6,
+      "seo": {
+        "title": "Plotted Land vs. Ready Apartment | Vijayanth Developers",
+        "description": "Placeholder comparison helping families weigh flexibility, timelines, and lifestyle when choosing between land and apartments."
+      }
+    },
+    {
+      "id": "blog-site-visit-questions",
+      "slug": "site-visit-questions-before-shortlisting",
+      "title": "Questions to Ask During a Site Visit Before Shortlisting a Neighbourhood",
+      "excerpt": "Simple, practical observations about approach roads, water availability, surroundings, and future maintenance during an in-person walkthrough.",
+      "category": "real-estate",
+      "publicationDate": "2026-08-27",
+      "readingTimeMinutes": 5,
+      "image": {
+        "src": "/images/gallery/01-landscaped-residential-avenue.webp",
+        "alt": "Illustrative visual of a tree-lined residential avenue for site visits",
+        "width": 1376,
+        "height": 768,
+        "placeholder": true
+      },
+      "body": [
+        {
+          "id": "p1",
+          "type": "paragraph",
+          "text": "Placeholder editorial draft: Photographs introduce a neighbourhood, but a calm site visit tells the real story. Bringing a short list of practical questions keeps discussions grounded in facts rather than first impressions."
+        },
+        {
+          "id": "l1",
+          "type": "list",
+          "items": [
+            "How does the approach road connect to nearby highways and town centres?",
+            "What everyday conveniences—markets, schools, clinics—are already operating nearby?",
+            "How are drainage, street lighting, and routine upkeep planned once occupied?",
+            "What neighbouring land uses surround the boundary on all four sides?"
+          ]
+        }
+      ],
+      "relatedSlugs": [
+        "regional-growth-corridors-tamil-nadu",
+        "first-time-buyer-checklist-land-records"
+      ],
+      "status": "published",
+      "featured": false,
+      "displayOrder": 7,
+      "seo": {
+        "title": "Site Visit Questions Before Shortlisting | Vijayanth Developers",
+        "description": "Placeholder checklist of practical questions to ask during a residential site visit."
+      }
+    }
+  ],
+  "about": {
+    "seo": {
+      "title": "About Us | Vijayanth Developers",
+      "description": "Learn about Vijayanth Developers — rooted in Tamil Nadu, shaping organized residential plotted developments and preparing thoughtful living spaces in Chennai."
+    },
+    "banner": {
+      "ariaLabel": "Page Header",
+      "breadcrumbs": [
+        {
+          "label": "Home",
+          "href": "/"
+        },
+        {
+          "label": "About Us"
+        }
+      ],
+      "heading": "About us",
+      "lead": "Rooted in Tamil Nadu. Shaping land and future living."
+    },
+    "story": {
+      "anchorId": "our-story",
+      "eyebrow": "OUR STORY",
+      "headingLead": "Building on the land.",
+      "headingAccent": "Looking beyond it.",
+      "description": "Grounded in residential land development across Tamil Nadu, we shape organized layouts with clarity today while preparing thoughtfully planned living spaces for tomorrow.",
+      "image": {
+        "src": "/images/about/our-story-plotted-landscape.webp",
+        "alt": "Illustrative view of a planned Tamil Nadu residential plotted development landscape with paved roads, greenery, coconut trees, and mountain surroundings",
+        "width": 1376,
+        "height": 768
+      },
+      "visualNote": "Illustrative Visual"
+    },
+    "journey": {
+      "anchorId": "our-journey",
+      "eyebrow": "OUR JOURNEY",
+      "headingLead": "Rooted in land.",
+      "headingAccent": "Ready for tomorrow.",
+      "lead": "From thoughtfully planned land developments across Tamil Nadu to our next chapter in Chennai.",
+      "milestones": [
+        {
+          "id": "residential-land-development",
+          "badge": "CURRENT FOCUS",
+          "badgeTone": "primary",
+          "title": "Residential Land Development",
+          "description": "Our core work focuses on shaping well-organized residential layouts across Tamil Nadu with clear documentation, practical internal roads, and thoughtfully planned plots.",
+          "image": {
+            "src": "/images/about/journey-residential-land.webp",
+            "alt": "Illustrative Tamil Nadu plotted development with organized plots, asphalt roads, coconut trees, and natural mountain surroundings",
+            "width": 1376,
+            "height": 768
+          },
+          "visualNote": "Illustrative Visual"
+        },
+        {
+          "id": "residential-construction-chennai",
+          "badge": "UPCOMING · CHENNAI",
+          "badgeTone": "electric",
+          "title": "Residential Construction",
+          "description": "Building on our land development foundation, Vijayanth Developers is preparing to expand into thoughtfully designed residential apartments in Chennai.",
+          "image": {
+            "src": "/images/about/journey-chennai-apartments.webp",
+            "alt": "Conceptual residential apartment development planned in Chennai",
+            "width": 1376,
+            "height": 768
+          },
+          "visualNote": "Conceptual Visual"
+        }
+      ]
+    },
+    "visionMission": {
+      "anchorId": "vision-mission",
+      "eyebrow": "VISION & MISSION",
+      "headingLead": "Clarity of purpose,",
+      "headingAccent": "built to endure.",
+      "image": {
+        "src": "/images/about/vision-mission-layout.webp",
+        "alt": "Illustrative Tamil Nadu residential plotted development featuring landscaped internal roads, coconut trees, greenery, and distant mountains",
+        "width": 896,
+        "height": 1200
+      },
+      "visualNote": "Illustrative Visual",
+      "draftNote": "Draft copy pending client approval",
+      "items": [
+        {
+          "id": "our-vision",
+          "eyebrow": "OUR VISION",
+          "heading": "To shape well-planned communities where families can build with confidence.",
+          "description": "Creating lasting value across Tamil Nadu.",
+          "icon": "compass"
+        },
+        {
+          "id": "our-mission",
+          "eyebrow": "OUR MISSION",
+          "heading": "To make every step from land to ownership clear and thoughtfully planned.",
+          "description": "Practical planning, clear communication and attentive guidance.",
+          "icon": "target"
+        }
+      ]
+    },
+    "commitments": {
+      "anchorId": "commitments",
+      "eyebrow": "OUR COMMITMENTS",
+      "headingLead": "What guides every",
+      "headingAccent": "development.",
+      "lead": "Four principles that shape how we plan, communicate and support our buyers.",
+      "draftNote": "Draft commitments pending client approval",
+      "items": [
+        {
+          "id": "thoughtful-planning",
+          "title": "Thoughtful Planning",
+          "description": "Careful site study, balanced plot layouts and practical road access.",
+          "icon": "planning"
+        },
+        {
+          "id": "clear-communication",
+          "title": "Clear Communication",
+          "description": "Straightforward information, clear documentation and honest updates.",
+          "icon": "communication"
+        },
+        {
+          "id": "customer-support",
+          "title": "Customer Support",
+          "description": "Guidance from the first site visit through the ownership journey.",
+          "icon": "support"
+        },
+        {
+          "id": "long-term-value",
+          "title": "Long-Term Value",
+          "description": "A focus on connectivity, livability and lasting community value.",
+          "icon": "value"
+        }
+      ]
+    },
+    "contactCta": {
+      "eyebrow": "WORK WITH US",
+      "heading": "Grounded in places that last.",
+      "lead": "Explore our developments across Coimbatore, Dindigul and Theni, or speak with our team to learn more.",
+      "primaryAction": {
+        "label": "Explore Projects",
+        "href": "/projects"
+      }
+    }
+  },
+  "publicPages": {
+    "services": {
+      "detailLabels": {
+        "enquireAction": {
+          "label": "Enquire Now",
+          "href": "/contact"
+        },
+        "projectsAction": {
+          "label": "View All Projects",
+          "href": "/projects"
+        },
+        "projectActionLabel": "View Project",
+        "locationPending": "Location pending confirmation",
+        "confirmedRegionNote": "Confirmed development region",
+        "faqEyebrow": "QUESTIONS & ANSWERS",
+        "faqHeading": "Frequently asked questions",
+        "faqLead": "Can't find what you are looking for? Our team will share verified information.",
+        "interestEyebrow": "REGISTER INTEREST"
+      }
+    },
+    "serviceDetails": [
+      {
+        "slug": "real-estate",
+        "template": "real-estate",
+        "seo": {
+          "title": "Real Estate | Vijayanth Developers",
+          "description": "Residential land and property development by Vijayanth Developers across Tamil Nadu."
+        },
+        "banner": {
+          "ariaLabel": "Real Estate page header",
+          "breadcrumbs": [
+            {
+              "label": "Home",
+              "href": "/"
+            },
+            {
+              "label": "Services"
+            },
+            {
+              "label": "Real Estate"
+            }
+          ],
+          "heading": "Real Estate",
+          "lead": "Land opportunities across Tamil Nadu."
+        },
+        "eyebrow": "REAL ESTATE",
+        "heading": "Land with purpose.",
+        "headingAccent": "A future with possibilities.",
+        "introduction": "We focus on residential land and property development in established and growing parts of Tamil Nadu, bringing location awareness, practical planning and clear project information together.",
+        "image": {
+          "src": "/images/services/real-estate-development.webp",
+          "alt": "Illustrative aerial view of organized residential land development in Tamil Nadu",
+          "width": 1376,
+          "height": 768
+        },
+        "visualNote": "Illustrative Visual",
+        "primaryAction": {
+          "label": "Explore Our Projects",
+          "href": "/projects"
+        },
+        "visuals": [
+          {
+            "image": {
+              "src": "/images/gallery/07-panoramic-development-landscape.webp",
+              "alt": "Illustrative panoramic view of a residential plotted development in Tamil Nadu with paved avenues and palm groves",
+              "width": 1376,
+              "height": 768
+            },
+            "visualNote": "Illustrative Visual"
+          }
+        ],
+        "featuresEyebrow": "OUR PRESENCE",
+        "featuresHeading": "Rooted in Tamil Nadu.",
+        "featuresLead": "Our confirmed development presence spans three regions, each with its own local character and growth context.",
+        "features": [
+          {
+            "id": "coimbatore",
+            "title": "Coimbatore",
+            "description": "A confirmed region for Vijayanth Developers' residential land activity.",
+            "icon": "location"
+          },
+          {
+            "id": "dindigul",
+            "title": "Dindigul",
+            "description": "Part of our established Tamil Nadu development presence.",
+            "icon": "location"
+          },
+          {
+            "id": "theni",
+            "title": "Theni",
+            "description": "A region connected to our residential land development focus.",
+            "icon": "location"
+          }
+        ],
+        "approachEyebrow": "OUR APPROACH",
+        "approachHeading": "Finding the right land.",
+        "approachLead": "Every opportunity is considered through practical factors that matter to future owners.",
+        "approach": [
+          {
+            "id": "location",
+            "title": "Location Selection",
+            "description": "Understanding the setting and its residential relevance.",
+            "icon": "site"
+          },
+          {
+            "id": "connectivity",
+            "title": "Connectivity",
+            "description": "Considering access to nearby towns, roads and everyday destinations.",
+            "icon": "connectivity"
+          },
+          {
+            "id": "information",
+            "title": "Property Information",
+            "description": "Sharing verified project details clearly as they become available.",
+            "icon": "information"
+          },
+          {
+            "id": "potential",
+            "title": "Future Potential",
+            "description": "Looking at how a place may support long-term residential use.",
+            "icon": "potential"
+          }
+        ],
+        "locations": [
+          "Coimbatore",
+          "Dindigul",
+          "Theni"
+        ],
+        "relatedProjectSlugs": [
+          "vruksha-garden",
+          "jain-nagar",
+          "varsha-garden"
+        ],
+        "projectsEyebrow": "FEATURED DEVELOPMENTS",
+        "projectsHeading": "Explore the places behind the work.",
+        "faqs": [
+          {
+            "id": "regions",
+            "question": "Which locations do you develop properties in?",
+            "answer": "Our confirmed development regions are Coimbatore, Dindigul and Theni in Tamil Nadu."
+          },
+          {
+            "id": "types",
+            "question": "What types of properties do you offer?",
+            "answer": "Our current focus is residential land and plotted developments. Details vary by verified project information."
+          },
+          {
+            "id": "availability",
+            "question": "How can I check property availability?",
+            "answer": "Please enquire with our team. Availability is shared only after it is confirmed for a specific development."
+          },
+          {
+            "id": "visit",
+            "question": "How can I arrange a site visit?",
+            "answer": "Use the contact page to request a site visit for a named project and our team can follow up."
+          }
+        ],
+        "contactCta": {
+          "eyebrow": "REAL ESTATE ENQUIRY",
+          "heading": "Looking for the right property?",
+          "lead": "Talk to our team about verified residential land opportunities across Coimbatore, Dindigul and Theni.",
+          "primaryAction": {
+            "label": "Enquire About Land",
+            "href": "/contact?service=real-estate"
+          }
+        }
+      },
+      {
+        "slug": "plotted-development",
+        "template": "plotted-development",
+        "seo": {
+          "title": "Plotted Development | Vijayanth Developers",
+          "description": "Thoughtfully planned residential plotted developments by Vijayanth Developers."
+        },
+        "banner": {
+          "ariaLabel": "Plotted Development page header",
+          "breadcrumbs": [
+            {
+              "label": "Home",
+              "href": "/"
+            },
+            {
+              "label": "Services"
+            },
+            {
+              "label": "Plotted Development"
+            }
+          ],
+          "heading": "Plotted Development",
+          "lead": "Organized land for confident future homes."
+        },
+        "eyebrow": "PLOTTED DEVELOPMENT",
+        "heading": "Planning the ground",
+        "headingAccent": "for what comes next.",
+        "introduction": "Our plotted development work focuses on organizing residential land into practical layouts that make access, orientation and future use easier to understand.",
+        "image": {
+          "src": "/images/stitch/plotted-layout-demarcated-plots.webp",
+          "alt": "Illustrative residential plotted layout with demarcated plots and internal roads",
+          "width": 1376,
+          "height": 768
+        },
+        "visualNote": "Illustrative Visual",
+        "primaryAction": {
+          "label": "View Relevant Projects",
+          "href": "/projects"
+        },
+        "visuals": [
+          {
+            "image": {
+              "src": "/images/why-vijayanth/demarcated-plots-infrastructure.webp",
+              "alt": "Illustrative visual of a planned residential plotted layout with demarcated plots, internal roads, streetlights and greenery",
+              "width": 1000,
+              "height": 1250
+            },
+            "visualNote": "Illustrative Visual"
+          },
+          {
+            "image": {
+              "src": "/images/process/site-survey-blueprint-review.webp",
+              "alt": "Illustrative visual of a site survey and layout planning review on a residential development site",
+              "width": 1376,
+              "height": 768
+            },
+            "visualNote": "Illustrative"
+          }
+        ],
+        "featuresEyebrow": "SITE PLANNING",
+        "featuresHeading": "A layout considered as a whole.",
+        "featuresLead": "Site study and organization guide how plots and circulation work together.",
+        "features": [
+          {
+            "id": "site",
+            "title": "Site Understanding",
+            "description": "Reading the land and its surroundings before organizing the layout.",
+            "icon": "site"
+          },
+          {
+            "id": "layout",
+            "title": "Layout Planning",
+            "description": "Arranging plots with clarity, access and practical residential use in mind.",
+            "icon": "layout"
+          },
+          {
+            "id": "roads",
+            "title": "Internal Roads",
+            "description": "Planning circulation as an integral part of the development.",
+            "icon": "roads"
+          }
+        ],
+        "approachEyebrow": "FOR BUYERS",
+        "approachHeading": "Practical for prospective buyers.",
+        "approachLead": "A thoughtfully planned layout helps buyers understand the land, movement and long-term context.",
+        "approach": [
+          {
+            "id": "clarity",
+            "title": "Clear Organization",
+            "description": "A legible relationship between plots and shared access.",
+            "icon": "clarity"
+          },
+          {
+            "id": "access",
+            "title": "Everyday Access",
+            "description": "Attention to how residents enter, move through and understand the site.",
+            "icon": "access"
+          },
+          {
+            "id": "information",
+            "title": "Verified Information",
+            "description": "Project specifics are published only after client confirmation.",
+            "icon": "verified"
+          },
+          {
+            "id": "future",
+            "title": "Future Home Planning",
+            "description": "Land organized around the needs of future residential use.",
+            "icon": "home"
+          }
+        ],
+        "relatedProjectSlugs": [
+          "vruksha-garden",
+          "jain-nagar",
+          "varsha-garden"
+        ],
+        "projectsEyebrow": "RELEVANT PROJECTS",
+        "projectsHeading": "Where planning takes shape.",
+        "faqs": [
+          {
+            "id": "details",
+            "question": "Where can I find plot sizes and availability?",
+            "answer": "These details are shown only when verified for an individual project. Please enquire for current information."
+          },
+          {
+            "id": "visit",
+            "question": "Can I request a site visit?",
+            "answer": "Yes. Send a project enquiry through the contact page and request a site visit."
+          },
+          {
+            "id": "documents",
+            "question": "How are approvals and documents shared?",
+            "answer": "Approval and registration information will appear on a project page only when verified and available."
+          }
+        ],
+        "contactCta": {
+          "eyebrow": "PLOTTED DEVELOPMENTS",
+          "heading": "Ready to walk the site?",
+          "lead": "Request confirmed plot details or schedule a site visit with our team.",
+          "primaryAction": {
+            "label": "Request Site Visit",
+            "href": "/contact?service=plotted-development"
+          }
+        }
+      },
+      {
+        "slug": "residential-construction",
+        "template": "residential-construction",
+        "seo": {
+          "title": "Upcoming Residential Construction | Vijayanth Developers",
+          "description": "Vijayanth Developers' upcoming residential construction direction in Chennai."
+        },
+        "banner": {
+          "ariaLabel": "Residential Construction page header",
+          "breadcrumbs": [
+            {
+              "label": "Home",
+              "href": "/"
+            },
+            {
+              "label": "Services"
+            },
+            {
+              "label": "Residential Construction"
+            }
+          ],
+          "heading": "Residential Construction",
+          "lead": "An upcoming residential direction in Chennai."
+        },
+        "eyebrow": "UPCOMING · CHENNAI",
+        "heading": "Thoughtful apartments,",
+        "headingAccent": "shaped for everyday life.",
+        "introduction": "Vijayanth Developers is preparing to expand into residential apartment development in Chennai. This is a future business direction and no project launch has been announced.",
+        "image": {
+          "src": "/images/stitch/chennai-residential-apartments-concept.webp",
+          "alt": "Conceptual visual of contemporary Chennai residential architecture",
+          "width": 1376,
+          "height": 768
+        },
+        "visualNote": "Conceptual Visual",
+        "status": "Upcoming",
+        "primaryAction": {
+          "label": "Register Interest",
+          "href": "/contact?service=residential-construction"
+        },
+        "visuals": [
+          {
+            "image": {
+              "src": "/images/about/journey-chennai-apartments.webp",
+              "alt": "Conceptual visual of a future residential apartment development planned in Chennai",
+              "width": 1376,
+              "height": 768
+            },
+            "visualNote": "Conceptual Visual"
+          }
+        ],
+        "featuresEyebrow": "FUTURE VISION",
+        "featuresHeading": "A future vision for urban living.",
+        "featuresLead": "The direction is centered on contemporary residential architecture and functional homes for Chennai lifestyles.",
+        "features": [
+          {
+            "id": "architecture",
+            "title": "Architectural Planning",
+            "description": "A considered relationship between building form, light and daily use.",
+            "icon": "architecture"
+          },
+          {
+            "id": "living",
+            "title": "Functional Living",
+            "description": "Home concepts planned around practical routines and comfortable spaces.",
+            "icon": "living"
+          },
+          {
+            "id": "context",
+            "title": "Chennai Context",
+            "description": "A future residential direction informed by the city's urban setting.",
+            "icon": "city"
+          }
+        ],
+        "approachEyebrow": "PROPOSED APPROACH",
+        "approachHeading": "The proposed approach.",
+        "approachLead": "Future developments are intended to bring planning discipline from land development into residential construction.",
+        "approach": [
+          {
+            "id": "planning",
+            "title": "Planning First",
+            "description": "Beginning with site, function and residential experience.",
+            "icon": "planning"
+          },
+          {
+            "id": "design",
+            "title": "Purposeful Design",
+            "description": "Balancing contemporary expression with practical living.",
+            "icon": "design"
+          },
+          {
+            "id": "communication",
+            "title": "Clear Communication",
+            "description": "Publishing dates and specifications only when confirmed.",
+            "icon": "communication"
+          },
+          {
+            "id": "care",
+            "title": "Considered Delivery",
+            "description": "A future approach shaped around clarity at each stage.",
+            "icon": "care"
+          }
+        ],
+        "faqs": [
+          {
+            "id": "operational",
+            "question": "Is residential construction currently operational?",
+            "answer": "No. It is an upcoming business expansion planned for Chennai."
+          },
+          {
+            "id": "launch",
+            "question": "Has a residential project launched?",
+            "answer": "No project launch, construction date or booking availability has been announced."
+          },
+          {
+            "id": "updates",
+            "question": "How can I receive future updates?",
+            "answer": "Register your interest through the contact page and select Residential Construction."
+          }
+        ],
+        "contactCta": {
+          "eyebrow": "UPCOMING · CHENNAI",
+          "heading": "Follow our Chennai expansion.",
+          "lead": "Register your interest to hear about verified future residential construction announcements.",
+          "primaryAction": {
+            "label": "Register Interest",
+            "href": "/contact?service=residential-construction"
+          }
+        }
+      },
+      {
+        "slug": "apartment-sales",
+        "template": "apartment-sales",
+        "seo": {
+          "title": "Upcoming Apartment Sales | Vijayanth Developers",
+          "description": "Register interest in future Vijayanth Developers apartment offerings planned for Chennai."
+        },
+        "banner": {
+          "ariaLabel": "Apartment Sales page header",
+          "breadcrumbs": [
+            {
+              "label": "Home",
+              "href": "/"
+            },
+            {
+              "label": "Services"
+            },
+            {
+              "label": "Apartment Sales"
+            }
+          ],
+          "heading": "Apartment Sales",
+          "lead": "Future homes for prospective buyers in Chennai."
+        },
+        "eyebrow": "UPCOMING · CHENNAI",
+        "heading": "A clearer path",
+        "headingAccent": "to a future city home.",
+        "introduction": "Apartment sales are planned alongside our upcoming Chennai residential construction business. No apartment configurations, prices, booking windows or possession dates are currently announced.",
+        "image": {
+          "src": "/images/stitch/design-system-veranda-residences.webp",
+          "alt": "Conceptual visual representing future apartment living in Chennai",
+          "width": 1376,
+          "height": 768
+        },
+        "visualNote": "Conceptual Visual",
+        "status": "Upcoming",
+        "primaryAction": {
+          "label": "Register Interest",
+          "href": "/contact?service=apartment-sales"
+        },
+        "visuals": [
+          {
+            "image": {
+              "src": "/images/stitch/chennai-residential-apartments-concept.webp",
+              "alt": "Conceptual visual of contemporary residential architecture representing future city living in Chennai",
+              "width": 1376,
+              "height": 768
+            },
+            "visualNote": "Conceptual Visual"
+          }
+        ],
+        "featuresEyebrow": "RESIDENTIAL LIFESTYLE",
+        "featuresHeading": "Living concepts for Chennai.",
+        "featuresLead": "Future offerings are intended to consider the relationship between home, neighborhood and everyday city life.",
+        "features": [
+          {
+            "id": "home",
+            "title": "Functional Homes",
+            "description": "Future residential concepts centered on usable, comfortable living.",
+            "icon": "home"
+          },
+          {
+            "id": "location",
+            "title": "Location Context",
+            "description": "Considering connectivity and the rhythms of daily life.",
+            "icon": "connectivity"
+          },
+          {
+            "id": "lifestyle",
+            "title": "Lifestyle Fit",
+            "description": "Thinking beyond the apartment to how residents experience their surroundings.",
+            "icon": "living"
+          }
+        ],
+        "approachEyebrow": "BUYER CONSIDERATIONS",
+        "approachHeading": "Information for future buyers.",
+        "approachLead": "Prospective buyers can register interest now and receive verified information when an offering is formally announced.",
+        "approach": [
+          {
+            "id": "interest",
+            "title": "Register Interest",
+            "description": "Tell us what future residential updates you would like to receive.",
+            "icon": "interest"
+          },
+          {
+            "id": "verified",
+            "title": "Verified Announcements",
+            "description": "Project details will be shared only after confirmation.",
+            "icon": "verified"
+          },
+          {
+            "id": "guidance",
+            "title": "Buyer Guidance",
+            "description": "Future enquiry support will focus on clear, relevant information.",
+            "icon": "guidance"
+          },
+          {
+            "id": "no-booking",
+            "title": "No Booking Yet",
+            "description": "Registration of interest does not represent booking availability.",
+            "icon": "notice"
+          }
+        ],
+        "interestHeading": "Interested in future apartment offerings?",
+        "interestLead": "Register your interest and we will have a clear enquiry record when verified announcements are available.",
+        "faqs": [
+          {
+            "id": "available",
+            "question": "Are apartments available to book now?",
+            "answer": "No. Apartment sales are an upcoming business direction and booking availability has not been announced."
+          },
+          {
+            "id": "config",
+            "question": "What apartment configurations will be offered?",
+            "answer": "Configurations, floor plans and amenities have not yet been confirmed."
+          },
+          {
+            "id": "interest",
+            "question": "What does registering interest mean?",
+            "answer": "It records your enquiry for future updates; it is not a booking or allocation."
+          }
+        ],
+        "contactCta": {
+          "eyebrow": "UPCOMING · CHENNAI",
+          "heading": "Stay informed on future homes.",
+          "lead": "Share your enquiry to receive verified updates when our Chennai apartment offerings are announced.",
+          "primaryAction": {
+            "label": "Register Interest",
+            "href": "/contact?service=apartment-sales"
+          }
+        }
+      }
+    ],
+    "projects": {
+      "seo": {
+        "title": "Projects | Vijayanth Developers",
+        "description": "Explore verified Vijayanth Developers property listings across Tamil Nadu."
+      },
+      "banner": {
+        "ariaLabel": "Projects page header",
+        "breadcrumbs": [
+          {
+            "label": "Home",
+            "href": "/"
+          },
+          {
+            "label": "Projects"
+          }
+        ],
+        "heading": "Our projects",
+        "lead": "A portfolio grounded in verified places and clear information."
+      },
+      "eyebrow": "PROPERTY PORTFOLIO",
+      "heading": "Developments with a sense of place.",
+      "lead": "Explore the projects currently named by Vijayanth Developers. Status and specifications appear only when confirmed.",
+      "emptyHeading": "No verified projects in this category yet.",
+      "emptyLead": "We will publish projects here as soon as their category and status are confirmed.",
+      "labels": {
+        "allProjects": "All Projects",
+        "statusFilterLabel": "Filter projects by status",
+        "locationFilter": "Location",
+        "allLocations": "All verified locations",
+        "locationPending": "Location pending confirmation",
+        "statusPending": "To be confirmed",
+        "locationLabel": "Location",
+        "projectTypeLabel": "Project type",
+        "statusLabel": "Status",
+        "viewProject": "View Project",
+        "enquire": "Enquire Now",
+        "requestSiteVisit": "Request Site Visit",
+        "whatsappEnquire": "WhatsApp Enquiry",
+        "projectBadge": "Project",
+        "overviewEyebrow": "PROJECT OVERVIEW",
+        "overviewHeading": "About this development",
+        "highlightsEyebrow": "HIGHLIGHTS & INFRASTRUCTURE",
+        "highlightsHeading": "Key highlights",
+        "locationEyebrow": "LOCATION & CONNECTIVITY",
+        "locationHeading": "Location & connectivity",
+        "landmarksHeading": "Nearby landmarks",
+        "galleryHeading": "Project gallery",
+        "faqEyebrow": "QUESTIONS & ANSWERS",
+        "faqHeadingSuffix": "questions",
+        "exploreOtherEyebrow": "MORE DEVELOPMENTS",
+        "exploreOtherHeading": "Explore other projects",
+        "closeLabel": "Close image viewer",
+        "previousLabel": "Previous image",
+        "nextLabel": "Next image"
+      },
+      "contactCta": {
+        "eyebrow": "SITE VISITS & ENQUIRIES",
+        "heading": "Want to see a project in person?",
+        "lead": "Reach out for verified availability, layout details or to plan a site visit with our team.",
+        "primaryAction": {
+          "label": "Plan a Site Visit",
+          "href": "/contact"
+        }
+      }
+    },
+    "gallery": {
+      "seo": {
+        "title": "Gallery | Vijayanth Developers",
+        "description": "Explore illustrative land development, planning and residential imagery from Vijayanth Developers."
+      },
+      "banner": {
+        "ariaLabel": "Gallery page header",
+        "breadcrumbs": [
+          {
+            "label": "Home",
+            "href": "/"
+          },
+          {
+            "label": "Gallery"
+          }
+        ],
+        "heading": "Gallery",
+        "lead": "Land, planning and future living — viewed with clarity."
+      },
+      "eyebrow": "VISUAL JOURNAL",
+      "heading": "Places in perspective.",
+      "lead": "A curated collection of project and illustrative imagery. Every conceptual or illustrative visual is clearly labelled.",
+      "visualDisclosure": "Conceptual and illustrative visuals are labelled within the gallery.",
+      "allCategoriesLabel": "All",
+      "categoryFilterLabel": "Filter gallery by category",
+      "openImageLabel": "Open image",
+      "categories": [
+        {
+          "id": "land-developments",
+          "label": "Land Developments"
+        },
+        {
+          "id": "residential-construction",
+          "label": "Residential Construction"
+        },
+        {
+          "id": "development-progress",
+          "label": "Development Progress"
+        },
+        {
+          "id": "project-photography",
+          "label": "Project Photography"
+        }
+      ],
+      "closeLabel": "Close gallery image",
+      "previousLabel": "Previous image",
+      "nextLabel": "Next image",
+      "items": [
+        {
+          "id": "gallery-land-1",
+          "category": "land-developments",
+          "caption": "Landscaped residential avenue",
+          "image": {
+            "src": "/images/gallery/01-landscaped-residential-avenue.webp",
+            "alt": "Illustrative landscaped residential avenue",
+            "width": 1200,
+            "height": 900
+          },
+          "visualNote": "Illustrative Visual",
+          "isIllustrative": true,
+          "displayOrder": 1,
+          "placement": "slot-1-tall-left"
+        },
+        {
+          "id": "gallery-photo-1",
+          "category": "project-photography",
+          "caption": "Residential development entrance",
+          "image": {
+            "src": "/images/gallery/02-modern-residential-entrance.webp",
+            "alt": "Illustrative modern residential development entrance",
+            "width": 1200,
+            "height": 900
+          },
+          "visualNote": "Illustrative Visual",
+          "isIllustrative": true,
+          "displayOrder": 2,
+          "placement": "slot-2-top-mid"
+        },
+        {
+          "id": "gallery-progress-1",
+          "category": "development-progress",
+          "caption": "Site planning and surveying",
+          "image": {
+            "src": "/images/gallery/04-site-planning-surveying.webp",
+            "alt": "Illustrative view of site planning and surveying activity",
+            "width": 1200,
+            "height": 900
+          },
+          "visualNote": "Illustrative Visual",
+          "isIllustrative": true,
+          "displayOrder": 3,
+          "placement": "slot-3-wide-top-right"
+        },
+        {
+          "id": "gallery-land-2",
+          "category": "land-developments",
+          "caption": "Residential plot demarcation",
+          "image": {
+            "src": "/images/gallery/05-residential-plot-demarcation.webp",
+            "alt": "Illustrative residential plot demarcation",
+            "width": 1200,
+            "height": 900
+          },
+          "visualNote": "Illustrative Visual",
+          "isIllustrative": true,
+          "displayOrder": 4,
+          "placement": "slot-4-mid-left"
+        },
+        {
+          "id": "gallery-land-3",
+          "category": "land-developments",
+          "caption": "Panoramic plotted development landscape",
+          "image": {
+            "src": "/images/gallery/07-panoramic-development-landscape.webp",
+            "alt": "Illustrative panoramic plotted development landscape",
+            "width": 1200,
+            "height": 900
+          },
+          "visualNote": "Illustrative Visual",
+          "isIllustrative": true,
+          "displayOrder": 5,
+          "placement": "slot-5-mid-center"
+        },
+        {
+          "id": "gallery-residential-1",
+          "category": "residential-construction",
+          "caption": "Future Chennai residential direction",
+          "image": {
+            "src": "/images/stitch/chennai-residential-apartments-concept.webp",
+            "alt": "Conceptual contemporary Chennai apartment architecture",
+            "width": 1376,
+            "height": 768
+          },
+          "visualNote": "Conceptual Visual",
+          "isIllustrative": true,
+          "displayOrder": 6,
+          "placement": "slot-6-tall-right"
+        },
+        {
+          "id": "gallery-progress-2",
+          "category": "development-progress",
+          "caption": "Survey and blueprint review",
+          "image": {
+            "src": "/images/process/site-survey-blueprint-review.webp",
+            "alt": "Illustrative site survey and blueprint review",
+            "width": 1376,
+            "height": 768
+          },
+          "visualNote": "Illustrative Visual",
+          "isIllustrative": true,
+          "displayOrder": 7,
+          "placement": "slot-7-wide-bottom-left"
+        },
+        {
+          "id": "gallery-residential-2",
+          "category": "residential-construction",
+          "caption": "Future apartment living concept",
+          "image": {
+            "src": "/images/stitch/design-system-veranda-residences.webp",
+            "alt": "Conceptual contemporary apartment living",
+            "width": 1376,
+            "height": 768
+          },
+          "visualNote": "Conceptual Visual",
+          "isIllustrative": true,
+          "displayOrder": 8,
+          "placement": "slot-8-bottom-center"
+        }
+      ],
+      "contactCta": {
+        "eyebrow": "SEE IT FOR YOURSELF",
+        "heading": "From visuals to the real site.",
+        "lead": "Explore our active developments or arrange a guided site visit to experience the locations firsthand.",
+        "primaryAction": {
+          "label": "View Projects",
+          "href": "/projects"
+        }
+      }
+    },
+    "careers": {
+      "seo": {
+        "title": "Careers | Vijayanth Developers",
+        "description": "Learn about careers and future opportunities with Vijayanth Developers."
+      },
+      "banner": {
+        "ariaLabel": "Careers page header",
+        "breadcrumbs": [
+          {
+            "label": "Home",
+            "href": "/"
+          },
+          {
+            "label": "Careers"
+          }
+        ],
+        "heading": "Careers",
+        "lead": "Build thoughtful places. Grow with purposeful work."
+      },
+      "eyebrow": "WORK WITH US",
+      "heading": "Care for the detail. Respect for the bigger picture.",
+      "lead": "We value clear thinking, practical collaboration and an interest in how land and living spaces shape communities.",
+      "values": [
+        {
+          "id": "thoughtful",
+          "title": "Thoughtful Work",
+          "description": "Approach each site, customer and decision with care."
+        },
+        {
+          "id": "clear",
+          "title": "Clear Communication",
+          "description": "Share information directly and work with transparency."
+        },
+        {
+          "id": "growth",
+          "title": "Grounded Growth",
+          "description": "Learn through real responsibility and a long-term view."
+        }
+      ],
+      "jobsEyebrow": "OPPORTUNITIES",
+      "jobsHeading": "Current opportunities",
+      "emptyHeading": "No published openings right now.",
+      "emptyLead": "We are not listing any vacancies at present. You can still send a general career enquiry for future consideration.",
+      "enquiryHeading": "Interested in future opportunities?",
+      "enquiryLead": "Send a general career enquiry with your area of interest. Please note that this does not represent an active vacancy.",
+      "enquiryAction": {
+        "label": "General Career Enquiry",
+        "href": "/contact?topic=careers"
+      },
+      "jobs": [],
+      "contactCta": {
+        "eyebrow": "JOIN OUR TEAM",
+        "heading": "Interested in working with us?",
+        "lead": "Even when no vacancies are listed, we welcome general career enquiries for future opportunities.",
+        "primaryAction": {
+          "label": "Career Enquiry",
+          "href": "/contact?topic=careers"
+        }
+      }
+    },
+    "blogs": {
+      "seo": {
+        "title": "Blogs | Vijayanth Developers",
+        "description": "Insights and guides from Vijayanth Developers on land, residential development and property decisions."
+      },
+      "banner": {
+        "ariaLabel": "Blogs page header",
+        "breadcrumbs": [
+          {
+            "label": "Home",
+            "href": "/"
+          },
+          {
+            "label": "Blogs"
+          }
+        ],
+        "heading": "Blogs",
+        "lead": "Perspectives on land, development and considered property decisions."
+      },
+      "eyebrow": "INSIGHTS & GUIDES",
+      "heading": "Knowledge for what comes next.",
+      "lead": "Verified articles and practical guides will be published here as approved content becomes available.",
+      "featuredLabel": "Featured Article",
+      "libraryEyebrow": "EDITORIAL LIBRARY",
+      "latestHeading": "Latest articles",
+      "allCategoriesLabel": "All",
+      "categoryFilterLabel": "Filter articles by category",
+      "readMoreLabel": "Read Article",
+      "readingTimeSuffix": "min read",
+      "relatedEyebrow": "CONTINUE READING",
+      "relatedHeading": "Related articles",
+      "emptyHeading": "No articles in this category yet.",
+      "emptyLead": "Please select another category to continue exploring our editorial library.",
+      "categories": [
+        {
+          "id": "plotted-development",
+          "label": "Plotted Development"
+        },
+        {
+          "id": "property-buying-guides",
+          "label": "Buying Guides"
+        },
+        {
+          "id": "real-estate",
+          "label": "Tamil Nadu Real Estate"
+        },
+        {
+          "id": "residential-construction",
+          "label": "Construction"
+        }
+      ],
+      "contactCta": {
+        "eyebrow": "HAVE A QUESTION?",
+        "heading": "Turn insight into action.",
+        "lead": "Speak with our team about property options, site visits or verified development updates.",
+        "primaryAction": {
+          "label": "Get in Touch",
+          "href": "/contact"
+        }
+      }
+    },
+    "contact": {
+      "seo": {
+        "title": "Contact | Vijayanth Developers",
+        "description": "Contact Vijayanth Developers about services, projects, site visits and future Chennai residential updates."
+      },
+      "banner": {
+        "ariaLabel": "Contact page header",
+        "breadcrumbs": [
+          {
+            "label": "Home",
+            "href": "/"
+          },
+          {
+            "label": "Contact"
+          }
+        ],
+        "heading": "Contact",
+        "lead": "Start with a question. We will take it from there."
+      },
+      "eyebrow": "LET'S CONNECT",
+      "heading": "Tell us what you are looking for.",
+      "lead": "Enquire about a verified project, request a site visit or register interest in an upcoming Chennai service.",
+      "formHeading": "Send an enquiry",
+      "formLead": "Online submission is being connected. Until then, complete the form to check your details and use the verified contact options when available.",
+      "unavailableMessage": "Online enquiry submission is not connected yet. Your details have not been sent.",
+      "channels": {
+        "regionLabel": "Region",
+        "phoneLabel": "Call Us",
+        "phonePending": "Phone contact pending verification",
+        "emailLabel": "Email",
+        "emailPending": "Email contact pending verification",
+        "whatsappLabel": "WhatsApp",
+        "whatsappPending": "Available after a verified number is configured"
+      },
+      "form": {
+        "fullName": "Full Name",
+        "phone": "Phone Number",
+        "email": "Email",
+        "service": "Interested Service",
+        "servicePlaceholder": "Select a service",
+        "project": "Interested Project",
+        "projectPlaceholder": "Select a project",
+        "optionalHint": "(optional)",
+        "message": "Message",
+        "submit": "Check Enquiry"
+      }
+    }
+  }
+}

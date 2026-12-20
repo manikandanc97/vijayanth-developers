@@ -1,6 +1,6 @@
 import "server-only";
 import { DEMO_PREVIEW_REVIEWS } from "@/content/demo-reviews";
-import { mockSiteContent } from "@/content/site";
+import { readPublishedContent } from "@/lib/data/cms-store";
 import { isReviewsClientDemoEnabled } from "@/lib/env";
 import type {
   AboutPageContent,
@@ -25,7 +25,7 @@ import type {
 /*
  * Content query layer — the only module that knows where public content comes from.
  *
- *   Server page/layout -> these queries -> local typed content (`src/content/`)   (today)
+ *   Server page/layout -> these queries -> CMS store (`lib/data/cms-store.ts`, local JSON) (today)
  *   Server page/layout -> these queries -> Supabase data access (server-only)     (CMS phase)
  *
  * Rules:
@@ -42,13 +42,14 @@ const byDisplayOrder = <T extends { displayOrder: number }>(items: T[]): T[] =>
 // ---- Global -----------------------------------------------------------------
 
 export async function getSiteSettings(): Promise<SiteSettings> {
+  const content = await readPublishedContent();
   const servicesByHref = new Map(
-    mockSiteContent.services.map((service) => [service.action.href, service])
+    content.services.map((service) => [service.action.href, service])
   );
 
   return {
-    ...mockSiteContent.settings,
-    navigation: mockSiteContent.settings.navigation.map((item) => {
+    ...content.settings,
+    navigation: content.settings.navigation.map((item) => {
       if (!item.children) return item;
       return {
         ...item,
@@ -70,11 +71,13 @@ export async function getSiteSettings(): Promise<SiteSettings> {
 // ---- Home & About -----------------------------------------------------------
 
 export async function getHomePageContent(): Promise<HomePageContent> {
-  return mockSiteContent.home;
+  const content = await readPublishedContent();
+  return content.home;
 }
 
 export async function getAboutPageContent(): Promise<AboutPageContent> {
-  return mockSiteContent.about;
+  const content = await readPublishedContent();
+  return content.about;
 }
 
 /**
@@ -83,7 +86,8 @@ export async function getAboutPageContent(): Promise<AboutPageContent> {
  * structured data.
  */
 export async function getReviewsSectionContent(): Promise<ReviewsSection> {
-  const base = mockSiteContent.home.reviews;
+  const content = await readPublishedContent();
+  const base = content.home.reviews;
   const verifiedItems = base.items.filter((item) => item.verified);
 
   if (verifiedItems.length > 0 && base.summary.verified) {
@@ -106,37 +110,45 @@ export async function getReviewsSectionContent(): Promise<ReviewsSection> {
 
 /** Service cards (homepage, contact form options). */
 export async function getServices(): Promise<ServiceItem[]> {
-  return mockSiteContent.services;
+  const content = await readPublishedContent();
+  return content.services;
 }
 
 export async function getServiceDetails(): Promise<ServiceDetailContent[]> {
-  return mockSiteContent.publicPages.serviceDetails;
+  const content = await readPublishedContent();
+  return content.publicPages.serviceDetails;
 }
 
 export async function getServiceDetail(slug: string): Promise<ServiceDetailContent | undefined> {
-  return mockSiteContent.publicPages.serviceDetails.find((service) => service.slug === slug);
+  const content = await readPublishedContent();
+  return content.publicPages.serviceDetails.find((service) => service.slug === slug);
 }
 
 export async function getServiceDetailLabels(): Promise<ServiceDetailLabels> {
-  return mockSiteContent.publicPages.services.detailLabels;
+  const content = await readPublishedContent();
+  return content.publicPages.services.detailLabels;
 }
 
 // ---- Projects ---------------------------------------------------------------
 
 export async function getProjectsPageContent(): Promise<ProjectsPageContent> {
-  return mockSiteContent.publicPages.projects;
+  const content = await readPublishedContent();
+  return content.publicPages.projects;
 }
 
 export async function getProjects(): Promise<ProjectItem[]> {
-  return byDisplayOrder(mockSiteContent.projects);
+  const content = await readPublishedContent();
+  return byDisplayOrder(content.projects);
 }
 
 export async function getFeaturedProjects(): Promise<ProjectItem[]> {
-  return byDisplayOrder(mockSiteContent.projects.filter((project) => project.featured));
+  const content = await readPublishedContent();
+  return byDisplayOrder(content.projects.filter((project) => project.featured));
 }
 
 export async function getProjectBySlug(slug: string): Promise<ProjectItem | undefined> {
-  return mockSiteContent.projects.find((project) => project.slug === slug);
+  const content = await readPublishedContent();
+  return content.projects.find((project) => project.slug === slug);
 }
 
 /** Resolves project slugs in the given order, skipping any that no longer exist. */
@@ -148,38 +160,45 @@ export async function getProjectsBySlugs(slugs: string[]): Promise<ProjectItem[]
 // ---- Gallery ----------------------------------------------------------------
 
 export async function getGalleryPageContent(): Promise<GalleryPageContent> {
-  const content = mockSiteContent.publicPages.gallery;
-  return { ...content, items: byDisplayOrder(content.items) };
+  const content = await readPublishedContent();
+  const gallery = content.publicPages.gallery;
+  return { ...gallery, items: byDisplayOrder(gallery.items) };
 }
 
 // ---- Careers ----------------------------------------------------------------
 
 export async function getCareersPageContent(): Promise<CareersPageContent> {
-  return mockSiteContent.publicPages.careers;
+  const content = await readPublishedContent();
+  return content.publicPages.careers;
 }
 
 export async function getPublishedJobs(): Promise<CareerJob[]> {
-  return byDisplayOrder(mockSiteContent.publicPages.careers.jobs.filter((job) => job.status === "published"));
+  const content = await readPublishedContent();
+  return byDisplayOrder(content.publicPages.careers.jobs.filter((job) => job.status === "published"));
 }
 
 // ---- Blogs ------------------------------------------------------------------
 
 export async function getBlogsPageContent(): Promise<BlogsPageContent> {
-  return mockSiteContent.publicPages.blogs;
+  const content = await readPublishedContent();
+  return content.publicPages.blogs;
 }
 
 export async function getPublishedBlogArticles(): Promise<BlogArticle[]> {
-  return byDisplayOrder(mockSiteContent.blogArticles.filter((article) => article.status === "published"));
+  const content = await readPublishedContent();
+  return byDisplayOrder(content.blogArticles.filter((article) => article.status === "published"));
 }
 
 export async function getPublishedBlogArticleBySlug(slug: string): Promise<BlogArticle | undefined> {
-  return mockSiteContent.blogArticles.find((article) => article.slug === slug && article.status === "published");
+  const content = await readPublishedContent();
+  return content.blogArticles.find((article) => article.slug === slug && article.status === "published");
 }
 
 // ---- Contact ----------------------------------------------------------------
 
 export async function getContactPageContent(): Promise<ContactPageContent> {
-  return mockSiteContent.publicPages.contact;
+  const content = await readPublishedContent();
+  return content.publicPages.contact;
 }
 
 /**
@@ -187,7 +206,8 @@ export async function getContactPageContent(): Promise<ContactPageContent> {
  * can tailor its copy and actions without duplicating the base banner assets.
  */
 export async function getContactCta(override?: ContactCtaOverride): Promise<ContactSection> {
-  const base = mockSiteContent.home.contact;
+  const content = await readPublishedContent();
+  const base = content.home.contact;
   if (!override) return base;
   return {
     ...base,

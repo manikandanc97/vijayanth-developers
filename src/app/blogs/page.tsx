@@ -3,7 +3,7 @@ import { PageShell } from "@/components/layout/page-shell";
 import { JsonLd } from "@/components/shared/json-ld";
 import { PageBanner } from "@/components/shared/page-banner";
 import { BlogExplorer } from "@/features/blogs/blog-explorer";
-import { getBlogsPageContent, getPublishedBlogArticles, getSiteSettings } from "@/lib/content";
+import { getBlogsPageContent, getPublishedBlogArticles, getSiteSettings } from "@/lib/data/content";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { buildBreadcrumbJsonLd } from "@/lib/seo/structured-data";
 

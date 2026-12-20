@@ -96,7 +96,7 @@ export function ServiceFigure({
   image,
   visualNote,
   sizes,
-  priority,
+  preload,
   className,
   imageClassName,
   badgePosition = "top-left",
@@ -106,7 +106,8 @@ export function ServiceFigure({
   image: ImageAsset
   visualNote?: string
   sizes: string
-  priority?: boolean
+  /** Preload as the page's LCP image (above-the-fold hero only). */
+  preload?: boolean
   className?: string
   imageClassName?: string
   badgePosition?: keyof typeof BADGE_POSITION
@@ -120,8 +121,8 @@ export function ServiceFigure({
         src={image.src}
         alt={image.alt}
         fill
-        priority={priority}
-        loading={priority ? undefined : "lazy"}
+        loading={preload ? "eager" : "lazy"}
+        fetchPriority={preload ? "high" : undefined}
         sizes={sizes}
         className={cn("object-cover object-center", imageClassName)}
       />

@@ -6,7 +6,7 @@
 ## Goals
 1. **Phase 1 — Public Website (Mock Content)**:
    - Build a fast, accessible, SEO-ready public portfolio website.
-   - Drive all editable text, labels, project listings, services, and metadata from a typed content layer (`src/content/` read only through the server-only queries in `src/lib/content.ts`).
+   - Drive all editable text, labels, project listings, services, and metadata from a typed content layer (`src/content/` read only through the server-only queries in `src/lib/data/content.ts`).
 2. **Phase 2 — CMS & Admin Dashboard (Future)**:
    - Integrate Supabase (Database, Auth, Storage) and Next.js Route Handlers / Server Actions.
    - Build a secure admin dashboard so all public website content can be edited without code changes.

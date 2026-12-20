@@ -36,7 +36,7 @@ export function ResidentialConstructionService({ content, labels }: ServiceTempl
             image={content.image}
             visualNote={content.visualNote}
             tone="dark"
-            priority
+            preload
             badgePosition="bottom-right"
             sizes="(min-width: 1280px) 720px, (min-width: 1024px) 56vw, 100vw"
             className="aspect-4/3 rounded-hero lg:col-span-7 lg:aspect-5/4"

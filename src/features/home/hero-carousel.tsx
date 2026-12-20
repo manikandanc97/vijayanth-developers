@@ -172,7 +172,8 @@ export function HeroCarousel({
                 src={slide.image.src}
                 alt={slide.image.alt}
                 fill
-                priority={index === 0}
+                loading={index === 0 ? "eager" : "lazy"}
+                fetchPriority={index === 0 ? "high" : undefined}
                 sizes="100vw"
                 className={cn(
                   "object-cover object-center",

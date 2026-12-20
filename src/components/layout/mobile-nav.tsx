@@ -180,7 +180,7 @@ export function MobileNav({
                   width={logo.width}
                   height={logo.height}
                   sizes="52px"
-                  preload
+                  loading="lazy"
                   className="size-[52px] object-contain"
                 />
               </Link>

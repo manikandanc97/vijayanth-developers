@@ -194,7 +194,7 @@ export function SiteHeader({ settings }: { settings: SiteSettings }) {
                 width={settings.logos.gold.width}
                 height={settings.logos.gold.height}
                 sizes="(min-width: 1024px) 90px, 65px"
-                preload
+                loading="eager"
                 aria-hidden="true"
                 className={cn(
                   "pointer-events-none absolute size-full scale-125 object-contain",
@@ -207,7 +207,7 @@ export function SiteHeader({ settings }: { settings: SiteSettings }) {
                 width={settings.logos.green.width}
                 height={settings.logos.green.height}
                 sizes="(min-width: 1024px) 72px, 52px"
-                preload
+                loading="eager"
                 aria-hidden="true"
                 className={cn(
                   "pointer-events-none absolute size-full object-contain",

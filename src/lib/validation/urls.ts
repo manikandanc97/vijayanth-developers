@@ -18,11 +18,24 @@ export function isSafeHttpsUrl(value: string | undefined): value is string {
   return parseUrl(value)?.protocol === "https:";
 }
 
-/** True for site-relative paths ("/brochures/x.pdf", not protocol-relative "//host") or https URLs. */
+/**
+ * True for safe link targets:
+ * - site-relative paths ("/contact", not protocol-relative "//host")
+ * - in-page anchors ("#section")
+ * - http:// or https:// URLs
+ * - tel: or mailto: contact links
+ * Blocks unsafe schemes such as javascript:, data:, or vbscript:.
+ */
 export function isSafeLinkHref(value: string | undefined): value is string {
   if (!value) return false;
-  if (value.startsWith("/")) return !value.startsWith("//");
-  return isSafeHttpsUrl(value);
+  const trimmed = value.trim();
+  if (!trimmed) return false;
+  if (trimmed.startsWith("/")) return !trimmed.startsWith("//");
+  if (trimmed.startsWith("#")) return true;
+  if (trimmed.toLowerCase().startsWith("tel:")) return trimmed.length > 4;
+  if (trimmed.toLowerCase().startsWith("mailto:")) return trimmed.length > 7;
+  const parsed = parseUrl(trimmed);
+  return parsed?.protocol === "https:" || parsed?.protocol === "http:";
 }
 
 /**

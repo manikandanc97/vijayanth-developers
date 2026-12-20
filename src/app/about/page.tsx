@@ -6,7 +6,7 @@ import { AboutCommitmentsSection } from "@/features/about/about-commitments-sect
 import { AboutJourneySection } from "@/features/about/about-journey-section";
 import { AboutStorySection } from "@/features/about/about-story-section";
 import { AboutVisionMissionSection } from "@/features/about/about-vision-mission-section";
-import { getAboutPageContent, getContactCta, getSiteSettings } from "@/lib/content";
+import { getAboutPageContent, getContactCta, getSiteSettings } from "@/lib/data/content";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { buildBreadcrumbJsonLd } from "@/lib/seo/structured-data";
 

@@ -288,7 +288,7 @@ Use `data-reveal` with `revealIndex(n)` rather than component-local observers or
 
 ## 8. Content separation
 
-Components in `ui/`, `layout/`, `sections/` receive text, images, and links via props. Editable copy comes from `src/lib/content.ts` (typed by `src/types/content.ts`).
+Components in `ui/`, `layout/`, `sections/` receive text, images, and links via props. Editable copy comes from `src/lib/data/content.ts` (typed by `src/types/content.ts`).
 
 ## 9. Checklist for new UI
 
@@ -297,4 +297,4 @@ Components in `ui/`, `layout/`, `sections/` receive text, images, and links via 
 3. Uses standardized radii (`rounded-button`, `rounded-card`, `rounded-image`, `rounded-hero`, `rounded-badge`).
 4. Keyboard reachable, visible focus, icon-only controls labelled, images have meaningful `alt`.
 5. Works at 320px and with `prefers-reduced-motion: reduce`.
-6. Content comes from `src/lib/content.ts`; placeholder content shows `PlaceholderTag`.
+6. Content comes from `src/lib/data/content.ts`; placeholder content shows `PlaceholderTag`.

@@ -96,6 +96,10 @@ export interface SiteSettings {
   regionLabel?: string;
   address: string;
   businessHours: string;
+  /** WhatsApp number for enquiry links; falls back to `phone` when omitted. */
+  whatsappNumber?: string;
+  /** Pre-filled WhatsApp message. `{project}` is replaced with the project title. */
+  whatsappMessage?: string;
   socialLinks: SocialLink[];
   navigation: NavItem[];
   headerAction: ActionLink;
@@ -761,6 +765,11 @@ export interface BlogsPageContent {
   relatedHeading: string;
   emptyHeading: string;
   emptyLead: string;
+  loadMoreLabel?: string;
+  closingHeading?: string;
+  closingDescription?: string;
+  closingPrimaryAction?: ActionLink;
+  closingSecondaryAction?: ActionLink;
   categories: { id: BlogCategory; label: string }[];
   contactCta?: ContactCtaOverride;
 }

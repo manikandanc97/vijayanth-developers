@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useMemo } from "react";
 import Image from "next/image";
 import {
   ArrowRight,
@@ -16,6 +16,7 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import type { GalleryGridPlacement, GalleryItem } from "@/types/content";
 import { revealIndex } from "@/lib/motion";
+import { useLightboxDialog } from "@/components/shared/use-lightbox-dialog";
 
 interface GalleryLightboxProps {
   header: ReactNode;
@@ -74,15 +75,23 @@ export function GalleryLightbox({
   previousLabel,
   nextLabel,
 }: GalleryLightboxProps) {
-  const dialogRef = useRef<HTMLDialogElement>(null);
-  const stageRef = useRef<HTMLDivElement>(null);
-  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
-  const [activeIndex, setActiveIndex] = useState<number | null>(null);
-
   const availableItems = useMemo(
     () => items.filter((item) => Boolean(item.image.src)),
     [items]
   );
+  const {
+    dialogRef,
+    stageRef,
+    activeIndex,
+    openLightbox,
+    closeLightbox,
+    showPrev,
+    showNext,
+    handleKeyDown,
+    handleTouchStart,
+    handleTouchEnd,
+    handleClose,
+  } = useLightboxDialog(availableItems.length);
 
   const mobileFeaturedItems = useMemo(
     () =>
@@ -99,97 +108,6 @@ export function GalleryLightbox({
     });
     return map;
   }, [availableItems]);
-
-  const openLightbox = useCallback(
-    (index: number) => {
-      if (availableItems.length === 0) return;
-      const safeIndex = Math.max(0, Math.min(index, availableItems.length - 1));
-      setActiveIndex(safeIndex);
-      const dialog = dialogRef.current;
-      if (dialog && !dialog.open) {
-        dialog.showModal();
-      }
-    },
-    [availableItems.length]
-  );
-
-  const closeLightbox = useCallback(() => {
-    const dialog = dialogRef.current;
-    if (dialog?.open) {
-      dialog.close();
-    }
-    setActiveIndex(null);
-  }, []);
-
-  const showPrev = useCallback(() => {
-    setActiveIndex((prev) => {
-      if (prev === null || availableItems.length <= 1) return prev;
-      return (prev - 1 + availableItems.length) % availableItems.length;
-    });
-  }, [availableItems.length]);
-
-  const showNext = useCallback(() => {
-    setActiveIndex((prev) => {
-      if (prev === null || availableItems.length <= 1) return prev;
-      return (prev + 1) % availableItems.length;
-    });
-  }, [availableItems.length]);
-
-  // Progressive-enhancement fallback for browsers without native <dialog closedby="any">
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog || "closedBy" in HTMLDialogElement.prototype) return;
-
-    const handlePointerDown = (event: PointerEvent) => {
-      const stage = stageRef.current;
-      if (!stage) return;
-      const rect = stage.getBoundingClientRect();
-      const insideStage =
-        event.clientX >= rect.left &&
-        event.clientX <= rect.right &&
-        event.clientY >= rect.top &&
-        event.clientY <= rect.bottom;
-      if (!insideStage && event.target === dialog) {
-        dialog.close();
-      }
-    };
-
-    dialog.addEventListener("pointerdown", handlePointerDown);
-    return () => dialog.removeEventListener("pointerdown", handlePointerDown);
-  }, []);
-
-  const handleKeyDown = (event: React.KeyboardEvent<HTMLDialogElement>) => {
-    if (event.key === "ArrowLeft") {
-      event.preventDefault();
-      showPrev();
-    } else if (event.key === "ArrowRight") {
-      event.preventDefault();
-      showNext();
-    }
-  };
-
-  const handleTouchStart = (event: React.TouchEvent<HTMLDivElement>) => {
-    const touch = event.changedTouches[0];
-    if (!touch) return;
-    touchStartRef.current = { x: touch.clientX, y: touch.clientY };
-  };
-
-  const handleTouchEnd = (event: React.TouchEvent<HTMLDivElement>) => {
-    const start = touchStartRef.current;
-    touchStartRef.current = null;
-    const touch = event.changedTouches[0];
-    if (!start || !touch) return;
-
-    const dx = touch.clientX - start.x;
-    const dy = touch.clientY - start.y;
-    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) {
-      if (dx > 0) {
-        showPrev();
-      } else {
-        showNext();
-      }
-    }
-  };
 
   const currentItem =
     activeIndex !== null ? availableItems[activeIndex] ?? null : null;
@@ -382,7 +300,7 @@ export function GalleryLightbox({
         ref={dialogRef}
         closedby="any"
         aria-label="Gallery image viewer"
-        onClose={() => setActiveIndex(null)}
+        onClose={handleClose}
         onKeyDown={handleKeyDown}
         className="m-0 h-dvh max-h-none w-dvw max-w-none bg-transparent p-4 text-primary-foreground backdrop:bg-foreground/92 backdrop:backdrop-blur-xs open:flex open:items-center open:justify-center sm:p-6"
       >
@@ -444,7 +362,7 @@ export function GalleryLightbox({
                   width={currentItem.image.width}
                   height={currentItem.image.height}
                   sizes="(min-width: 1280px) 1040px, 95vw"
-                  priority
+                  loading="eager"
                   className="max-h-[72dvh] w-auto max-w-full rounded-image object-contain"
                 />
               </div>

@@ -100,7 +100,7 @@ export function RealEstateService({ content, projects, labels }: ServiceTemplate
           <ServiceFigure
             image={content.image}
             visualNote={content.visualNote}
-            priority
+            preload
             badgePosition="bottom-right"
             sizes="(min-width: 1280px) 1280px, 100vw"
             className="mt-10 aspect-4/3 rounded-hero sm:aspect-16/9 lg:mt-14 lg:aspect-21/9"

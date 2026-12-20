@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PageShell } from "@/components/layout/page-shell";
 import { PageBanner } from "@/components/shared/page-banner";
 import { ProjectExplorer } from "@/features/projects/project-explorer";
-import { getContactCta, getProjects, getProjectsPageContent, getSiteSettings } from "@/lib/content";
+import { getContactCta, getProjects, getProjectsPageContent, getSiteSettings } from "@/lib/data/content";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 
 export async function generateMetadata(): Promise<Metadata> {

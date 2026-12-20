@@ -6,7 +6,7 @@ import { JsonLd } from "@/components/shared/json-ld";
 import { PageBanner } from "@/components/shared/page-banner";
 import { PageIntro } from "@/components/shared/page-intro";
 import { ContactEnquiryForm } from "@/features/contact/contact-enquiry-form";
-import { getContactPageContent, getProjects, getServices, getSiteSettings } from "@/lib/content";
+import { getContactPageContent, getProjects, getServices, getSiteSettings } from "@/lib/data/content";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { buildBreadcrumbJsonLd } from "@/lib/seo/structured-data";
 

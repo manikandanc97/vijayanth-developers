@@ -26,7 +26,7 @@ export function PlottedDevelopmentService({ content, projects, labels }: Service
             <ServiceFigure
               image={content.image}
               visualNote={content.visualNote}
-              priority
+              preload
               sizes="(min-width: 1280px) 720px, (min-width: 1024px) 56vw, 100vw"
               className="aspect-4/3 rounded-hero"
             />

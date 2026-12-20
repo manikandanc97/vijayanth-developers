@@ -136,7 +136,8 @@ export function BlogExplorer({
                     src={featured.image.src}
                     alt={featured.image.alt}
                     fill
-                    priority
+                    loading="eager"
+                    fetchPriority="high"
                     sizes="(min-width: 1024px) 58vw, 100vw"
                     className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                   />
@@ -248,7 +249,7 @@ export function BlogExplorer({
                     onClick={() => setVisibleCount((prev) => prev + LOAD_MORE_STEP)}
                     className="inline-flex cursor-pointer items-center justify-center rounded-full border border-[#1F4430]/30 bg-transparent px-7 py-3 text-sm font-medium text-[#1F4430] transition-colors hover:border-[#1F4430] hover:bg-[#1F4430] hover:text-[#FAF6EE] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6A2BE0] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF6EE]"
                   >
-                    Load More Articles
+                    {content.loadMoreLabel ?? "Load More Articles"}
                   </button>
                 </div>
               ) : null}
@@ -266,26 +267,27 @@ export function BlogExplorer({
                 id="blogs-closing-heading"
                 className="font-serif text-2xl font-medium leading-tight text-[#FAF6EE] sm:text-3xl"
               >
-                Planning your next property step?
+                {content.closingHeading ?? "Planning your next property step?"}
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-[#EEE5D3]/85 sm:text-base">
-                Speak with our team for practical guidance or browse our residential developments.
+                {content.closingDescription ??
+                  "Speak with our team for practical guidance or browse our residential developments."}
               </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
               <Link
-                href="/contact"
+                href={content.closingPrimaryAction?.href ?? "/contact"}
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-[#EEE5D3] px-6 py-3 text-sm font-semibold text-[#1F4430] transition-colors hover:bg-[#FAF6EE] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EEE5D3] focus-visible:ring-offset-2 focus-visible:ring-offset-[#1F4430]"
               >
-                <span>Enquire Now</span>
+                <span>{content.closingPrimaryAction?.label ?? "Enquire Now"}</span>
                 <ArrowRight aria-hidden="true" className="size-4" />
               </Link>
               <Link
-                href="/projects"
+                href={content.closingSecondaryAction?.href ?? "/projects"}
                 className="inline-flex items-center justify-center rounded-full border border-[#EEE5D3]/45 px-6 py-3 text-sm font-medium text-[#FAF6EE] transition-colors hover:border-[#EEE5D3] hover:bg-[#EEE5D3]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EEE5D3] focus-visible:ring-offset-2 focus-visible:ring-offset-[#1F4430]"
               >
-                View Projects
+                {content.closingSecondaryAction?.label ?? "View Projects"}
               </Link>
             </div>
           </div>

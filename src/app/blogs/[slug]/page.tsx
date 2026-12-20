@@ -15,7 +15,7 @@ import {
   getPublishedBlogArticleBySlug,
   getPublishedBlogArticles,
   getSiteSettings,
-} from "@/lib/content";
+} from "@/lib/data/content";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { buildBreadcrumbJsonLd } from "@/lib/seo/structured-data";
 import type { PageBannerContent } from "@/types/content";
@@ -86,7 +86,15 @@ export default async function BlogDetailPage({ params }: BlogPageProps) {
           </div>
           <div className="page-container mt-10">
             <div data-image-reveal="" className="relative aspect-16/9 overflow-hidden rounded-hero">
-              <Image src={article.image.src} alt={article.image.alt} fill sizes="(min-width: 1280px) 1152px, 100vw" className="object-cover" priority />
+              <Image
+                src={article.image.src}
+                alt={article.image.alt}
+                fill
+                loading="eager"
+                fetchPriority="high"
+                sizes="(min-width: 1280px) 1152px, 100vw"
+                className="object-cover"
+              />
             </div>
           </div>
         </header>

@@ -6,6 +6,7 @@ import { RevealObserver } from "@/components/motion/reveal-observer";
 import { ContactSection } from "@/components/shared/contact-section";
 import { JsonLd } from "@/components/shared/json-ld";
 import { PageBanner } from "@/components/shared/page-banner";
+import { ProjectDetailSkeleton } from "@/components/shared/page-skeletons";
 import {
   ExploreOtherProjects,
   ProjectFaqSection,
@@ -22,17 +23,18 @@ import {
   getProjects,
   getProjectsPageContent,
   getSiteSettings,
-} from "@/lib/content";
+} from "@/lib/data/content";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { buildBreadcrumbJsonLd } from "@/lib/seo/structured-data";
 import type { PageBannerContent, ProjectItem, ProjectLabels } from "@/types/content";
 
 type ProjectPageProps = { params: Promise<{ slug: string }> };
 
-function buildWhatsAppHref(phone: string, projectTitle: string): string | undefined {
+function buildWhatsAppHref(phone: string, projectTitle: string, template?: string): string | undefined {
   const digits = phone.replace(/\D/g, "");
   if (digits.length < 10) return undefined;
-  const text = encodeURIComponent(`Hi, I would like to enquire about ${projectTitle}.`);
+  const message = template?.replaceAll("{project}", projectTitle) ?? `Hi, I would like to enquire about ${projectTitle}.`;
+  const text = encodeURIComponent(message);
   return `https://wa.me/${digits}?text=${text}`;
 }
 
@@ -76,35 +78,12 @@ function buildBanner(
   };
 }
 
-function ProjectDetailFallback() {
-  return (
-    <div aria-busy="true" aria-label="Loading project details" className="motion-safe:animate-pulse">
-      <div className="h-56 bg-secondary sm:h-64" />
-      <section className="py-section">
-        <div className="page-container grid items-center gap-10 lg:grid-cols-[0.44fr_0.56fr] lg:gap-16">
-          <div className="space-y-5">
-            <div className="h-6 w-24 rounded-badge bg-muted" />
-            <div className="h-4 w-40 rounded-badge bg-muted" />
-            <div className="h-24 rounded-card bg-muted" />
-            <div className="flex gap-3 pt-2">
-              <div className="h-11 w-36 rounded-card bg-muted" />
-              <div className="h-11 w-40 rounded-card bg-muted" />
-            </div>
-          </div>
-          <div className="aspect-[4/3] rounded-hero bg-muted" />
-        </div>
-      </section>
-      <div className="h-24 bg-primary" />
-    </div>
-  );
-}
-
 export default async function ProjectDetailPage({ params }: ProjectPageProps) {
   const settings = await getSiteSettings();
 
   return (
     <PageShell settings={settings} withRevealObserver={false}>
-      <Suspense fallback={<ProjectDetailFallback />}>
+      <Suspense fallback={<ProjectDetailSkeleton />}>
         <ProjectDetail params={params} settings={settings} />
       </Suspense>
     </PageShell>
@@ -129,7 +108,7 @@ async function ProjectDetail({
   const banner = buildBanner(project, labels, projectsCrumb);
 
   const whatsappHref = settings.contactVerified
-    ? buildWhatsAppHref(settings.phone, project.title)
+    ? buildWhatsAppHref(settings.whatsappNumber || settings.phone, project.title, settings.whatsappMessage)
     : undefined;
 
   const contact = await getContactCta({

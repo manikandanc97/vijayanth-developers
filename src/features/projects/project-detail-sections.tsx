@@ -82,9 +82,10 @@ export function ProjectShowcase({
             src={project.image.src}
             alt={project.image.alt}
             fill
+            loading="eager"
+            fetchPriority="high"
             sizes="(min-width: 1024px) 54vw, 100vw"
             className="object-cover"
-            priority
           />
           {project.visualNote ? (
             <Badge
