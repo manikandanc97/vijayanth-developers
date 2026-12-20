@@ -2,13 +2,11 @@ import {
   GoogleLogoIcon,
   GoogleStarRating,
   ReviewsCarousel,
-} from "@/components/sections/reviews-carousel";
+} from "@/features/home/reviews-carousel";
 import type { ReviewsSection as ReviewsContent } from "@/types/content";
 import { revealIndex } from "@/lib/motion";
-import {
-  isReviewsClientDemoEnabled,
-  isValidGoogleBusinessProfileUrl,
-} from "@/lib/content";
+import { isReviewsClientDemoEnabled } from "@/lib/env";
+import { isValidGoogleBusinessProfileUrl } from "@/lib/validation/urls";
 
 export function ReviewsSection({
   content,

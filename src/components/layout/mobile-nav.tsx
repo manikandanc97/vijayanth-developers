@@ -3,8 +3,9 @@
 import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Mail, Menu, Phone, Send, X } from "lucide-react"
+import { ArrowUpRight, ChevronDown, Mail, Menu, Phone, Send, X } from "lucide-react"
 import { useEffect, useId, useRef, useState } from "react"
+import { Badge } from "@/components/ui/badge"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import type { ActionLink, ImageAsset, NavItem } from "@/types/content"
@@ -38,14 +39,23 @@ export function MobileNav({
   onOpenChange?: (open: boolean) => void
 }) {
   const [open, setOpen] = useState(false)
+  const [expandedItem, setExpandedItem] = useState<string | null>(null)
   const pathname = usePathname()
   const panelId = useId()
   const toggleRef = useRef<HTMLButtonElement>(null)
   const panelRef = useRef<HTMLDivElement>(null)
   const phoneHref = `tel:${phone.replace(/[^\d+]/g, "")}`
-  const activeItemLabel = items.find(
-    (item) => (item.href.split("#")[0] || "/") === pathname
-  )?.label
+  const normalizedPathname = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname
+
+  const isCurrentPath = (href: string) => {
+    const path = href.split("#")[0] || "/"
+    const normalizedPath = path.length > 1 ? path.replace(/\/+$/, "") : path
+    if (normalizedPath === "/") return normalizedPathname === "/"
+    return (
+      normalizedPathname === normalizedPath ||
+      normalizedPathname.startsWith(`${normalizedPath}/`)
+    )
+  }
 
   useEffect(() => {
     onOpenChange?.(open)
@@ -115,7 +125,7 @@ export function MobileNav({
         aria-label={open ? "Close navigation menu" : "Open navigation menu"}
         onClick={() => setOpen((value) => !value)}
         className={cn(
-          "rounded-lg transition-[color,background-color,border-color] duration-[400ms] ease-(--ease-reveal) motion-reduce:transition-none",
+          "rounded-lg transition-[color,background-color,border-color] duration-(--duration-nav) ease-(--ease-reveal) motion-reduce:transition-none",
           open &&
             "fixed top-[max(1rem,env(safe-area-inset-top))] right-[var(--spacing-gutter)] z-50",
           transparent && !open
@@ -126,7 +136,7 @@ export function MobileNav({
         <span className="relative size-5" aria-hidden="true">
           <Menu
             className={cn(
-              "absolute inset-0 size-5 transition-[opacity,transform] duration-[400ms] ease-(--ease-reveal) motion-reduce:transition-none",
+              "absolute inset-0 size-5 transition-[opacity,transform] duration-(--duration-nav) ease-(--ease-reveal) motion-reduce:transition-none",
               open
                 ? "rotate-90 scale-75 opacity-0"
                 : "rotate-0 scale-100 opacity-100"
@@ -134,7 +144,7 @@ export function MobileNav({
           />
           <X
             className={cn(
-              "absolute inset-0 size-5 transition-[opacity,transform] duration-[400ms] ease-(--ease-reveal) motion-reduce:transition-none",
+              "absolute inset-0 size-5 transition-[opacity,transform] duration-(--duration-nav) ease-(--ease-reveal) motion-reduce:transition-none",
               open
                 ? "rotate-0 scale-100 opacity-100"
                 : "-rotate-90 scale-75 opacity-0"
@@ -149,7 +159,7 @@ export function MobileNav({
         aria-hidden={!open}
         inert={!open}
         className={cn(
-          "fixed inset-0 z-40 h-dvh w-dvw overflow-hidden bg-background transition-[opacity,transform,visibility] duration-[400ms] ease-(--ease-reveal) motion-reduce:transition-none",
+          "fixed inset-0 z-40 h-dvh w-dvw overflow-hidden bg-background transition-[opacity,transform,visibility] duration-(--duration-nav) ease-(--ease-reveal) motion-reduce:transition-none",
           open
             ? "visible translate-y-0 opacity-100"
             : "pointer-events-none invisible -translate-y-5 opacity-0"
@@ -182,7 +192,13 @@ export function MobileNav({
             >
               <ul className="flex flex-col border-y border-border/80">
                 {items.map((item, index) => {
-                  const active = item.label === activeItemLabel
+                  const current = item.href ? isCurrentPath(item.href) : false
+                  const active = current || Boolean(
+                    item.children?.some((child) => isCurrentPath(child.href))
+                  )
+                  const hasChildren = Boolean(item.children?.length)
+                  const expanded = expandedItem === item.label
+                  const submenuId = `${panelId}-submenu-${index}`
 
                   return (
                     <li
@@ -191,25 +207,141 @@ export function MobileNav({
                         transitionDelay: open ? `${70 + index * 45}ms` : "0ms",
                       }}
                       className={cn(
-                        "border-b border-border/70 transition-[opacity,transform] duration-[400ms] ease-(--ease-reveal) last:border-b-0 motion-reduce:transform-none motion-reduce:transition-none",
+                        "border-b border-border/70 transition-[opacity,transform] duration-(--duration-nav) ease-(--ease-reveal) last:border-b-0 motion-reduce:transform-none motion-reduce:transition-none",
                         open
                           ? "translate-y-0 opacity-100"
                           : "-translate-y-2 opacity-0"
                       )}
                     >
-                      <Link
-                        href={item.href}
-                        aria-current={active ? "page" : undefined}
-                        onClick={() => setOpen(false)}
-                        className={cn(
-                          "flex min-h-14 items-center justify-between py-3 type-nav transition-colors duration-(--duration-fast) focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ring",
-                          active
-                            ? "font-semibold text-primary"
-                            : "text-foreground hover:text-primary"
-                        )}
-                      >
-                        <span>{item.label}</span>
-                      </Link>
+                      {hasChildren ? (
+                        <button
+                          type="button"
+                          aria-expanded={expanded}
+                          aria-controls={submenuId}
+                          onClick={() => setExpandedItem(expanded ? null : item.label)}
+                          className={cn(
+                            "flex min-h-14 w-full cursor-pointer items-center justify-between border-0 bg-transparent py-3 text-left type-nav transition-colors duration-(--duration-fast) focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ring motion-reduce:transition-none",
+                            active
+                              ? "font-semibold text-primary"
+                              : "text-foreground hover:text-primary"
+                          )}
+                        >
+                          <span>{item.label}</span>
+                          <ChevronDown
+                            aria-hidden
+                            className={cn(
+                              "size-4 transition-transform duration-(--duration-base) motion-reduce:transition-none",
+                              expanded && "rotate-180"
+                            )}
+                          />
+                        </button>
+                      ) : (
+                        <Link
+                          href={item.href ?? "/"}
+                          aria-current={current ? "page" : undefined}
+                          onClick={() => setOpen(false)}
+                          className={cn(
+                            "flex min-h-14 items-center justify-between py-3 type-nav transition-colors duration-(--duration-fast) focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ring motion-reduce:transition-none",
+                            active
+                              ? "font-semibold text-primary"
+                              : "text-foreground hover:text-primary"
+                          )}
+                        >
+                          <span>{item.label}</span>
+                        </Link>
+                      )}
+                      {hasChildren ? (
+                        <ul
+                          id={submenuId}
+                          hidden={!expanded}
+                          className="flex flex-col gap-1.5 pb-4 pl-2"
+                        >
+                          {item.children?.map((child, childIndex) => {
+                            const childActive = isCurrentPath(child.href)
+                            const isUpcoming = Boolean(child.status)
+                            const itemNumber = String(childIndex + 1).padStart(2, "0")
+
+                            return (
+                              <li key={child.href}>
+                                <Link
+                                  href={child.href}
+                                  aria-current={childActive ? "page" : undefined}
+                                  onClick={() => setOpen(false)}
+                                  className={cn(
+                                    "flex min-h-12 items-center justify-between gap-3 rounded-lg px-3 py-2.5 transition-colors duration-(--duration-base) ease-(--ease-standard) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none",
+                                    childActive
+                                      ? "bg-primary text-primary-foreground shadow-xs"
+                                      : isUpcoming
+                                        ? "text-foreground/80 hover:bg-secondary/50 hover:text-foreground"
+                                        : "text-foreground hover:bg-secondary/65 hover:text-primary"
+                                  )}
+                                >
+                                  <div className="flex min-w-0 items-start gap-3">
+                                    <span
+                                      aria-hidden="true"
+                                      className={cn(
+                                        "mt-0.5 shrink-0 font-heading text-sm font-semibold tabular-nums",
+                                        childActive
+                                          ? "text-primary-foreground/80"
+                                          : isUpcoming
+                                            ? "text-muted-foreground/70"
+                                            : "text-primary/70"
+                                      )}
+                                    >
+                                      {itemNumber}
+                                    </span>
+                                    <div className="min-w-0">
+                                      <div className="flex flex-wrap items-center gap-2">
+                                        <span
+                                          className={cn(
+                                            "type-small font-medium",
+                                            childActive && "font-semibold text-primary-foreground"
+                                          )}
+                                        >
+                                          {child.label}
+                                        </span>
+                                        {child.status ? (
+                                          <Badge
+                                            variant="status"
+                                            className={cn(
+                                              "px-2 py-0.5 text-[10px] leading-none",
+                                              childActive &&
+                                                "border-primary-foreground/25 bg-primary-foreground/15 text-primary-foreground"
+                                            )}
+                                          >
+                                            {child.status}
+                                          </Badge>
+                                        ) : null}
+                                      </div>
+                                      {child.description ? (
+                                        <p
+                                          className={cn(
+                                            "mt-0.5 truncate max-w-none text-xs leading-relaxed",
+                                            childActive
+                                              ? "text-primary-foreground/85"
+                                              : "text-muted-foreground"
+                                          )}
+                                        >
+                                          {child.description}
+                                        </p>
+                                      ) : null}
+                                    </div>
+                                  </div>
+                                  <ArrowUpRight
+                                    aria-hidden
+                                    className={cn(
+                                      "size-4 shrink-0",
+                                      childActive
+                                        ? "text-primary-foreground opacity-100"
+                                        : "text-muted-foreground/70"
+                                    )}
+                                  />
+                                </Link>
+                              </li>
+                            )
+                          })}
+                        </ul>
+                      ) : null}
                     </li>
                   )
                 })}

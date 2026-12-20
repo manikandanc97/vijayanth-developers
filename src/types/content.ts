@@ -10,11 +10,13 @@ export interface NavChildItem {
   label: string;
   href: string;
   description?: string;
+  status?: string;
+  image?: ImageAsset;
 }
 
 export interface NavItem {
   label: string;
-  href: string;
+  href?: string;
   children?: NavChildItem[];
 }
 
@@ -123,6 +125,23 @@ export interface ProjectItem {
   deferredHref?: string;
   /** True for sample listings that are not real company projects. */
   placeholder?: boolean;
+  overview?: string;
+  totalLandArea?: string;
+  totalPlots?: string;
+  plotDimensions?: string[];
+  amenities?: string[];
+  infrastructure?: string[];
+  layoutPlan?: ImageAsset;
+  approvalInformation?: string;
+  gallery?: ImageAsset[];
+  videos?: ActionLink[];
+  mapUrl?: string;
+  nearbyLandmarks?: string[];
+  brochureUrl?: string;
+  progress?: string;
+  faq?: FaqItem[];
+  /** Optional per-project SEO; defaults to "{title} | {brandName}" and the overview. */
+  seo?: SeoMetadata;
 }
 
 export type ServiceCardVariant = "featured-horizontal" | "forest" | "light";
@@ -138,12 +157,6 @@ export interface ServiceItem {
   action: ActionLink;
   /** Intended inner-page route deferred until dedicated service pages exist. */
   deferredHref?: string;
-}
-
-export interface StrengthItem {
-  id: string;
-  title: string;
-  description: string;
 }
 
 /** Fields shared by every homepage section. `anchorId` must match a nav `href` hash. */
@@ -229,10 +242,6 @@ export interface ProjectsSection extends SectionBase {
   defaultActionLabel: string;
   /** Intended index route deferred until dedicated project pages exist. */
   deferredHref?: string;
-}
-
-export interface StrengthsSection extends SectionBase {
-  items: StrengthItem[];
 }
 
 export type WhyVijayanthIcon = "planning" | "region" | "future";
@@ -346,6 +355,14 @@ export interface ContactSection extends SectionBase {
   deferredHref?: string;
 }
 
+/** Per-page overrides for the shared closing ContactSection CTA banner. */
+export type ContactCtaOverride = Partial<
+  Pick<
+    ContactSection,
+    "eyebrow" | "heading" | "lead" | "primaryAction" | "secondaryAction" | "image" | "visualNote"
+  >
+>;
+
 export interface HomePageContent {
   seo: SeoMetadata;
   hero: HeroSection;
@@ -357,13 +374,410 @@ export interface HomePageContent {
   process: ProcessSection;
   gallery: GallerySection;
   reviews: ReviewsSection;
-  strengths: StrengthsSection;
   contact: ContactSection;
+}
+
+export interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
+export interface PageBannerContent {
+  ariaLabel: string;
+  breadcrumbs: BreadcrumbItem[];
+  heading: string;
+  lead: string;
+}
+
+export interface AboutStorySection {
+  anchorId: string;
+  eyebrow: string;
+  headingLead: string;
+  headingAccent: string;
+  description: string;
+  image: ImageAsset;
+  visualNote?: string;
+  placeholder?: boolean;
+}
+
+export interface AboutJourneyMilestone {
+  id: string;
+  badge: string;
+  badgeTone: "primary" | "electric";
+  title: string;
+  description: string;
+  image: ImageAsset;
+  visualNote?: string;
+}
+
+export interface AboutJourneySection {
+  anchorId: string;
+  eyebrow: string;
+  headingLead: string;
+  headingAccent: string;
+  lead: string;
+  milestones: AboutJourneyMilestone[];
+  placeholder?: boolean;
+}
+
+export type AboutVisionMissionIcon = "compass" | "target";
+
+export interface AboutVisionMissionItem {
+  id: string;
+  eyebrow: string;
+  heading: string;
+  description: string;
+  icon: AboutVisionMissionIcon;
+}
+
+export interface AboutVisionMissionSection {
+  anchorId: string;
+  eyebrow: string;
+  headingLead: string;
+  headingAccent: string;
+  image: ImageAsset;
+  visualNote?: string;
+  items: AboutVisionMissionItem[];
+  draftNote?: string;
+  placeholder?: boolean;
+}
+
+export type AboutCommitmentIcon =
+  | "planning"
+  | "communication"
+  | "support"
+  | "value";
+
+export interface AboutCommitmentItem {
+  id: string;
+  title: string;
+  description: string;
+  icon: AboutCommitmentIcon;
+}
+
+export interface AboutCommitmentsSection {
+  anchorId: string;
+  eyebrow: string;
+  headingLead: string;
+  headingAccent: string;
+  lead: string;
+  items: AboutCommitmentItem[];
+  draftNote?: string;
+  placeholder?: boolean;
+}
+
+export interface AboutPageContent {
+  seo: SeoMetadata;
+  banner: PageBannerContent;
+  story: AboutStorySection;
+  journey: AboutJourneySection;
+  visionMission: AboutVisionMissionSection;
+  commitments: AboutCommitmentsSection;
+  contactCta?: ContactCtaOverride;
+}
+
+export interface FaqItem {
+  id: string;
+  question: string;
+  answer: string;
+}
+
+export type ServiceFeatureIcon =
+  | "location"
+  | "connectivity"
+  | "information"
+  | "potential"
+  | "site"
+  | "layout"
+  | "roads"
+  | "clarity"
+  | "access"
+  | "home"
+  | "architecture"
+  | "living"
+  | "city"
+  | "planning"
+  | "design"
+  | "communication"
+  | "care"
+  | "interest"
+  | "verified"
+  | "guidance"
+  | "notice";
+
+export interface FeatureItem {
+  id: string;
+  title: string;
+  description: string;
+  icon?: ServiceFeatureIcon;
+}
+
+/** Selects the page composition used to present a service. */
+export type ServiceDetailTemplate =
+  | "real-estate"
+  | "plotted-development"
+  | "residential-construction"
+  | "apartment-sales";
+
+export interface ServiceVisual {
+  image: ImageAsset;
+  visualNote?: string;
+}
+
+/** Shared, editable labels used across every service detail page. */
+export interface ServiceDetailLabels {
+  enquireAction: ActionLink;
+  projectsAction: ActionLink;
+  projectActionLabel: string;
+  locationPending: string;
+  confirmedRegionNote: string;
+  faqEyebrow: string;
+  faqHeading: string;
+  faqLead: string;
+  interestEyebrow: string;
+}
+
+export interface ServiceDetailContent {
+  slug: string;
+  template: ServiceDetailTemplate;
+  seo: SeoMetadata;
+  banner: PageBannerContent;
+  eyebrow: string;
+  heading: string;
+  headingAccent?: string;
+  introduction: string;
+  image: ImageAsset;
+  visualNote?: string;
+  status?: string;
+  primaryAction: ActionLink;
+  /** Supporting imagery used by the page composition. */
+  visuals?: ServiceVisual[];
+  featuresEyebrow: string;
+  featuresHeading: string;
+  featuresLead: string;
+  features: FeatureItem[];
+  approachEyebrow: string;
+  approachHeading: string;
+  approachLead: string;
+  approach: FeatureItem[];
+  locations?: string[];
+  relatedProjectSlugs?: string[];
+  projectsEyebrow?: string;
+  projectsHeading?: string;
+  interestHeading?: string;
+  interestLead?: string;
+  faqs: FaqItem[];
+  contactCta?: ContactCtaOverride;
+}
+
+/** Services has no overview screen (it is a nav dropdown); only shared detail labels are stored. */
+export interface ServicesPageContent {
+  detailLabels: ServiceDetailLabels;
+}
+
+export type GalleryCategory =
+  | "land-developments"
+  | "residential-construction"
+  | "development-progress"
+  | "project-photography";
+
+export interface PublicGalleryItem extends GalleryItem {
+  category: GalleryCategory;
+}
+
+export interface GalleryPageContent {
+  seo: SeoMetadata;
+  banner: PageBannerContent;
+  eyebrow: string;
+  heading: string;
+  lead: string;
+  visualDisclosure: string;
+  allCategoriesLabel: string;
+  categoryFilterLabel: string;
+  openImageLabel: string;
+  categories: { id: GalleryCategory; label: string }[];
+  closeLabel: string;
+  previousLabel: string;
+  nextLabel: string;
+  items: PublicGalleryItem[];
+  contactCta?: ContactCtaOverride;
+}
+
+export interface CareerJob {
+  id: string;
+  title: string;
+  department: string;
+  location: string;
+  employmentType: string;
+  experienceRequirements: string;
+  description: string;
+  applicationInstructions: string;
+  status: PublicationStatus;
+  displayOrder: number;
+}
+
+export interface CareersPageContent {
+  seo: SeoMetadata;
+  banner: PageBannerContent;
+  eyebrow: string;
+  heading: string;
+  lead: string;
+  values: FeatureItem[];
+  jobsEyebrow: string;
+  jobsHeading: string;
+  emptyHeading: string;
+  emptyLead: string;
+  enquiryHeading: string;
+  enquiryLead: string;
+  enquiryAction: ActionLink;
+  jobs: CareerJob[];
+  contactCta?: ContactCtaOverride;
+}
+
+export interface ContactPageContent {
+  seo: SeoMetadata;
+  banner: PageBannerContent;
+  eyebrow: string;
+  heading: string;
+  lead: string;
+  formHeading: string;
+  formLead: string;
+  unavailableMessage: string;
+  channels: ContactChannelLabels;
+  form: ContactFormLabels;
+}
+
+/** Labels for the contact channel list; "pending" copy shows until `settings.contactVerified`. */
+export interface ContactChannelLabels {
+  regionLabel: string;
+  phoneLabel: string;
+  phonePending: string;
+  emailLabel: string;
+  emailPending: string;
+  whatsappLabel: string;
+  whatsappPending: string;
+}
+
+export interface ContactFormLabels {
+  fullName: string;
+  phone: string;
+  email: string;
+  service: string;
+  servicePlaceholder: string;
+  project: string;
+  projectPlaceholder: string;
+  optionalHint: string;
+  message: string;
+  submit: string;
+}
+
+export type BlogCategory =
+  | "real-estate"
+  | "plotted-development"
+  | "residential-construction"
+  | "apartment-living"
+  | "property-buying-guides";
+
+/** Editorial state of CMS-managed records. Only `published` records reach public pages. */
+export type PublicationStatus = "draft" | "published";
+
+export type BlogContentBlock =
+  | { id: string; type: "paragraph"; text: string }
+  | { id: string; type: "heading"; text: string }
+  | { id: string; type: "quote"; text: string }
+  | { id: string; type: "list"; items: string[] };
+
+export interface BlogArticle {
+  id: string;
+  slug: string;
+  title: string;
+  excerpt: string;
+  category: BlogCategory;
+  publicationDate: string;
+  readingTimeMinutes: number;
+  image: ImageAsset;
+  body: BlogContentBlock[];
+  relatedSlugs: string[];
+  status: PublicationStatus;
+  featured: boolean;
+  displayOrder: number;
+  seo: SeoMetadata;
+}
+
+export interface BlogsPageContent {
+  seo: SeoMetadata;
+  banner: PageBannerContent;
+  eyebrow: string;
+  heading: string;
+  lead: string;
+  featuredLabel: string;
+  libraryEyebrow: string;
+  latestHeading: string;
+  allCategoriesLabel: string;
+  categoryFilterLabel: string;
+  readMoreLabel: string;
+  readingTimeSuffix: string;
+  relatedEyebrow: string;
+  relatedHeading: string;
+  emptyHeading: string;
+  emptyLead: string;
+  categories: { id: BlogCategory; label: string }[];
+  contactCta?: ContactCtaOverride;
+}
+
+/** Shared, editable labels for the projects listing and project detail pages. */
+export interface ProjectLabels {
+  allProjects: string;
+  statusFilterLabel: string;
+  locationFilter: string;
+  allLocations: string;
+  locationPending: string;
+  viewProject: string;
+  enquire: string;
+  requestSiteVisit: string;
+  projectBadge: string;
+  totalLandArea: string;
+  totalPlots: string;
+  plotDimensions: string;
+  amenitiesHeading: string;
+  infrastructureHeading: string;
+  approvalEyebrow: string;
+  progressHeading: string;
+  downloadBrochure: string;
+  galleryHeading: string;
+  faqEyebrow: string;
+  /** Appended to the project title, e.g. "Sri Sakthi Nagar questions". */
+  faqHeadingSuffix: string;
+}
+
+export interface ProjectsPageContent {
+  seo: SeoMetadata;
+  banner: PageBannerContent;
+  eyebrow: string;
+  heading: string;
+  lead: string;
+  emptyHeading: string;
+  emptyLead: string;
+  labels: ProjectLabels;
+  contactCta?: ContactCtaOverride;
+}
+
+export interface PublicPagesContent {
+  services: ServicesPageContent;
+  serviceDetails: ServiceDetailContent[];
+  projects: ProjectsPageContent;
+  gallery: GalleryPageContent;
+  careers: CareersPageContent;
+  blogs: BlogsPageContent;
+  contact: ContactPageContent;
 }
 
 export interface SiteContent {
   settings: SiteSettings;
   home: HomePageContent;
+  about: AboutPageContent;
   projects: ProjectItem[];
   services: ServiceItem[];
+  blogArticles: BlogArticle[];
+  publicPages: PublicPagesContent;
 }

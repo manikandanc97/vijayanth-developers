@@ -1,4 +1,4 @@
-import { HeroCarousel } from "@/components/sections/hero-carousel"
+import { HeroCarousel } from "@/features/home/hero-carousel"
 import type { HeroSection as HeroContent } from "@/types/content"
 
 export function HeroSection({

@@ -1,5 +1,5 @@
-import { GalleryLightbox } from "@/components/sections/gallery-lightbox";
-import { SectionHeading } from "@/components/sections/section-heading";
+import { GalleryLightbox } from "@/components/shared/gallery-lightbox";
+import { SectionHeading } from "@/components/shared/section-heading";
 import type { GallerySection as GalleryContent } from "@/types/content";
 
 export function GallerySection({

@@ -169,20 +169,20 @@ export function SiteHeader({ settings }: { settings: SiteSettings }) {
         className={cn(
           "fixed inset-x-0 top-0 z-40 border-b transition-[transform,opacity] ease-(--ease-reveal) motion-reduce:transform-none motion-reduce:transition-none",
           motion === "exiting" &&
-            "-translate-y-full opacity-0 duration-[200ms]",
+            "-translate-y-full opacity-0 duration-(--duration-nav-exit)",
           motion === "entrance-ready" &&
             "-translate-y-full opacity-0 transition-none",
           motion === "entering" &&
-            "translate-y-0 opacity-100 duration-[400ms]",
+            "translate-y-0 opacity-100 duration-(--duration-nav)",
           motion === "idle" &&
-            "translate-y-0 opacity-100 duration-[400ms]",
+            "translate-y-0 opacity-100 duration-(--duration-nav)",
           isTransparent
             ? "focus-on-dark border-white/20 bg-transparent"
             : "border-border bg-background/95 shadow-xs backdrop-blur-md"
         )}
       >
         <div className="relative">
-          <div className="page-container flex h-[72px] items-center justify-between gap-6 lg:grid lg:h-[88px] lg:grid-cols-[1fr_auto_1fr]">
+          <div className="page-container flex h-(--header-height) items-center justify-between gap-6 lg:grid lg:h-(--header-height-lg) lg:grid-cols-[1fr_auto_1fr]">
             <Link
               href="/"
               aria-label={`${settings.brandName} Home`}

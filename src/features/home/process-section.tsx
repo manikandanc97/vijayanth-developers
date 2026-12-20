@@ -6,7 +6,7 @@ import {
   MapPin,
   ShieldCheck,
 } from "lucide-react"
-import { SectionHeading } from "@/components/sections/section-heading"
+import { SectionHeading } from "@/components/shared/section-heading"
 import { Badge } from "@/components/ui/badge"
 import type {
   ProcessSection as ProcessContent,

@@ -1,7 +1,10 @@
+import { Suspense } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { Clock, Mail, MapPin, Phone } from "lucide-react"
 import { CopyrightYear } from "@/components/layout/copyright-year"
+import { FooterQuickLinks } from "@/components/layout/footer-quick-links"
+import { FooterQuickLinksList } from "@/components/layout/footer-quick-links-list"
 import { SocialIcon } from "@/components/layout/social-icon"
 import type { SiteSettings } from "@/types/content"
 import { revealIndex } from "@/lib/motion"
@@ -97,15 +100,11 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
             >
               {footer.navigationHeading}
             </h2>
-            <ul className="mt-4 flex flex-col gap-1">
-              {footer.quickLinks.map((item) => (
-                <li key={`${item.label}-${item.href}`}>
-                  <Link href={item.href} className={FOOTER_LINK_CLASS}>
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <Suspense
+              fallback={<FooterQuickLinksList links={footer.quickLinks} />}
+            >
+              <FooterQuickLinks links={footer.quickLinks} />
+            </Suspense>
           </nav>
 
           {/* Column 3: Our Developments */}

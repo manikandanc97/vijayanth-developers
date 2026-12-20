@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { ExpertiseCoverflowCarousel } from "@/components/sections/expertise-coverflow-carousel";
+import { ExpertiseCoverflowCarousel } from "@/features/home/expertise-coverflow-carousel";
 import { buttonVariants } from "@/components/ui/button";
 import { PlaceholderTag } from "@/components/ui/placeholder-tag";
 import { revealIndex } from "@/lib/motion";

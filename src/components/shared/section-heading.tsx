@@ -1,3 +1,4 @@
+import type { ReactNode } from "react"
 import { PlaceholderTag } from "@/components/ui/placeholder-tag"
 import { revealIndex, type RevealVariant } from "@/lib/motion"
 import { cn } from "@/lib/utils"
@@ -18,7 +19,7 @@ export function SectionHeading({
 }: {
   id: string
   eyebrow?: string
-  heading: string
+  heading: ReactNode
   lead?: string
   align?: "left" | "center"
   placeholder?: boolean

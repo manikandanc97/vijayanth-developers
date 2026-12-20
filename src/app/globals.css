@@ -671,6 +671,13 @@
  * returns to its own styles and hover transforms/transitions are never overridden.
  */
 :root {
+  /* Fixed header bar height; inner pages offset <main> by this (see PageShell). */
+  --header-height: 72px;
+  --header-height-lg: 88px;
+  /* Navigation chrome: header show/hide, mobile drawer, footer link nudge. */
+  --duration-nav: 400ms;
+  --duration-nav-exit: 200ms;
+  --duration-link: 280ms;
   --duration-reveal: 760ms;
   --duration-reveal-media: 800ms;
   --duration-image-reveal: 800ms;

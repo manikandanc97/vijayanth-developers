@@ -1,6 +1,6 @@
 import Image from "next/image"
 import { ArrowUpRight, Building2, LayoutGrid, MapPin } from "lucide-react"
-import { SectionHeading } from "@/components/sections/section-heading"
+import { SectionHeading } from "@/components/shared/section-heading"
 import { Badge } from "@/components/ui/badge"
 import { cn } from "@/lib/utils"
 import type { AboutValueIcon, IntroSection as IntroContent } from "@/types/content"

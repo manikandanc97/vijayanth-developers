@@ -39,6 +39,14 @@
   - "View Google Reviews" stays disabled until `summary.verified` is true and `summary.sourceUrl` is a valid https Google Business Profile / Maps link (`isValidGoogleBusinessProfileUrl`).
   - Reviews are not emitted in JSON-LD; only verified data may ever be added there.
 - [x] **Favicon**: `src/app/favicon.ico` (16/32/48), `icon.png` (192), and `apple-icon.png` (180) generated from the client logo.
+- [x] **Inner pages**: `/about`, `/services/[slug]` (4 services; `/services` permanently redirects to `/services/real-estate`), `/projects`, `/projects/[slug]`, `/gallery`, `/careers`, `/blogs`, `/blogs/[slug]`, `/contact`, `sitemap.ts`.
+- [x] **Architecture refactor (2026-12-19)** — see `docs/ARCHITECTURE.md`:
+  - `src/components/sections/` (flat, 40 files) split into `src/features/<area>/` (page-owned) and `src/components/shared/` (cross-page). Removed dead `strengths-section`, `wordmark`, the `home.strengths` content/types, unused `/services` overview content, and the duplicate `AboutBreadcrumbBanner` (About now uses `PageBanner`).
+  - One `PageShell` for every route (replaces per-page header/main/footer and `InnerPageFrame`); new `PageIntro`, `EmptyState`, `FilterPill`, `JsonLd`, `ArticleMeta`, `ArticleBody`.
+  - `lib/content.ts` is `server-only` with per-page queries (`getProjectsPageContent`, `getPublishedJobs`, `getProjectsBySlugs` …); `getPublicPagesContent`/`getSiteContent` removed. Env flag moved to `lib/env.ts`; URL checks to `lib/validation/urls.ts` (Google review hosts tightened).
+  - Hardcoded inner-page copy (project, blog, careers, contact, gallery labels) moved into typed content. `CareerJob.published` → `status: PublicationStatus` + `displayOrder`.
+  - `buildPageMetadata()` gives every route canonical + Open Graph; breadcrumb JSON-LD on every inner page, built from the visible crumbs.
+  - Tokens added for header height and nav/link durations (same values). `sizes` added to the remaining `fill` images. `npm run typecheck` and `npm test` scripts added.
 
 ## Environment variables
 | Name | Where | Value | Effect |
@@ -55,13 +63,12 @@ Everything flagged `placeholder: true` in `src/content/site.ts` shows a dashed "
 - shadcn's `accent` token is a neutral hover background; the brand accent is `electric`.
 - Typography utilities are `type-*` (not `text-*`) because `cn` (tailwind-merge) would otherwise strip them against `text-{color}` classes.
 - Inline link utility is `link-inline` (`text-link` is the link **color** utility).
-- Nav links are homepage anchors (`/#about` …) until other pages exist; change the hrefs in `settings.navigation` when they do.
-- Header and footer are rendered in `page.tsx`; move them into `layout.tsx` (or a route group layout) when the second page is added.
+- Every route renders through `PageShell` (`src/components/layout/page-shell.tsx`); the homepage passes `overlayHeader`.
+- New page-owned sections go in `src/features/<area>/`; move a component to `src/components/shared/` only when a second page needs it.
 - `.claude/launch.json` defines a `next-dev` preview config.
 - No new dependencies were added.
 
 ## Pending / Next Steps
 1. Replace placeholder content and imagery with approved copy, real project photography (use `next/image` with real dimensions), and verified figures.
-2. Build the remaining pages (projects index/detail, services, about, contact) using the existing sections and content layer.
-3. Add an Open Graph image once brand photography exists.
-4. Later: Configure Supabase, database schema/RLS, Next.js APIs, and the secure admin CMS dashboard.
+2. Add an Open Graph image once brand photography exists.
+3. CMS phase: Supabase schema + RLS, server-only data access behind the existing `lib/content.ts` queries, enquiry Server Action, admin route group with auth, audit log, and tag-based revalidation (integration points in `docs/ARCHITECTURE.md`).

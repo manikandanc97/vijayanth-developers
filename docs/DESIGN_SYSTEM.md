@@ -164,7 +164,9 @@ Both fonts are self-hosted by Next.js at build time with zero runtime external f
 
 **Shadows**: Default surfaces are flat. Use `shadow-md` (`0 14px 30px -10px rgb(22 38 28 / 0.28)`) for floating stat/trust cards over imagery and `shadow-lg` for popovers and dialogs.
 
-## 6. Components (`src/components/ui/` & `src/components/sections/`)
+## 6. Components (`src/components/ui/`, `src/components/shared/`, `src/features/`)
+
+**Reuse before building.** Inner pages are composed from `PageShell` → `PageBanner` → `PageIntro` → page sections. Listing filters use `FilterPill` inside a `role="group"` with an `aria-label`; empty listings use `EmptyState`; section titles use `SectionHeading`; FAQs use `FaqList` (service pages keep their approved `ServiceFaq` layout). Genuinely different editorial layouts stay as their own feature sections; do not add a generic "render any section" component.
 
 ### Brand logos & site header
 
@@ -223,7 +225,7 @@ Variants: `default` (raised + border), `sunken` (sand band, no border), `elevate
 ## 7. Interaction, focus & motion
 
 - **Focus**: Every focusable element shows a 2px `outline-ring` with 2px offset on `:focus-visible` (inputs use 0 offset). Light surfaces use Electric Purple (`electric-600`); `.dark` forest surfaces and dark photographic surfaces marked `.focus-on-dark` use the lighter contrasting `electric-300` without changing their other theme tokens.
-- **Motion tokens**: `--duration-fast` (`180ms`) for non-hover state feedback, `--duration-base` (`240ms`) and `--duration-interaction` (`300ms`) for hover interactions, and `--duration-slow` (`500ms`) for non-hover transitions. Scroll motion uses `--duration-reveal` (`760ms`), `--duration-reveal-media` (`800ms`), `--duration-image-reveal` (`800ms`), `--duration-count` (`850ms`), `--motion-stagger` (`90ms`), and `--motion-distance` (`22px`). The shared luxury ease is `--ease-reveal: cubic-bezier(0.22, 1, 0.36, 1)`.
+- **Motion tokens**: `--duration-fast` (`180ms`) for non-hover state feedback, `--duration-base` (`240ms`) and `--duration-interaction` (`300ms`) for hover interactions, and `--duration-slow` (`500ms`) for non-hover transitions. Navigation chrome uses `--duration-nav` (`400ms`), `--duration-nav-exit` (`200ms`) and `--duration-link` (`280ms`); the fixed header height is `--header-height` (`72px`) / `--header-height-lg` (`88px`), which `PageShell` uses to offset inner pages. Scroll motion uses `--duration-reveal` (`760ms`), `--duration-reveal-media` (`800ms`), `--duration-image-reveal` (`800ms`), `--duration-count` (`850ms`), `--motion-stagger` (`90ms`), and `--motion-distance` (`22px`). The shared luxury ease is `--ease-reveal: cubic-bezier(0.22, 1, 0.36, 1)`.
 - **Reduced motion**: `prefers-reduced-motion: reduce` collapses animations and transitions to `0.01ms` and disables smooth scrolling globally.
 - **Scroll reveals** (`globals.css` → "Motion system", `src/lib/motion.ts`, `src/components/motion/reveal-observer.tsx`): one page-level `IntersectionObserver` uses a `0 0 -10% 0` root margin and adaptive `15%`, `20%`, or `25%` target visibility. Exceptionally tall targets cap the ratio at 80% of their maximum reachable intersection so they cannot become permanently pending. Text/card targets (`data-reveal`) and independent image targets (`data-image-reveal`) animate once and are immediately unobserved. Resize, `pageshow`, hash navigation, and the initial restored viewport receive geometry checks without scroll-frame React updates.
 - **Hero entrance**: `.motion-hero-title` uses a bottom-up editorial mask; `.motion-hero-rise` staggers supporting content; `.motion-hero-cinematic` provides the active image's 900ms settle without changing layout or carousel behavior.

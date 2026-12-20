@@ -1,6 +1,6 @@
 import Link from "next/link"
 import { ArrowRight, MapPin } from "lucide-react"
-import { ProjectsDeck } from "@/components/sections/projects-deck"
+import { ProjectsDeck } from "@/features/home/projects-deck"
 import { buttonVariants } from "@/components/ui/button"
 import { PlaceholderTag } from "@/components/ui/placeholder-tag"
 import type { ProjectItem, ProjectsSection } from "@/types/content"

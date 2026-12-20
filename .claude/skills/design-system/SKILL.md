@@ -14,12 +14,14 @@ Read `docs/DESIGN_SYSTEM.md` before writing UI. Token values live in `src/app/gl
 - **Layout via** `page-container` / `page-container-wide` / `page-container-narrow`, `py-section`, `px-gutter`, `gap-gutter`, `max-w-measure`.
 - **Electric Purple is rare**: focus ring, active state, and at most one `variant="electric"` button per view.
 - **Forest sections**: add `dark` class to a section to invert it; don't hand-pick inverted colors.
-- **Reuse primitives**: `Button`/`buttonVariants`, `TextLink`, `Card*`, `Input`, `Textarea`, `Label`, `FieldHint`, `FieldError`. Add new primitives to `src/components/ui/` in the same style (cva + `cn` from `@/lib/utils`, `data-slot`).
-- **Content stays out of components**: text, images, and links come in as props from `src/lib/content.ts`.
+- **Reuse primitives**: `Button`/`buttonVariants`, `TextLink`, `Badge`, `FilterPill`, `Card*`, `Input`, `Textarea`, `Label`, `FieldHint`, `FieldError`. Add new primitives to `src/components/ui/` in the same style (cva + `cn` from `@/lib/utils`, `data-slot`).
+- **Reuse shared blocks**: `PageShell`, `PageBanner`, `PageIntro`, `SectionHeading`, `EmptyState`, `FaqList`, `ContactSection`, `JsonLd` (`src/components/layout/`, `src/components/shared/`). The Homepage and About page are the approved visual references.
+- **No arbitrary values when a token exists** (durations, easing, header height, spacing, radii). Add a token in `globals.css` instead of a one-off `duration-[…]`.
+- **Content stays out of components**: text, labels, images, and links come in as props from `src/lib/content.ts` queries (see `docs/ARCHITECTURE.md`).
 
 ## Avoid
 
-Gradients, glows, glassmorphism, shadows on every card, hover lift/scale, scroll-triggered fade-ins, all-caps eyebrow labels, single highlighted words in headlines, `→` in button labels, decorative numbering for non-sequences, `rounded-full` on non-avatar elements.
+Gradients, glows, raw hex values, new font families or a parallel type scale, animation libraries, scroll hijacking, per-frame React state for motion, hidden-by-default content that depends on JS to appear, and `→` characters in button labels (use the Lucide icon).
 
 ## Before finishing UI work
 
