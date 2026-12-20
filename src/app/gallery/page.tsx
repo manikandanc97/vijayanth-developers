@@ -25,10 +25,8 @@ export default async function GalleryPage() {
       <PageShell settings={settings} contact={contact}>
         <PageBanner content={content.banner} />
         <section className="py-section">
-          <div className="page-container-wide">
-            <div className="page-container max-w-none px-0">
-              <PageIntro className="max-w-3xl" eyebrow={content.eyebrow} heading={content.heading} lead={content.lead} />
-            </div>
+          <div className="page-container">
+            <PageIntro className="max-w-3xl" eyebrow={content.eyebrow} heading={content.heading} lead={content.lead} />
             <div className="mt-10">
               <GalleryExplorer content={content} />
             </div>

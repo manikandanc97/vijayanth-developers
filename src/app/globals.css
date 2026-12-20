@@ -228,7 +228,7 @@
   --font-heading: var(--font-cormorant), Georgia, serif;
   --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
-  /* Radius: Stitch Soft Architectural Luxury (12px buttons/inputs/images, 16px cards, 24px hero, pill badges). */
+  /* Radius: Stitch Soft Architectural Luxury (pill buttons/badges, 12px inputs/images, 16px cards, 24px hero). */
   --radius-sm: 0.375rem;
   --radius-md: 0.5rem;
   --radius-lg: 0.75rem;
@@ -236,7 +236,7 @@
   --radius-2xl: 1.5rem;
   --radius-3xl: 2rem;
   --radius-4xl: 2.5rem;
-  --radius-button: 0.75rem;
+  --radius-button: 9999px;
   --radius-input: 0.75rem;
   --radius-image: 0.75rem;
   --radius-card: 1rem;

@@ -524,6 +524,7 @@ export const mockSiteContent: SiteContent = {
       slug: "vruksha-garden",
       title: "Vruksha Garden",
       location: "Coimbatore",
+      projectType: "Plotted Development",
       displayOrder: 1,
       featured: true,
       image: {
@@ -533,7 +534,7 @@ export const mockSiteContent: SiteContent = {
         height: 1000,
       },
       visualNote: "Illustrative Visual",
-      overview: "A residential plotted development in Coimbatore. Further verified project information will be published as it becomes available.",
+      summary: "A residential plotted development in Coimbatore. Further verified project information will be published as it becomes available.",
       action: { label: "Enquire", href: "/contact?project=vruksha-garden" },
     },
     {
@@ -541,6 +542,7 @@ export const mockSiteContent: SiteContent = {
       slug: "jain-nagar",
       title: "Jain Nagar",
       location: "Periyakulam",
+      projectType: "Plotted Development",
       displayOrder: 2,
       featured: true,
       image: {
@@ -550,7 +552,7 @@ export const mockSiteContent: SiteContent = {
         height: 1000,
       },
       visualNote: "Illustrative Visual",
-      overview: "A residential plotted development in Periyakulam. Further verified project information will be published as it becomes available.",
+      summary: "A residential plotted development in Periyakulam. Further verified project information will be published as it becomes available.",
       action: { label: "Enquire", href: "/contact?project=jain-nagar" },
     },
     {
@@ -566,7 +568,7 @@ export const mockSiteContent: SiteContent = {
         height: 1000,
       },
       visualNote: "Illustrative Visual",
-      overview: "A Vijayanth Developers residential development. The location and further project information are pending client confirmation.",
+      summary: "A Vijayanth Developers residential development. The location and further project information are pending client confirmation.",
       action: { label: "Enquire", href: "/contact?project=varsha-garden" },
     },
   ],
@@ -635,8 +637,341 @@ export const mockSiteContent: SiteContent = {
     },
   ],
 
-  // Intentionally empty until the client supplies approved, publishable articles.
-  blogArticles: [],
+  // Placeholder-safe editorial articles awaiting final client-approved copy.
+  blogArticles: [
+    {
+      id: "blog-well-planned-plot-layout",
+      slug: "well-planned-residential-plot-layout-tamil-nadu",
+      title: "What to Look For in a Well-Planned Residential Plot Layout in Tamil Nadu",
+      excerpt:
+        "Beyond plot dimensions, thoughtful layouts depend on road width, natural drainage, boundary clarity, and long-term neighbourhood usability.",
+      category: "plotted-development",
+      publicationDate: "2026-11-18",
+      readingTimeMinutes: 6,
+      image: {
+        src: "/images/stitch/hero-plotted-development-avenue.webp",
+        alt: "Illustrative visual of a landscaped residential plotted avenue in Tamil Nadu",
+        width: 1376,
+        height: 768,
+        placeholder: true,
+      },
+      body: [
+        {
+          id: "p1",
+          type: "paragraph",
+          text: "Placeholder editorial draft: Evaluating a residential plot is easier when you look at the layout as a complete neighbourhood rather than an isolated rectangle on a map. How plots relate to internal roads, open spaces, and surrounding growth shapes everyday comfort for years to come.",
+        },
+        {
+          id: "h1",
+          type: "heading",
+          text: "Core elements worth reviewing on site",
+        },
+        {
+          id: "l1",
+          type: "list",
+          items: [
+            "Clear corner demarcation and readable plot numbering across every block.",
+            "Internal road widths that accommodate turning, parking, and utility lines comfortably.",
+            "Natural terrain slope and stormwater drainage pathways during monsoon months.",
+            "Access to main connecting roads, schools, healthcare, and daily essentials.",
+          ],
+        },
+        {
+          id: "p2",
+          type: "paragraph",
+          text: "Taking time to walk the site at different hours helps families assess sunlight, breeze, noise levels, and surrounding residential activity before making any long-term commitment.",
+        },
+      ],
+      relatedSlugs: [
+        "first-time-buyer-checklist-land-records",
+        "internal-roads-drainage-demarcation-matter",
+      ],
+      status: "published",
+      featured: true,
+      displayOrder: 1,
+      seo: {
+        title: "Well-Planned Residential Plot Layouts in Tamil Nadu | Vijayanth Developers",
+        description:
+          "A practical placeholder guide to evaluating road planning, drainage, demarcation, and connectivity in residential plot layouts.",
+      },
+    },
+    {
+      id: "blog-first-time-buyer-checklist",
+      slug: "first-time-buyer-checklist-land-records",
+      title: "A First-Time Buyer's Checklist for Reviewing Land Records and Documents",
+      excerpt:
+        "A calm, structured overview of the records, verification steps, and professional reviews buyers typically complete before purchasing land.",
+      category: "property-buying-guides",
+      publicationDate: "2026-11-04",
+      readingTimeMinutes: 7,
+      image: {
+        src: "/images/process/site-survey-blueprint-review.webp",
+        alt: "Illustrative visual of site layout blueprints being reviewed during planning",
+        width: 1376,
+        height: 768,
+        placeholder: true,
+      },
+      body: [
+        {
+          id: "p1",
+          type: "paragraph",
+          text: "Placeholder editorial draft: Buying land for the first time involves unfamiliar terminology and multiple documents. Organising a clear review checklist early helps keep conversations transparent with sellers and independent legal advisors.",
+        },
+        {
+          id: "l1",
+          type: "list",
+          items: [
+            "Confirm ownership history and chain of title with a qualified property lawyer.",
+            "Cross-check survey numbers, plot boundaries, and measured area against site markings.",
+            "Verify applicable local planning and statutory requirements with the relevant authority.",
+            "Keep copies of every question asked and written clarification received during visits.",
+          ],
+        },
+        {
+          id: "p2",
+          type: "paragraph",
+          text: "This general article is for informational purposes only and does not constitute legal advice or represent claims about any specific development.",
+        },
+      ],
+      relatedSlugs: [
+        "well-planned-residential-plot-layout-tamil-nadu",
+        "site-visit-questions-before-shortlisting",
+      ],
+      status: "published",
+      featured: false,
+      displayOrder: 2,
+      seo: {
+        title: "First-Time Buyer's Land Record Checklist | Vijayanth Developers",
+        description:
+          "General placeholder guide outlining the records and independent verification steps buyers commonly review before buying land.",
+      },
+    },
+    {
+      id: "blog-regional-growth-corridors",
+      slug: "regional-growth-corridors-tamil-nadu",
+      title: "Understanding Regional Growth Corridors Across Western and Southern Tamil Nadu",
+      excerpt:
+        "How road networks, education hubs, and residential spill-over gradually shape emerging towns beyond major metropolitan centres.",
+      category: "real-estate",
+      publicationDate: "2026-10-21",
+      readingTimeMinutes: 5,
+      image: {
+        src: "/images/gallery/07-panoramic-development-landscape.webp",
+        alt: "Illustrative panoramic landscape of a developing residential corridor in Tamil Nadu",
+        width: 1376,
+        height: 768,
+        placeholder: true,
+      },
+      body: [
+        {
+          id: "p1",
+          type: "paragraph",
+          text: "Placeholder editorial draft: Across Tamil Nadu, residential demand is rarely limited to a single city core. Highways, bypasses, industrial clusters, and educational institutions steadily encourage families to consider surrounding towns with quieter living environments.",
+        },
+        {
+          id: "q1",
+          type: "quote",
+          text: "Lasting neighbourhood value is usually shaped by practical connectivity and livability rather than short-term speculation.",
+        },
+        {
+          id: "p2",
+          type: "paragraph",
+          text: "When studying a corridor, observing established social infrastructure—such as schools, clinics, public transport, and everyday retail—offers clearer signals than future rumours alone.",
+        },
+      ],
+      relatedSlugs: [
+        "site-visit-questions-before-shortlisting",
+        "plotted-land-vs-ready-apartment",
+      ],
+      status: "published",
+      featured: false,
+      displayOrder: 3,
+      seo: {
+        title: "Regional Growth Corridors in Tamil Nadu | Vijayanth Developers",
+        description:
+          "Placeholder perspective on how connectivity, education hubs, and livability shape emerging residential corridors in Tamil Nadu.",
+      },
+    },
+    {
+      id: "blog-stages-residential-construction",
+      slug: "stages-of-residential-construction-planning",
+      title: "From Bare Plot to Home: Key Stages of Residential Construction Planning",
+      excerpt:
+        "An accessible walkthrough of soil testing, architectural briefs, structural planning, and milestone tracking before breaking ground.",
+      category: "residential-construction",
+      publicationDate: "2026-10-08",
+      readingTimeMinutes: 6,
+      image: {
+        src: "/images/gallery/04-site-planning-surveying.webp",
+        alt: "Illustrative visual of land surveying and residential site planning",
+        width: 1376,
+        height: 768,
+        placeholder: true,
+      },
+      body: [
+        {
+          id: "p1",
+          type: "paragraph",
+          text: "Placeholder editorial draft: Moving from owning a plot to building a home works best when decisions are sequenced carefully. Early clarity on family routines, ventilation, and storage saves costly changes later during construction.",
+        },
+        {
+          id: "l1",
+          type: "list",
+          items: [
+            "Site assessment including levels, soil conditions, and sunlight orientation.",
+            "Concept design balancing room proportions, airflow, and future flexibility.",
+            "Structural, electrical, and plumbing drawings coordinated before execution.",
+            "Scheduled stage reviews to keep materials, workmanship, and timelines aligned.",
+          ],
+        },
+      ],
+      relatedSlugs: [
+        "internal-roads-drainage-demarcation-matter",
+        "well-planned-residential-plot-layout-tamil-nadu",
+      ],
+      status: "published",
+      featured: false,
+      displayOrder: 4,
+      seo: {
+        title: "Stages of Residential Construction Planning | Vijayanth Developers",
+        description:
+          "Placeholder overview of key planning phases involved in building a home on a residential plot.",
+      },
+    },
+    {
+      id: "blog-roads-drainage-demarcation",
+      slug: "internal-roads-drainage-demarcation-matter",
+      title: "Why Internal Roads, Drainage, and Demarcation Matter Long After Handover",
+      excerpt:
+        "Essential groundwork details may look subtle on day one, yet they define everyday convenience as a residential layout matures.",
+      category: "plotted-development",
+      publicationDate: "2026-09-24",
+      readingTimeMinutes: 4,
+      image: {
+        src: "/images/why-vijayanth/demarcated-plots-infrastructure.webp",
+        alt: "Illustrative visual of clearly demarcated residential plots with internal roads",
+        width: 1376,
+        height: 768,
+        placeholder: true,
+      },
+      body: [
+        {
+          id: "p1",
+          type: "paragraph",
+          text: "Placeholder editorial draft: Well-executed basic infrastructure is easy to overlook during a quick visit, especially before homes are built. Yet dependable road geometry, clear plot stones, and planned drainage prevent common frustrations years down the line.",
+        },
+        {
+          id: "p2",
+          type: "paragraph",
+          text: "Buyers considering a developing layout can look for clean boundary alignments, consistent road surfacing, and practical provisions for water flow during seasonal rains.",
+        },
+      ],
+      relatedSlugs: [
+        "well-planned-residential-plot-layout-tamil-nadu",
+        "stages-of-residential-construction-planning",
+      ],
+      status: "published",
+      featured: false,
+      displayOrder: 5,
+      seo: {
+        title: "Internal Roads, Drainage & Demarcation | Vijayanth Developers",
+        description:
+          "Placeholder guide explaining why groundwork details shape long-term convenience in plotted developments.",
+      },
+    },
+    {
+      id: "blog-plotted-land-vs-apartment",
+      slug: "plotted-land-vs-ready-apartment",
+      title: "Plotted Land vs. Ready Apartment: How Families Weigh Long-Term Needs",
+      excerpt:
+        "Comparing flexibility, maintenance, move-in timelines, and neighbourhood character to match the right housing format to each stage of life.",
+      category: "property-buying-guides",
+      publicationDate: "2026-09-10",
+      readingTimeMinutes: 5,
+      image: {
+        src: "/images/stitch/chennai-residential-apartments-concept.webp",
+        alt: "Illustrative architectural concept of contemporary residential apartments",
+        width: 1376,
+        height: 768,
+        placeholder: true,
+      },
+      body: [
+        {
+          id: "p1",
+          type: "paragraph",
+          text: "Placeholder editorial draft: Neither plotted land nor apartments are universally better—each suits a different timeline and lifestyle. Families who prefer designing a home over time often lean toward plots, while those prioritising immediate city living may choose apartments.",
+        },
+        {
+          id: "l1",
+          type: "list",
+          items: [
+            "Timeline: immediate occupancy versus phased planning and construction.",
+            "Customisation: full architectural control versus ready-to-move layouts.",
+            "Upkeep: independent maintenance versus shared community management.",
+            "Location: emerging growth pockets versus established urban nodes.",
+          ],
+        },
+      ],
+      relatedSlugs: [
+        "first-time-buyer-checklist-land-records",
+        "regional-growth-corridors-tamil-nadu",
+      ],
+      status: "published",
+      featured: false,
+      displayOrder: 6,
+      seo: {
+        title: "Plotted Land vs. Ready Apartment | Vijayanth Developers",
+        description:
+          "Placeholder comparison helping families weigh flexibility, timelines, and lifestyle when choosing between land and apartments.",
+      },
+    },
+    {
+      id: "blog-site-visit-questions",
+      slug: "site-visit-questions-before-shortlisting",
+      title: "Questions to Ask During a Site Visit Before Shortlisting a Neighbourhood",
+      excerpt:
+        "Simple, practical observations about approach roads, water availability, surroundings, and future maintenance during an in-person walkthrough.",
+      category: "real-estate",
+      publicationDate: "2026-08-27",
+      readingTimeMinutes: 5,
+      image: {
+        src: "/images/gallery/01-landscaped-residential-avenue.webp",
+        alt: "Illustrative visual of a tree-lined residential avenue for site visits",
+        width: 1376,
+        height: 768,
+        placeholder: true,
+      },
+      body: [
+        {
+          id: "p1",
+          type: "paragraph",
+          text: "Placeholder editorial draft: Photographs introduce a neighbourhood, but a calm site visit tells the real story. Bringing a short list of practical questions keeps discussions grounded in facts rather than first impressions.",
+        },
+        {
+          id: "l1",
+          type: "list",
+          items: [
+            "How does the approach road connect to nearby highways and town centres?",
+            "What everyday conveniences—markets, schools, clinics—are already operating nearby?",
+            "How are drainage, street lighting, and routine upkeep planned once occupied?",
+            "What neighbouring land uses surround the boundary on all four sides?",
+          ],
+        },
+      ],
+      relatedSlugs: [
+        "regional-growth-corridors-tamil-nadu",
+        "first-time-buyer-checklist-land-records",
+      ],
+      status: "published",
+      featured: false,
+      displayOrder: 7,
+      seo: {
+        title: "Site Visit Questions Before Shortlisting | Vijayanth Developers",
+        description:
+          "Placeholder checklist of practical questions to ask during a residential site visit.",
+      },
+    },
+  ],
 
   about: {
     seo: {
@@ -942,8 +1277,6 @@ export const mockSiteContent: SiteContent = {
           { id: "communication", title: "Clear Communication", description: "Publishing dates and specifications only when confirmed.", icon: "communication" },
           { id: "care", title: "Considered Delivery", description: "A future approach shaped around clarity at each stage.", icon: "care" },
         ],
-        interestHeading: "Be the first to hear about our Chennai expansion.",
-        interestLead: "Register your interest for future verified announcements. This is not a booking or availability confirmation.",
         faqs: [
           { id: "operational", question: "Is residential construction currently operational?", answer: "No. It is an upcoming business expansion planned for Chennai." },
           { id: "launch", question: "Has a residential project launched?", answer: "No project launch, construction date or booking availability has been announced." },
@@ -1021,21 +1354,30 @@ export const mockSiteContent: SiteContent = {
         locationFilter: "Location",
         allLocations: "All verified locations",
         locationPending: "Location pending confirmation",
+        statusPending: "To be confirmed",
+        locationLabel: "Location",
+        projectTypeLabel: "Project type",
+        statusLabel: "Status",
         viewProject: "View Project",
         enquire: "Enquire Now",
         requestSiteVisit: "Request Site Visit",
+        whatsappEnquire: "WhatsApp Enquiry",
         projectBadge: "Project",
-        totalLandArea: "Total land area",
-        totalPlots: "Total plots",
-        plotDimensions: "Plot dimensions",
-        amenitiesHeading: "Amenities",
-        infrastructureHeading: "Infrastructure",
-        approvalEyebrow: "APPROVAL INFORMATION",
-        progressHeading: "Development progress",
-        downloadBrochure: "Download Brochure",
+        overviewEyebrow: "PROJECT OVERVIEW",
+        overviewHeading: "About this development",
+        highlightsEyebrow: "HIGHLIGHTS & INFRASTRUCTURE",
+        highlightsHeading: "Key highlights",
+        locationEyebrow: "LOCATION & CONNECTIVITY",
+        locationHeading: "Location & connectivity",
+        landmarksHeading: "Nearby landmarks",
         galleryHeading: "Project gallery",
         faqEyebrow: "QUESTIONS & ANSWERS",
         faqHeadingSuffix: "questions",
+        exploreOtherEyebrow: "MORE DEVELOPMENTS",
+        exploreOtherHeading: "Explore other projects",
+        closeLabel: "Close image viewer",
+        previousLabel: "Previous image",
+        nextLabel: "Next image",
       },
       contactCta: {
         eyebrow: "SITE VISITS & ENQUIRIES",
@@ -1125,18 +1467,17 @@ export const mockSiteContent: SiteContent = {
       latestHeading: "Latest articles",
       allCategoriesLabel: "All",
       categoryFilterLabel: "Filter articles by category",
-      readMoreLabel: "Read More",
+      readMoreLabel: "Read Article",
       readingTimeSuffix: "min read",
       relatedEyebrow: "CONTINUE READING",
       relatedHeading: "Related articles",
-      emptyHeading: "No articles have been published yet.",
-      emptyLead: "Our editorial library is being prepared. Please check back for verified insights and property guides.",
+      emptyHeading: "No articles in this category yet.",
+      emptyLead: "Please select another category to continue exploring our editorial library.",
       categories: [
-        { id: "real-estate", label: "Real Estate" },
         { id: "plotted-development", label: "Plotted Development" },
-        { id: "residential-construction", label: "Residential Construction" },
-        { id: "apartment-living", label: "Apartment Living" },
-        { id: "property-buying-guides", label: "Property Buying Guides" },
+        { id: "property-buying-guides", label: "Buying Guides" },
+        { id: "real-estate", label: "Tamil Nadu Real Estate" },
+        { id: "residential-construction", label: "Construction" },
       ],
       contactCta: {
         eyebrow: "HAVE A QUESTION?",

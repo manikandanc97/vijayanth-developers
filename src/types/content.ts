@@ -106,6 +106,45 @@ export interface SiteSettings {
   seo: SeoMetadata;
 }
 
+export type ProjectGalleryCategory = "plots" | "customers" | "site";
+
+export interface ProjectSnapshotItem {
+  label: string;
+  value: string;
+}
+
+export interface ProjectOverview {
+  heading?: string;
+  paragraphs: string[];
+  bullets?: string[];
+}
+
+export interface ProjectHighlight {
+  title: string;
+  description?: string;
+}
+
+export interface ProjectGalleryItem {
+  src: string;
+  alt: string;
+  category?: ProjectGalleryCategory;
+}
+
+export interface ProjectLandmark {
+  name: string;
+  distance?: string;
+}
+
+export interface ProjectLocationDetails {
+  mapEmbedUrl?: string;
+  landmarks?: ProjectLandmark[];
+}
+
+export interface ProjectFaqItem {
+  question: string;
+  answer: string;
+}
+
 export interface ProjectItem {
   id: string;
   slug: string;
@@ -113,6 +152,7 @@ export interface ProjectItem {
   location?: string;
   category?: ProjectCategory;
   status?: ProjectStatus;
+  projectType?: string;
   summary?: string;
   areaSqFt?: string;
   completionYear?: string;
@@ -125,24 +165,24 @@ export interface ProjectItem {
   deferredHref?: string;
   /** True for sample listings that are not real company projects. */
   placeholder?: boolean;
-  overview?: string;
-  totalLandArea?: string;
-  totalPlots?: string;
-  plotDimensions?: string[];
-  amenities?: string[];
-  infrastructure?: string[];
-  layoutPlan?: ImageAsset;
-  approvalInformation?: string;
-  gallery?: ImageAsset[];
-  videos?: ActionLink[];
-  mapUrl?: string;
-  nearbyLandmarks?: string[];
-  brochureUrl?: string;
-  progress?: string;
-  faq?: FaqItem[];
-  /** Optional per-project SEO; defaults to "{title} | {brandName}" and the overview. */
+  /** Optional extra non-financial specifications shown in the quick snapshot bar. */
+  snapshot?: ProjectSnapshotItem[];
+  /** Optional editorial overview section. */
+  overview?: ProjectOverview;
+  /** Optional key highlights & infrastructure cards. */
+  highlights?: ProjectHighlight[];
+  /** Optional project gallery photos with optional category tags. */
+  gallery?: ProjectGalleryItem[];
+  /** Optional map embed URL and nearby landmarks. */
+  locationDetails?: ProjectLocationDetails;
+  /** Optional project-specific FAQs. */
+  faqs?: ProjectFaqItem[];
+  /** Optional per-project SEO; defaults to "{title} | {brandName}" and the summary. */
   seo?: SeoMetadata;
 }
+
+/** Alias for the modular CMS-ready project model. */
+export type Project = ProjectItem;
 
 export type ServiceCardVariant = "featured-horizontal" | "forest" | "light";
 
@@ -732,22 +772,31 @@ export interface ProjectLabels {
   locationFilter: string;
   allLocations: string;
   locationPending: string;
+  statusPending: string;
+  locationLabel: string;
+  projectTypeLabel: string;
+  statusLabel: string;
   viewProject: string;
   enquire: string;
   requestSiteVisit: string;
+  whatsappEnquire: string;
   projectBadge: string;
-  totalLandArea: string;
-  totalPlots: string;
-  plotDimensions: string;
-  amenitiesHeading: string;
-  infrastructureHeading: string;
-  approvalEyebrow: string;
-  progressHeading: string;
-  downloadBrochure: string;
+  overviewEyebrow: string;
+  overviewHeading: string;
+  highlightsEyebrow: string;
+  highlightsHeading: string;
+  locationEyebrow: string;
+  locationHeading: string;
+  landmarksHeading: string;
   galleryHeading: string;
   faqEyebrow: string;
   /** Appended to the project title, e.g. "Sri Sakthi Nagar questions". */
   faqHeadingSuffix: string;
+  exploreOtherEyebrow: string;
+  exploreOtherHeading: string;
+  closeLabel: string;
+  previousLabel: string;
+  nextLabel: string;
 }
 
 export interface ProjectsPageContent {

@@ -125,7 +125,7 @@ export function MobileNav({
         aria-label={open ? "Close navigation menu" : "Open navigation menu"}
         onClick={() => setOpen((value) => !value)}
         className={cn(
-          "rounded-lg transition-[color,background-color,border-color] duration-(--duration-nav) ease-(--ease-reveal) motion-reduce:transition-none",
+          "transition-[color,background-color,border-color] duration-(--duration-nav) ease-(--ease-reveal) motion-reduce:transition-none",
           open &&
             "fixed top-[max(1rem,env(safe-area-inset-top))] right-[var(--spacing-gutter)] z-50",
           transparent && !open

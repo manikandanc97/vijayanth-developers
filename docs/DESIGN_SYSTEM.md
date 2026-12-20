@@ -153,7 +153,7 @@ Both fonts are self-hosted by Next.js at build time with zero runtime external f
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `rounded-button` / `rounded-lg` | `12px` | Buttons |
+| `rounded-button` / `rounded-full` | `9999px` | Buttons, filter pills |
 | `rounded-input` / `rounded-lg` | `12px` | Form inputs and textareas |
 | `rounded-image` / `rounded-lg` | `12px` | Standard inline & card images |
 | `rounded-card` / `rounded-xl` | `16px` | Cards, dialogs |

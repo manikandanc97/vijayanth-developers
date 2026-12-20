@@ -19,13 +19,13 @@ import {
   MapPin,
   MessagesSquare,
   PenTool,
-  Plus,
   Route,
   ScanSearch,
   Sofa,
   Sprout,
   type LucideIcon,
 } from "lucide-react"
+import { FaqAccordion } from "@/components/shared/faq-list"
 import { Badge } from "@/components/ui/badge"
 import { buttonVariants } from "@/components/ui/button"
 import { revealIndex, type RevealVariant } from "@/lib/motion"
@@ -208,11 +208,11 @@ export function StatusBadge({ status }: { status?: string }) {
   return <Badge variant="electric">{status}</Badge>
 }
 
-/** Primary service action paired with the shared Enquire Now (/contact) action. */
+/** Primary service action paired with the shared Enquire Now (/contact) action.
+ *  Pass `tone="dark"` only inside a `.dark` section, where `default` / `outline` invert automatically. */
 export function ServiceActions({
   primary,
   enquire,
-  tone = "light",
   className,
 }: {
   primary: ActionLink
@@ -220,21 +220,20 @@ export function ServiceActions({
   tone?: "light" | "dark"
   className?: string
 }) {
-  const dark = tone === "dark"
   return (
     <div className={cn("flex flex-wrap gap-3", className)}>
-      <Link href={primary.href} className={buttonVariants({ variant: dark ? "inverse" : "default", size: "lg" })}>
+      <Link href={primary.href} className={buttonVariants({ variant: "default", size: "lg" })}>
         {primary.label}
         <ArrowRight aria-hidden data-icon="inline-end" />
       </Link>
-      <Link href={enquire.href} className={buttonVariants({ variant: dark ? "inverse-outline" : "outline", size: "lg" })}>
+      <Link href={enquire.href} className={buttonVariants({ variant: "outline", size: "lg" })}>
         {enquire.label}
       </Link>
     </div>
   )
 }
 
-/** Accordion FAQ with a native height transition where supported (instant elsewhere). */
+/** Accordion FAQ with an elevated architectural card style and smooth native height transition. */
 export function ServiceFaq({
   items,
   labels,
@@ -250,42 +249,42 @@ export function ServiceFaq({
       aria-labelledby="service-faq-heading"
       className={cn("py-section", tone === "secondary" ? "bg-secondary" : "bg-background")}
     >
-      <div className="page-container grid gap-10 lg:grid-cols-12 lg:gap-gutter">
+      <div className="page-container grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-gutter">
         <div className="lg:col-span-5 xl:col-span-4">
           <div className="lg:sticky lg:top-32">
             <ServiceHeading id="service-faq-heading" eyebrow={labels.faqEyebrow} heading={labels.faqHeading} />
-            <p data-reveal="subtle" style={revealIndex(1)} className="mt-4 max-w-sm type-body text-pretty text-muted-foreground">
+            <p
+              data-reveal="subtle"
+              style={revealIndex(1)}
+              className="mt-4 max-w-sm type-body text-pretty text-muted-foreground"
+            >
               {labels.faqLead}
             </p>
-            <div data-reveal="subtle" style={revealIndex(2)}>
-              <Link href={labels.enquireAction.href} className={buttonVariants({ variant: "outline", className: "mt-7" })}>
+            <div data-reveal="subtle" style={revealIndex(2)} className="mt-7 border-t border-border/70 pt-6">
+              <Link
+                href={labels.enquireAction.href}
+                className={buttonVariants({
+                  variant: "outline",
+                  className:
+                    "group/cta border-outline-forest/60 bg-surface-raised/80 text-primary shadow-xs transition-[background-color,color,border-color,box-shadow] duration-(--duration-base) hover:border-primary hover:bg-primary hover:text-primary-foreground",
+                })}
+              >
                 {labels.enquireAction.label}
-                <ArrowRight aria-hidden data-icon="inline-end" />
+                <ArrowRight
+                  aria-hidden
+                  data-icon="inline-end"
+                  className="transition-transform duration-(--duration-base) ease-(--ease-reveal) group-hover/cta:translate-x-0.5"
+                />
               </Link>
             </div>
           </div>
         </div>
-        <div className="border-t border-border-strong [interpolate-size:allow-keywords] lg:col-span-7 lg:col-start-6 xl:col-start-6">
-          {items.map((item, index) => (
-            <details
-              key={item.id}
-              data-reveal="subtle"
-              style={revealIndex(index)}
-              className="group/faq border-b border-border-strong [&::details-content]:h-0 [&::details-content]:overflow-clip [&::details-content]:transition-[height,content-visibility] [&::details-content]:duration-(--duration-slow) [&::details-content]:ease-(--ease-reveal) [&::details-content]:[transition-behavior:allow-discrete] open:[&::details-content]:h-auto"
-            >
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 marker:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring [&::-webkit-details-marker]:hidden">
-                <span className="type-h4 text-primary">{item.question}</span>
-                <span
-                  aria-hidden
-                  className="inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-outline-forest text-primary transition-[rotate,background-color,color] duration-(--duration-interaction) ease-(--ease-reveal) group-hover/faq:bg-primary group-hover/faq:text-primary-foreground group-open/faq:rotate-45 group-open/faq:bg-primary group-open/faq:text-primary-foreground"
-                >
-                  <Plus className="size-4" />
-                </span>
-              </summary>
-              <p className="max-w-2xl pr-14 pb-7 type-body text-pretty text-muted-foreground">{item.answer}</p>
-            </details>
-          ))}
-        </div>
+        <FaqAccordion
+          items={items}
+          name="service-faq"
+          revealItems
+          className="lg:col-span-7 lg:col-start-6 xl:col-start-6"
+        />
       </div>
     </section>
   )

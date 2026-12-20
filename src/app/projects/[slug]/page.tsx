@@ -1,21 +1,40 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight, Download, MapPin } from "lucide-react";
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { PageShell } from "@/components/layout/page-shell";
-import { FaqList } from "@/components/shared/faq-list";
+import { RevealObserver } from "@/components/motion/reveal-observer";
+import { ContactSection } from "@/components/shared/contact-section";
 import { JsonLd } from "@/components/shared/json-ld";
 import { PageBanner } from "@/components/shared/page-banner";
-import { Badge } from "@/components/ui/badge";
-import { buttonVariants } from "@/components/ui/button";
-import { getContactCta, getProjectBySlug, getProjects, getProjectsPageContent, getSiteSettings } from "@/lib/content";
+import {
+  ExploreOtherProjects,
+  ProjectFaqSection,
+  ProjectHighlightsSection,
+  ProjectLocationSection,
+  ProjectOverviewSection,
+  ProjectShowcase,
+  ProjectSnapshotBar,
+} from "@/features/projects/project-detail-sections";
+import { ProjectGalleryGrid } from "@/features/projects/project-gallery-grid";
+import {
+  getContactCta,
+  getProjectBySlug,
+  getProjects,
+  getProjectsPageContent,
+  getSiteSettings,
+} from "@/lib/content";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { buildBreadcrumbJsonLd } from "@/lib/seo/structured-data";
-import { isSafeLinkHref } from "@/lib/validation/urls";
 import type { PageBannerContent, ProjectItem, ProjectLabels } from "@/types/content";
 
 type ProjectPageProps = { params: Promise<{ slug: string }> };
+
+function buildWhatsAppHref(phone: string, projectTitle: string): string | undefined {
+  const digits = phone.replace(/\D/g, "");
+  if (digits.length < 10) return undefined;
+  const text = encodeURIComponent(`Hi, I would like to enquire about ${projectTitle}.`);
+  return `https://wa.me/${digits}?text=${text}`;
+}
 
 export async function generateStaticParams() {
   return (await getProjects()).map((project) => ({ slug: project.slug }));
@@ -27,176 +46,148 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
   if (!project) return {};
   const seo = project.seo ?? {
     title: `${project.title} | ${settings.brandName}`,
-    description: project.overview ?? `Project information for ${project.title}.`,
+    description:
+      project.summary ??
+      project.overview?.paragraphs[0] ??
+      `Project information for ${project.title}.`,
   };
-  return buildPageMetadata({ seo, path: `/projects/${slug}`, siteName: settings.brandName, image: project.image });
+  return buildPageMetadata({
+    seo,
+    path: `/projects/${slug}`,
+    siteName: settings.brandName,
+    image: project.image,
+  });
 }
 
-function buildBanner(project: ProjectItem, labels: ProjectLabels, projectsLabel: string): PageBannerContent {
+function buildBanner(
+  project: ProjectItem,
+  labels: ProjectLabels,
+  projectsLabel: string
+): PageBannerContent {
   return {
     ariaLabel: `${project.title} page header`,
-    breadcrumbs: [{ label: "Home", href: "/" }, { label: projectsLabel, href: "/projects" }, { label: project.title }],
+    breadcrumbs: [
+      { label: "Home", href: "/" },
+      { label: projectsLabel, href: "/projects" },
+      { label: project.title },
+    ],
     heading: project.title,
     lead: project.location ?? labels.locationPending,
   };
 }
 
-function FeatureList({ heading, items }: { heading: string; items: string[] }) {
+function ProjectDetailFallback() {
   return (
-    <div>
-      <h2 className="type-h2 text-primary">{heading}</h2>
-      <ul className="mt-5 grid gap-3">
-        {items.map((item) => (
-          <li key={item} className="border-b border-border pb-3">
-            {item}
-          </li>
-        ))}
-      </ul>
+    <div aria-busy="true" aria-label="Loading project details" className="motion-safe:animate-pulse">
+      <div className="h-56 bg-secondary sm:h-64" />
+      <section className="py-section">
+        <div className="page-container grid items-center gap-10 lg:grid-cols-[0.44fr_0.56fr] lg:gap-16">
+          <div className="space-y-5">
+            <div className="h-6 w-24 rounded-badge bg-muted" />
+            <div className="h-4 w-40 rounded-badge bg-muted" />
+            <div className="h-24 rounded-card bg-muted" />
+            <div className="flex gap-3 pt-2">
+              <div className="h-11 w-36 rounded-card bg-muted" />
+              <div className="h-11 w-40 rounded-card bg-muted" />
+            </div>
+          </div>
+          <div className="aspect-[4/3] rounded-hero bg-muted" />
+        </div>
+      </section>
+      <div className="h-24 bg-primary" />
     </div>
   );
 }
 
 export default async function ProjectDetailPage({ params }: ProjectPageProps) {
+  const settings = await getSiteSettings();
+
+  return (
+    <PageShell settings={settings} withRevealObserver={false}>
+      <Suspense fallback={<ProjectDetailFallback />}>
+        <ProjectDetail params={params} settings={settings} />
+      </Suspense>
+    </PageShell>
+  );
+}
+
+/* Streams inside Suspense; owns its CTA and RevealObserver so copy and reveals match this project. */
+async function ProjectDetail({
+  params,
+  settings,
+}: ProjectPageProps & { settings: Awaited<ReturnType<typeof getSiteSettings>> }) {
   const { slug } = await params;
-  const [settings, page, project] = await Promise.all([
-    getSiteSettings(),
+  const [page, project, allProjects] = await Promise.all([
     getProjectsPageContent(),
     getProjectBySlug(slug),
+    getProjects(),
   ]);
   if (!project) notFound();
 
   const labels = page.labels;
+  const projectsCrumb = page.banner.breadcrumbs.at(-1)?.label ?? page.banner.heading;
+  const banner = buildBanner(project, labels, projectsCrumb);
+
+  const whatsappHref = settings.contactVerified
+    ? buildWhatsAppHref(settings.phone, project.title)
+    : undefined;
+
   const contact = await getContactCta({
     eyebrow: "PROJECT ENQUIRY",
     heading: `Interested in ${project.title}?`,
     lead: `Request verified details or arrange a site visit for ${project.title} with our team.`,
-    primaryAction: { label: labels.enquire, href: `/contact?project=${project.slug}` },
+    primaryAction: whatsappHref
+      ? { label: labels.whatsappEnquire, href: whatsappHref }
+      : { label: labels.enquire, href: `/contact?project=${project.slug}` },
   });
-  const projectsCrumb = page.banner.breadcrumbs.at(-1)?.label ?? page.banner.heading;
-  const banner = buildBanner(project, labels, projectsCrumb);
-  const specifications = [
-    project.totalLandArea ? [labels.totalLandArea, project.totalLandArea] : null,
-    project.totalPlots ? [labels.totalPlots, project.totalPlots] : null,
-    project.plotDimensions?.length ? [labels.plotDimensions, project.plotDimensions.join(", ")] : null,
-  ].filter((spec): spec is [string, string] => spec !== null);
-  const brochureUrl = isSafeLinkHref(project.brochureUrl) ? project.brochureUrl : undefined;
+
+  const otherProjects = allProjects
+    .filter((item) => item.slug !== project.slug)
+    .slice(0, 3);
 
   return (
     <>
       <JsonLd data={buildBreadcrumbJsonLd(settings.siteUrl, banner.breadcrumbs, `/projects/${slug}`)} />
-      <PageShell settings={settings} contact={contact}>
-        <PageBanner content={banner} />
-        <section className="py-section">
-          <div className="page-container grid items-center gap-10 lg:grid-cols-[0.4fr_0.6fr] lg:gap-16">
-            <div data-reveal="left">
-              <div className="flex flex-wrap gap-2">
-                <Badge variant="status">{labels.projectBadge}</Badge>
-                {project.status ? (
-                  <Badge variant="electric" className="capitalize">
-                    {project.status}
-                  </Badge>
-                ) : null}
-              </div>
-              <h2 className="mt-5 type-h1 text-primary">{project.title}</h2>
-              <p className="mt-3 inline-flex items-center gap-2 type-meta text-muted-foreground">
-                <MapPin aria-hidden className="size-4" />
-                {project.location ?? labels.locationPending}
-              </p>
-              {project.overview ? <p className="mt-5 type-lead text-muted-foreground">{project.overview}</p> : null}
-              <div className="mt-7 flex flex-wrap gap-3">
-                <Link href={`/contact?project=${project.slug}`} className={buttonVariants({ variant: "default", size: "lg" })}>
-                  {labels.enquire}
-                  <ArrowRight aria-hidden data-icon="inline-end" />
-                </Link>
-                <Link href={`/contact?project=${project.slug}&visit=true`} className={buttonVariants({ variant: "outline", size: "lg" })}>
-                  {labels.requestSiteVisit}
-                </Link>
-              </div>
-            </div>
-            <div data-image-reveal="" className="relative aspect-5/4 overflow-hidden rounded-hero">
-              <Image src={project.image.src} alt={project.image.alt} fill sizes="(min-width: 1024px) 58vw, 100vw" className="object-cover" priority />
-              {project.visualNote ? (
-                <Badge variant="outline" className="absolute right-4 bottom-4 border-primary-foreground/25 bg-foreground/75 text-primary-foreground">
-                  {project.visualNote}
-                </Badge>
-              ) : null}
-            </div>
-          </div>
-        </section>
+      <PageBanner content={banner} />
+      <ProjectShowcase project={project} labels={labels} />
+      <ProjectSnapshotBar project={project} labels={labels} />
 
-        {specifications.length ? (
-          <section className="bg-primary py-section-sm text-primary-foreground">
-            <div className="page-container grid gap-6 md:grid-cols-3">
-              {specifications.map(([label, value]) => (
-                <div key={label}>
-                  <p className="type-label text-secondary">{label}</p>
-                  <p className="mt-2 type-h3 text-primary-foreground">{value}</p>
-                </div>
-              ))}
-            </div>
-          </section>
-        ) : null}
+      {project.overview ? (
+        <ProjectOverviewSection overview={project.overview} labels={labels} />
+      ) : null}
 
-        {project.amenities?.length || project.infrastructure?.length ? (
-          <section className="py-section">
-            <div className="page-container grid gap-8 md:grid-cols-2">
-              {project.amenities?.length ? <FeatureList heading={labels.amenitiesHeading} items={project.amenities} /> : null}
-              {project.infrastructure?.length ? <FeatureList heading={labels.infrastructureHeading} items={project.infrastructure} /> : null}
-            </div>
-          </section>
-        ) : null}
+      {project.highlights?.length ? (
+        <ProjectHighlightsSection highlights={project.highlights} labels={labels} />
+      ) : null}
 
-        {project.layoutPlan || project.approvalInformation || project.progress ? (
-          <section className="bg-secondary py-section">
-            <div className="page-container grid gap-8 lg:grid-cols-2">
-              {project.layoutPlan ? (
-                <div className="relative aspect-4/3 overflow-hidden rounded-card">
-                  <Image src={project.layoutPlan.src} alt={project.layoutPlan.alt} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
-                </div>
-              ) : null}
-              <div>
-                {project.approvalInformation ? (
-                  <>
-                    <p className="type-label text-electric">{labels.approvalEyebrow}</p>
-                    <p className="mt-3 text-muted-foreground">{project.approvalInformation}</p>
-                  </>
-                ) : null}
-                {project.progress ? (
-                  <>
-                    <h2 className="mt-8 type-h3 text-primary">{labels.progressHeading}</h2>
-                    <p className="mt-3 text-muted-foreground">{project.progress}</p>
-                  </>
-                ) : null}
-                {brochureUrl ? (
-                  <a href={brochureUrl} className={buttonVariants({ variant: "outline", className: "mt-7" })}>
-                    {labels.downloadBrochure}
-                    <Download aria-hidden data-icon="inline-end" />
-                  </a>
-                ) : null}
-              </div>
-            </div>
-          </section>
-        ) : null}
+      {project.gallery?.length ? (
+        <ProjectGalleryGrid
+          items={project.gallery}
+          heading={labels.galleryHeading}
+          labels={labels}
+        />
+      ) : null}
 
-        {project.gallery?.length ? (
-          <section className="py-section">
-            <div className="page-container">
-              <h2 className="type-h2 text-primary">{labels.galleryHeading}</h2>
-              <div className="mt-7 grid gap-5 md:grid-cols-2">
-                {project.gallery.map((image) => (
-                  <div key={image.src} className="relative aspect-4/3 overflow-hidden rounded-card">
-                    <Image src={image.src} alt={image.alt} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
-                  </div>
-                ))}
-              </div>
-            </div>
-          </section>
-        ) : null}
+      {project.locationDetails ? (
+        <ProjectLocationSection
+          locationDetails={project.locationDetails}
+          projectTitle={project.title}
+          labels={labels}
+        />
+      ) : null}
 
-        {project.faq?.length ? (
-          <FaqList items={project.faq} eyebrow={labels.faqEyebrow} heading={`${project.title} ${labels.faqHeadingSuffix}`} />
-        ) : null}
-      </PageShell>
+      {project.faqs?.length ? (
+        <ProjectFaqSection
+          faqs={project.faqs}
+          projectSlug={project.slug}
+          projectTitle={project.title}
+          labels={labels}
+        />
+      ) : null}
+
+      <ContactSection content={contact} settings={settings} />
+      <ExploreOtherProjects projects={otherProjects} labels={labels} />
+      <RevealObserver />
     </>
   );
 }

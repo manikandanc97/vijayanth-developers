@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 import { PageShell } from "@/components/layout/page-shell";
 import { JsonLd } from "@/components/shared/json-ld";
 import { PageBanner } from "@/components/shared/page-banner";
-import { PageIntro } from "@/components/shared/page-intro";
 import { BlogExplorer } from "@/features/blogs/blog-explorer";
-import { getBlogsPageContent, getContactCta, getPublishedBlogArticles, getSiteSettings } from "@/lib/content";
+import { getBlogsPageContent, getPublishedBlogArticles, getSiteSettings } from "@/lib/content";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { buildBreadcrumbJsonLd } from "@/lib/seo/structured-data";
 
@@ -21,18 +20,12 @@ export default async function BlogsPage() {
     getBlogsPageContent(),
     getPublishedBlogArticles(),
   ]);
-  const contact = await getContactCta(content.contactCta);
 
   return (
     <>
       <JsonLd data={buildBreadcrumbJsonLd(settings.siteUrl, content.banner.breadcrumbs, PATH)} />
-      <PageShell settings={settings} contact={contact}>
+      <PageShell settings={settings}>
         <PageBanner content={content.banner} />
-        <section className="py-section">
-          <div className="page-container">
-            <PageIntro className="max-w-3xl" eyebrow={content.eyebrow} heading={content.heading} lead={content.lead} />
-          </div>
-        </section>
         <BlogExplorer articles={articles} content={content} />
       </PageShell>
     </>

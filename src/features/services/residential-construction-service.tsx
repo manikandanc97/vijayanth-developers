@@ -80,13 +80,21 @@ export function ResidentialConstructionService({ content, labels }: ServiceTempl
             </div>
           </div>
           <div className="relative lg:col-span-6 lg:col-start-7">
-            <div aria-hidden data-reveal="line-y" className="absolute top-2 bottom-2 left-[1.4375rem] w-px bg-border-strong" />
             <ol className="relative flex flex-col gap-10 lg:gap-12">
               {content.approach.map((step, index) => (
-                <li key={step.id} data-reveal="right" style={revealIndex(index + 1)} className="grid grid-cols-[auto_1fr] gap-6">
-                  <span className="relative inline-flex size-12 items-center justify-center rounded-full border border-border-strong bg-secondary type-meta text-electric">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
+                <li key={step.id} data-reveal="right" style={revealIndex(index + 1)} className="relative grid grid-cols-[auto_1fr] gap-6">
+                  <div className="relative flex flex-col items-center">
+                    <span className="relative z-10 inline-flex size-12 shrink-0 items-center justify-center rounded-full border border-border-strong bg-secondary type-meta text-electric">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    {index < content.approach.length - 1 ? (
+                      <span
+                        aria-hidden
+                        data-reveal="line-y"
+                        className="absolute top-12 -bottom-10 w-px bg-border-strong lg:-bottom-12"
+                      />
+                    ) : null}
+                  </div>
                   <div className="pt-2">
                     <h3 className="type-h4 text-balance text-primary">{step.title}</h3>
                     <p className="mt-2 max-w-md type-body text-pretty text-muted-foreground">{step.description}</p>
@@ -98,39 +106,7 @@ export function ResidentialConstructionService({ content, labels }: ServiceTempl
         </div>
       </section>
 
-      {/* Register interest — centered editorial invitation */}
-      {content.interestHeading ? (
-        <section aria-labelledby="service-interest-heading" className="bg-background py-section">
-          <div className="page-container">
-            <div
-              data-reveal="subtle"
-              className="mx-auto max-w-3xl border-y border-border-strong/50 py-12 text-center sm:py-14 lg:py-16"
-            >
-              <div className="inline-flex flex-wrap items-center justify-center gap-3">
-                <StatusBadge status={content.status} />
-                <span aria-hidden className="text-border-strong">·</span>
-                <p className="type-label text-electric">{labels.interestEyebrow}</p>
-              </div>
-              <h2
-                id="service-interest-heading"
-                className="mx-auto mt-6 max-w-2xl type-h1 text-balance text-primary"
-              >
-                {content.interestHeading}
-              </h2>
-              <p className="mx-auto mt-5 max-w-xl type-lead text-pretty text-muted-foreground">
-                {content.interestLead}
-              </p>
-              <ServiceActions
-                primary={content.primaryAction}
-                enquire={labels.enquireAction}
-                className="mt-8 justify-center"
-              />
-            </div>
-          </div>
-        </section>
-      ) : null}
-
-      <ServiceFaq items={content.faqs} labels={labels} tone="secondary" />
+      <ServiceFaq items={content.faqs} labels={labels} tone="background" />
     </>
   )
 }

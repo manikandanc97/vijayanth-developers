@@ -225,36 +225,29 @@ export function SiteHeader({ settings }: { settings: SiteSettings }) {
                   aria-label={settings.headerCallLabel}
                   className={buttonVariants({
                     variant: "outline",
-                    size: "default",
+                    size: "icon-lg",
                     className: cn(
-                      "px-4 lg:px-5",
                       isTransparent &&
                         "border-white/75 text-white hover:border-white hover:bg-white/10 hover:text-white"
                     ),
                   })}
                 >
-                  <Phone aria-hidden data-icon="inline-start" />
-                  <span className="hidden lg:inline">
-                    {settings.headerCallLabel}
-                  </span>
+                  <Phone aria-hidden />
                 </a>
               ) : (
                 <Button
                   type="button"
                   variant="outline"
-                  size="default"
+                  size="icon-lg"
                   disabled
                   aria-label={settings.headerCallLabel}
                   title="Available once the phone number is verified"
                   className={cn(
-                    "px-4 disabled:opacity-100 lg:px-5",
+                    "disabled:opacity-100",
                     isTransparent && "border-white/75 text-white"
                   )}
                 >
-                  <Phone aria-hidden data-icon="inline-start" />
-                  <span className="hidden lg:inline">
-                    {settings.headerCallLabel}
-                  </span>
+                  <Phone aria-hidden />
                 </Button>
               )}
 
