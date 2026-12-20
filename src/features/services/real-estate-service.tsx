@@ -129,10 +129,10 @@ export function RealEstateService({ content, projects, labels }: ServiceTemplate
                 key={location.id}
                 data-reveal="right"
                 style={revealIndex(index)}
-                className="group/location border-b border-border transition-colors duration-(--duration-interaction) hover:bg-secondary/45"
+                className="border-b border-border"
               >
                 <div className="grid grid-cols-[auto_1fr] items-start gap-5 px-1 py-7 sm:gap-7 sm:px-4 lg:py-9">
-                  <span className="inline-flex size-12 items-center justify-center rounded-full border border-border text-electric transition-colors duration-(--duration-interaction) group-hover/location:border-electric">
+                  <span className="inline-flex size-12 items-center justify-center rounded-full border border-border text-electric">
                     <MapPin aria-hidden className="size-5" strokeWidth={1.6} />
                   </span>
                   <div>
