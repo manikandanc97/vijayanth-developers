@@ -20,7 +20,7 @@ export function PageBannerSkeleton() {
 }
 
 /** Reusable Forest Green closing CTA band skeleton matching `ContactSection`. */
-export function ContactCtaSkeleton() {
+function ContactCtaSkeleton() {
   return (
     <section aria-hidden="true" className="bg-primary py-section">
       <div className="page-container flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">

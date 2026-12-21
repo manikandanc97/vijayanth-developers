@@ -45,7 +45,7 @@ export function AdminTopBarSkeleton() {
 }
 
 /** Page intro skeleton matching `AdminPageIntro`. */
-export function AdminPageIntroSkeleton({ withAction = false }: { withAction?: boolean }) {
+function AdminPageIntroSkeleton({ withAction = false }: { withAction?: boolean }) {
   return (
     <div aria-hidden="true" className="mb-8 flex flex-wrap items-end justify-between gap-4">
       <div className="space-y-2.5">

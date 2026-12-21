@@ -6,7 +6,7 @@ import "server-only";
  * variables may ever reach the browser.
  */
 
-export interface SupabaseServerConfig {
+interface SupabaseServerConfig {
   url: string;
   anonKey: string;
   serviceRoleKey: string | null;

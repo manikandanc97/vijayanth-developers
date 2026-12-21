@@ -1,12 +1,13 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { AlertCircle, Eye, EyeOff, KeyRound, Loader2, ShieldCheck, X } from "lucide-react";
+import { AlertCircle, Eye, EyeOff, KeyRound, ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { AdminStickyActionBar } from "@/components/admin/admin-sticky-action-bar";
 import { ConfirmDialog } from "@/components/admin/confirm-dialog";
 import { ViewDivider, ViewField, ViewGrid } from "@/components/admin/section-view";
 import type { ActionResult, AdminCredentialsInfo } from "@/types/admin";
@@ -101,6 +102,12 @@ export function AccountSecuritySection({
   const [error, setError] = useState<string | null>(null);
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [pending, startTransition] = useTransition();
+
+  const dirty =
+    currentPassword.length > 0 ||
+    username.trim() !== info.username ||
+    newPassword.length > 0 ||
+    confirmPassword.length > 0;
 
   const handleOpenEdit = () => {
     setError(null);
@@ -226,7 +233,7 @@ export function AccountSecuritySection({
   }
 
   return (
-    <div className="grid gap-6">
+    <div className="grid gap-6 pb-24">
       <div className="grid gap-5">
         <PasswordInput
           id="admin-current-password"
@@ -285,33 +292,17 @@ export function AccountSecuritySection({
         </Alert>
       )}
 
-      <div className="flex flex-wrap items-center justify-end gap-2.5 border-t border-primary/10 pt-5">
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          onClick={handleCancel}
-          disabled={pending}
-          className="inline-flex items-center justify-center gap-2"
-        >
-          <X aria-hidden className="h-4 w-4 shrink-0" />
-          Cancel
-        </Button>
-        <Button
-          type="button"
-          size="sm"
-          onClick={validateAndConfirm}
-          disabled={pending}
-          className="inline-flex items-center justify-center gap-2"
-        >
-          {pending ? (
-            <Loader2 aria-hidden className="h-4 w-4 shrink-0 animate-spin" />
-          ) : (
-            <ShieldCheck aria-hidden className="h-4 w-4 shrink-0" />
-          )}
-          {pending ? "Updating…" : "Save Credentials"}
-        </Button>
-      </div>
+      <AdminStickyActionBar
+        label="Account & Security"
+        dirty={dirty}
+        pending={pending}
+        status={error ? { tone: "error", text: error } : null}
+        saveLabel="Save Credentials"
+        saveIcon={<ShieldCheck aria-hidden className="h-4 w-4 shrink-0" />}
+        cancelLabel="Cancel"
+        onSave={validateAndConfirm}
+        onCancel={handleCancel}
+      />
 
       <ConfirmDialog
         open={confirmOpen}

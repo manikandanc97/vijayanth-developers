@@ -20,7 +20,7 @@ import { cn, moveItem } from "@/lib/utils";
 import type { BlogArticleInput } from "@/types/admin";
 import type { BlogArticleSection, BlogChecklistItem } from "@/types/content";
 
-export const BLOG_STATUS_OPTIONS = [
+const BLOG_STATUS_OPTIONS = [
   { value: "draft", label: "Draft (hidden)" },
   { value: "published", label: "Published" },
 ] as const;
@@ -31,7 +31,7 @@ export type PendingBlogDelete =
   | { kind: "article" }
   | null;
 
-export function slugifyHeading(value: string): string {
+function slugifyHeading(value: string): string {
   return value
     .toLowerCase()
     .normalize("NFKD")

@@ -1,16 +1,19 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { CheckCircle2, Loader2, Save, TriangleAlert, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-export interface AdminStickyActionBarProps {
+interface AdminStickyActionBarProps {
   /** Optional active section or article label displayed beside the status indicator. */
   label?: string;
   dirty: boolean;
   pending: boolean;
   status?: { tone: "success" | "error"; text: string } | null;
   saveLabel?: string;
+  /** Optional custom icon for the primary Save button. Defaults to Save. */
+  saveIcon?: ReactNode;
   cancelLabel?: string;
   /** When false, disables the primary Save button unless dirty (defaults to `pending || !dirty`). */
   allowSaveWhenClean?: boolean;
@@ -31,6 +34,7 @@ export function AdminStickyActionBar({
   pending,
   status,
   saveLabel = "Save Changes",
+  saveIcon,
   cancelLabel = "Cancel",
   allowSaveWhenClean = false,
   onSave,
@@ -104,7 +108,7 @@ export function AdminStickyActionBar({
             {pending ? (
               <Loader2 aria-hidden className="h-4 w-4 shrink-0 animate-spin" />
             ) : (
-              <Save aria-hidden className="h-4 w-4 shrink-0" />
+              saveIcon ?? <Save aria-hidden className="h-4 w-4 shrink-0" />
             )}
             <span>{pending ? "Saving…" : saveLabel}</span>
           </Button>

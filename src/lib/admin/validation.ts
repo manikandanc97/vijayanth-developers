@@ -188,7 +188,7 @@ export function seo(value: unknown, path: string): SeoMetadata {
   };
 }
 
-export const SERVICE_FEATURE_ICONS = [
+const SERVICE_FEATURE_ICONS = [
   "location",
   "connectivity",
   "information",

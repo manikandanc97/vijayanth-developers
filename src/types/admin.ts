@@ -272,10 +272,3 @@ export interface AdminCredentialsInfo {
   updatedAt: string | null;
   source: "supabase" | "env";
 }
-
-export interface UpdateAdminCredentialsInput {
-  currentPassword: string;
-  username: string;
-  newPassword: string;
-  confirmPassword: string;
-}

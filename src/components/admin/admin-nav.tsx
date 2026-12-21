@@ -25,7 +25,7 @@ import { cn } from "@/lib/utils";
 import { LogoutButton } from "@/components/admin/logout-button";
 import { useUnsavedChangesGuard } from "@/components/admin/unsaved-changes-context";
 
-export const ADMIN_SECTIONS = [
+const ADMIN_SECTIONS = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
   { href: "/admin/home", label: "Home Page", icon: Home },
   { href: "/admin/about", label: "About Page", icon: Info },

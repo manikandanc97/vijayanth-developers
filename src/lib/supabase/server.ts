@@ -31,7 +31,7 @@ const ALL_SYNC_SCOPES: readonly SyncTableScope[] = [
   "blogs",
 ];
 
-export interface WriteSiteContentOptions {
+interface WriteSiteContentOptions {
   /**
    * Normalized table scopes to synchronize after updating `cms_documents`.
    * - Omit (`undefined`) to sync all normalized tables (e.g. full seed).
@@ -145,7 +145,7 @@ async function deleteStaleTableRows(
  * preserving FK order (`blog_categories` before `blog_articles` on upsert; `blog_articles`
  * before `blog_categories` on delete).
  */
-export async function syncNormalizedTablesToSupabase(
+async function syncNormalizedTablesToSupabase(
   content: SiteContent,
   tables: readonly SyncTableScope[] = ALL_SYNC_SCOPES
 ): Promise<void> {
@@ -417,7 +417,7 @@ export async function writeSiteContentToSupabase(
 
 // ---- Server-only Admin Credentials (RLS locked, service-role only) ----------
 
-export interface AdminCredentialsRow {
+interface AdminCredentialsRow {
   id: string;
   username: string;
   password_hash: string;

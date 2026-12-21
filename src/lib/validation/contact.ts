@@ -1,4 +1,4 @@
-export interface ContactEnquiryPayload {
+interface ContactEnquiryPayload {
   fullName: string;
   phone: string;
   email: string;

@@ -265,7 +265,7 @@ export function SelectField<T extends string>({
 // ---- Lists ------------------------------------------------------------------
 
 /** Ordered list editor with add, remove and move up/down controls. */
-export function RepeatableList<T>({
+function RepeatableList<T>({
   label,
   items,
   onChange,
