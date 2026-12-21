@@ -129,9 +129,13 @@ export function ProjectEditor({
         href={`/projects/${value.slug}`}
         target="_blank"
         rel="noopener noreferrer"
-        className={buttonVariants({ variant: "outline", size: "sm" })}
+        className={buttonVariants({
+          variant: "outline",
+          size: "sm",
+          className: "inline-flex items-center justify-center gap-2",
+        })}
       >
-        View live project <ExternalLink aria-hidden className="size-3.5" />
+        View live project <ExternalLink aria-hidden className="h-4 w-4 shrink-0" />
       </a>
     </div>
   ) : null;

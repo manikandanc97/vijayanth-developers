@@ -731,6 +731,31 @@ export type BlogContentBlock =
   | { id: string; type: "quote"; text: string }
   | { id: string; type: "list"; items: string[] };
 
+export interface BlogChecklistItem {
+  title: string;
+  description: string;
+}
+
+export interface BlogArticleSection {
+  id: string;
+  heading: string;
+  body: string;
+  checklistItems?: BlogChecklistItem[];
+}
+
+export interface BlogKeyTakeaway {
+  label: string;
+  heading?: string;
+  text: string;
+}
+
+export interface BlogSidebarCta {
+  heading: string;
+  description: string;
+  buttonLabel: string;
+  buttonHref: string;
+}
+
 export interface BlogArticle {
   id: string;
   slug: string;
@@ -740,6 +765,12 @@ export interface BlogArticle {
   publicationDate: string;
   readingTimeMinutes: number;
   image: ImageAsset;
+  authorName?: string;
+  authorRole?: string;
+  introParagraph?: string;
+  sections?: BlogArticleSection[];
+  keyTakeaway?: BlogKeyTakeaway;
+  sidebarCta?: BlogSidebarCta;
   body: BlogContentBlock[];
   relatedSlugs: string[];
   status: PublicationStatus;

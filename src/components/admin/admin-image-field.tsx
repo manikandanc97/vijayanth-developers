@@ -2,7 +2,7 @@
 
 import { useId, useRef, useState } from "react";
 import Image from "next/image";
-import { ImageOff, LoaderCircle, Upload } from "lucide-react";
+import { ImageOff, Loader2, Upload } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -157,9 +157,13 @@ export function AdminImageField({
           size="xs"
           disabled={uploading}
           onClick={() => inputRef.current?.click()}
-          className="w-full"
+          className="inline-flex w-full items-center justify-center gap-2"
         >
-          {uploading ? <LoaderCircle aria-hidden className="animate-spin" /> : <Upload aria-hidden />}
+          {uploading ? (
+            <Loader2 aria-hidden className="h-4 w-4 shrink-0 animate-spin" />
+          ) : (
+            <Upload aria-hidden className="h-4 w-4 shrink-0" />
+          )}
           {uploading ? "Uploading…" : "Upload New Image"}
         </Button>
         <p className="text-center text-xs text-muted-foreground">JPG, PNG, or WebP · Max 5 MB</p>

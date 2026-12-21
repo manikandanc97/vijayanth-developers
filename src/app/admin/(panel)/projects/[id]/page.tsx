@@ -57,8 +57,8 @@ export default async function AdminProjectEditPage({ params }: { params: Promise
 
   return (
     <div>
-      <Link href="/admin/projects" className="mb-4 inline-flex items-center gap-1 type-small text-muted-foreground hover:text-foreground">
-        <ArrowLeft aria-hidden className="size-4" /> All projects
+      <Link href="/admin/projects" className="mb-4 inline-flex items-center justify-center gap-2 type-small text-muted-foreground hover:text-foreground">
+        <ArrowLeft aria-hidden className="h-4 w-4 shrink-0" /> All projects
       </Link>
       <AdminPageIntro
         eyebrow={isNew ? "New project" : "Edit project"}

@@ -1,19 +1,20 @@
 "use client";
 
-import { useId, useState, type ReactNode } from "react";
+import { useEffect, useId, useState, type ReactNode } from "react";
 import {
   ArrowDown,
   ArrowUp,
   CheckCircle2,
-  LoaderCircle,
   Pencil,
   Plus,
   Trash2,
-  TriangleAlert,
 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { AdminStickyActionBar } from "@/components/admin/admin-sticky-action-bar";
+import { ConfirmDialog } from "@/components/admin/confirm-dialog";
 import { AdminImageField } from "@/components/admin/lazy-admin-image-field";
+import { useUnsavedChangesGuard } from "@/components/admin/unsaved-changes-context";
 import { cn } from "@/lib/utils";
 import type { ImageAsset } from "@/types/content";
 
@@ -42,6 +43,7 @@ export function SectionEditorShell({
   onClearStatus,
   saveLabel = "Save Changes",
   defaultEditing = false,
+  hideEditButton = false,
   headerExtra,
   view,
   children,
@@ -60,6 +62,8 @@ export function SectionEditorShell({
   saveLabel?: string;
   /** Set true only when creating a brand-new record (e.g. new Project or Blog article). */
   defaultEditing?: boolean;
+  /** Hide the shell's "Edit Section" button when a section manages its own View/Edit toggle. */
+  hideEditButton?: boolean;
   /** Optional content rendered above the two-pane grid (e.g. service switcher pills). */
   headerExtra?: ReactNode;
   /** Read-only view content rendered when not editing. */
@@ -67,20 +71,28 @@ export function SectionEditorShell({
   children: ReactNode;
 }) {
   const [editing, setEditing] = useState(defaultEditing);
+  const [pendingAction, setPendingAction] = useState<
+    { type: "cancel" } | { type: "switch"; id: string } | null
+  >(null);
+  const guard = useUnsavedChangesGuard();
   const activeSection = sections.find((section) => section.id === activeId) ?? sections[0];
-  const isEditing = view ? editing : true;
+  const isEditing = hideEditButton ? false : view ? editing : true;
+
+  useEffect(() => {
+    if (!guard) return;
+    guard.setDirtyState(isEditing && dirty, onCancel);
+    return () => {
+      guard.setDirtyState(false);
+    };
+  }, [guard, isEditing, dirty, onCancel]);
 
   const handleSelectSection = (id: string) => {
     if (id === activeSection.id) return;
     if (isEditing && dirty) {
-      const confirmed = window.confirm(
-        "You have unsaved changes in this section. Discard them and switch sections?"
-      );
-      if (!confirmed) return;
-      onCancel?.();
-    } else {
-      onClearStatus?.();
+      setPendingAction({ type: "switch", id });
+      return;
     }
+    onClearStatus?.();
     if (!defaultEditing) {
       setEditing(false);
     }
@@ -93,9 +105,25 @@ export function SectionEditorShell({
   };
 
   const handleCancel = () => {
+    if (dirty) {
+      setPendingAction({ type: "cancel" });
+      return;
+    }
     onCancel?.();
     if (!defaultEditing) {
       setEditing(false);
+    }
+  };
+
+  const handleConfirmDiscard = () => {
+    const action = pendingAction;
+    setPendingAction(null);
+    onCancel?.();
+    if (!defaultEditing) {
+      setEditing(false);
+    }
+    if (action?.type === "switch") {
+      onSelect(action.id);
     }
   };
 
@@ -113,7 +141,7 @@ export function SectionEditorShell({
       <div className="flex flex-1 flex-col">
         {headerExtra && <div className="mb-5">{headerExtra}</div>}
 
-        <div className="flex flex-1 flex-col gap-5 pb-8 lg:flex-row lg:items-start lg:gap-8">
+        <div className={cn("flex flex-1 flex-col gap-5 lg:flex-row lg:items-start lg:gap-8", isEditing ? "pb-24" : "pb-8")}>
           {/* Left pane: sticky section navigation */}
           <aside className="lg:sticky lg:top-24 lg:w-60 lg:shrink-0 lg:self-start">
             <nav aria-label="Page sections">
@@ -182,13 +210,14 @@ export function SectionEditorShell({
                   </span>
                 )}
 
-                {!isEditing && view && (
+                {!isEditing && view && !hideEditButton && (
                   <Button
                     type="button"
                     size="sm"
                     onClick={handleEnterEdit}
+                    className="inline-flex items-center justify-center gap-2"
                   >
-                    <Pencil aria-hidden className="size-3.5" />
+                    <Pencil aria-hidden className="h-4 w-4 shrink-0" />
                     Edit Section
                   </Button>
                 )}
@@ -202,64 +231,37 @@ export function SectionEditorShell({
               </div>
             </header>
 
-            <div className="grid gap-6">{isEditing ? children : view}</div>
+            <div className="grid min-w-0 gap-6">{isEditing ? children : view}</div>
           </div>
         </div>
 
-        {/* Flush sticky bottom action bar — visible only in Edit Mode */}
+        {/* Shared viewport-pinned bottom action bar — visible only in Edit Mode */}
         {isEditing && (
-          <div className="sticky bottom-0 z-20 -mx-4 mt-auto border-t border-[#1F4430]/10 bg-[#FAF6EE]/95 px-4 py-3.5 backdrop-blur md:-mx-8 md:px-8">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="min-w-0">
-                <p className="truncate text-sm font-medium text-[#16261C]">{activeSection.label}</p>
-                <p role="status" aria-live="polite" className="mt-0.5 flex min-h-5 items-center gap-1.5 type-small">
-                  {status?.tone === "success" && (
-                    <>
-                      <CheckCircle2 aria-hidden className="size-3.5 shrink-0 text-[#1F4430]" />
-                      <span className="text-[#1F4430]">{status.text}</span>
-                    </>
-                  )}
-                  {status?.tone === "error" && (
-                    <>
-                      <TriangleAlert aria-hidden className="size-3.5 shrink-0 text-destructive" />
-                      <span className="font-medium text-destructive">{status.text}</span>
-                    </>
-                  )}
-                  {!status && (
-                    <span className="inline-flex items-center gap-1.5 text-[#16261C]/60">
-                      {dirty && <span aria-hidden className="size-1.5 rounded-full bg-[#6A2BE0]" />}
-                      {dirty ? "You have unsaved changes." : "Editing section — make changes to save."}
-                    </span>
-                  )}
-                </p>
-              </div>
-              <div className="flex items-center gap-2">
-                {!defaultEditing && (
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    onClick={handleCancel}
-                    disabled={pending}
-                  >
-                    Cancel
-                  </Button>
-                )}
-                <Button
-                  type="button"
-                  onClick={handleSave}
-                  disabled={pending || (!dirty && !defaultEditing)}
-                  aria-busy={pending || undefined}
-                  size="sm"
-                >
-                  {pending && <LoaderCircle aria-hidden className="animate-spin" />}
-                  {pending ? "Saving…" : saveLabel}
-                </Button>
-              </div>
-            </div>
-          </div>
+          <AdminStickyActionBar
+            label={activeSection.label}
+            dirty={dirty}
+            pending={pending}
+            status={status}
+            saveLabel={saveLabel}
+            allowSaveWhenClean={defaultEditing}
+            onSave={handleSave}
+            onCancel={!defaultEditing ? handleCancel : undefined}
+          />
         )}
       </div>
+
+      <ConfirmDialog
+        open={pendingAction !== null}
+        onOpenChange={(open) => {
+          if (!open) setPendingAction(null);
+        }}
+        title="Discard unsaved changes?"
+        description="You have unsaved edits in this section. Discard them and continue?"
+        cancelLabel="Keep Editing"
+        confirmLabel="Discard"
+        variant="destructive"
+        onConfirm={handleConfirmDiscard}
+      />
     </>
   );
 }
@@ -303,6 +305,7 @@ export function TabbedRepeatableEditor<T>({
   emptyText?: string;
 }) {
   const [selectedIndex, setSelectedIndex] = useState(0);
+  const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
   const safeIndex = items.length === 0 ? 0 : Math.min(selectedIndex, items.length - 1);
   const activeItem = items[safeIndex];
 
@@ -367,9 +370,9 @@ export function TabbedRepeatableEditor<T>({
           <button
             type="button"
             onClick={addItem}
-            className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-full border border-dashed border-[#1F4430]/30 px-3.5 py-1.5 text-sm font-medium text-[#1F4430] whitespace-nowrap transition-colors hover:border-[#1F4430] hover:bg-[#EEE5D3]/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6A2BE0]"
+            className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full border border-dashed border-[#1F4430]/30 px-3.5 py-1.5 text-sm font-medium text-[#1F4430] whitespace-nowrap transition-colors hover:border-[#1F4430] hover:bg-[#EEE5D3]/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6A2BE0]"
           >
-            <Plus aria-hidden className="size-3.5" />
+            <Plus aria-hidden className="h-4 w-4 shrink-0" />
             {addLabel ?? `Add ${itemLabel}`}
           </button>
         )}
@@ -398,7 +401,7 @@ export function TabbedRepeatableEditor<T>({
                 disabled={safeIndex === 0}
                 onClick={() => moveItem(safeIndex, safeIndex - 1)}
               >
-                <ArrowUp aria-hidden />
+                <ArrowUp aria-hidden className="h-4 w-4 shrink-0" />
               </Button>
               <Button
                 type="button"
@@ -408,7 +411,7 @@ export function TabbedRepeatableEditor<T>({
                 disabled={safeIndex === items.length - 1}
                 onClick={() => moveItem(safeIndex, safeIndex + 1)}
               >
-                <ArrowDown aria-hidden />
+                <ArrowDown aria-hidden className="h-4 w-4 shrink-0" />
               </Button>
               <Button
                 type="button"
@@ -416,10 +419,10 @@ export function TabbedRepeatableEditor<T>({
                 size="icon-xs"
                 aria-label={`Delete ${activeTitle}`}
                 disabled={items.length <= minItems}
-                onClick={() => removeItem(safeIndex)}
+                onClick={() => setConfirmDeleteOpen(true)}
                 className="text-destructive hover:bg-destructive/10 hover:text-destructive"
               >
-                <Trash2 aria-hidden />
+                <Trash2 aria-hidden className="h-4 w-4 shrink-0" />
               </Button>
             </div>
           </div>
@@ -433,6 +436,20 @@ export function TabbedRepeatableEditor<T>({
           </div>
         </div>
       )}
+
+      <ConfirmDialog
+        open={confirmDeleteOpen}
+        onOpenChange={setConfirmDeleteOpen}
+        title={`Delete '${activeTitle}'?`}
+        description="This removes it from the live website once saved."
+        cancelLabel="Cancel"
+        confirmLabel="Delete"
+        variant="destructive"
+        onConfirm={() => {
+          setConfirmDeleteOpen(false);
+          removeItem(safeIndex);
+        }}
+      />
     </div>
   );
 }

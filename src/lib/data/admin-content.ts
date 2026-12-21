@@ -9,6 +9,7 @@ import {
   CmsValidationError,
   faqItem,
   featureItem,
+  href,
   image,
   imageSrc,
   int,
@@ -33,6 +34,7 @@ import type {
   DashboardCounts,
   GalleryItemInput,
   GalleryPageEditorInput,
+  HeaderFooterInput,
   HomePageEditorInput,
   ProjectInput,
   ServiceEditorItem,
@@ -43,8 +45,12 @@ import type {
   AboutValueIcon,
   AboutVisionMissionIcon,
   BlogArticle,
+  BlogArticleSection,
   BlogCategory,
+  BlogChecklistItem,
   BlogContentBlock,
+  BlogKeyTakeaway,
+  BlogSidebarCta,
   CareerJob,
   GalleryCategory,
   GalleryGridPlacement,
@@ -129,7 +135,7 @@ export async function getDashboardCounts(): Promise<DashboardCounts> {
 
 export async function saveSettings(raw: unknown): Promise<void> {
   const input = obj(raw, "Settings") as Partial<Record<keyof SettingsInput, unknown>>;
-  const footer = obj(input.footer, "Footer");
+  const footer = input.footer ? obj(input.footer, "Footer") : undefined;
   const socialLinks = list(input.socialLinks, "Social links", (item, path) => {
     const link = obj(item, path);
     const verified = bool(link.verified, `${path} verified`);
@@ -165,19 +171,21 @@ export async function saveSettings(raw: unknown): Promise<void> {
     businessHours: str(input.businessHours, "Business hours", { max: 160 }),
     whatsappNumber,
     whatsappMessage: optStr(input.whatsappMessage, "WhatsApp message", 300),
-    headerCallLabel: str(input.headerCallLabel, "Header call label", { max: 60 }),
+    ...(input.headerCallLabel !== undefined
+      ? { headerCallLabel: str(input.headerCallLabel, "Header call label", { max: 60 }) }
+      : {}),
     seo: seo(input.seo, "Default SEO"),
   };
 
   const headerAction = input.headerAction ? obj(input.headerAction, "Header button") : undefined;
   const logosInput = input.logos ? obj(input.logos, "Brand logos") : undefined;
-  const quickLinks = footer.quickLinks
+  const quickLinks = footer?.quickLinks
     ? list(footer.quickLinks, "Footer quick links", (item, path) => {
         const entry = obj(item, path);
         return action(entry, path);
       }, { max: 12 })
     : undefined;
-  const developmentLinks = footer.developmentLinks
+  const developmentLinks = footer?.developmentLinks
     ? list(footer.developmentLinks, "Footer development links", (item, path) => {
         const entry = obj(item, path);
         return action(entry, path);
@@ -201,16 +209,18 @@ export async function saveSettings(raw: unknown): Promise<void> {
       const existing = settings.socialLinks.find((item) => item.platform === link.platform);
       return { ...existing, ...link };
     });
-    settings.footer = {
-      ...settings.footer,
-      description: str(footer.description, "Footer description", { max: 500 }),
-      navigationHeading: str(footer.navigationHeading, "Footer links heading", { max: 80 }),
-      developmentsHeading: str(footer.developmentsHeading, "Footer developments heading", { max: 80 }),
-      contactHeading: str(footer.contactHeading, "Footer contact heading", { max: 80 }),
-      copyrightName: str(footer.copyrightName, "Copyright name", { max: 120 }),
-      ...(quickLinks ? { quickLinks } : {}),
-      ...(developmentLinks ? { developmentLinks } : {}),
-    };
+    if (footer) {
+      settings.footer = {
+        ...settings.footer,
+        description: str(footer.description, "Footer description", { max: 500 }),
+        navigationHeading: str(footer.navigationHeading, "Footer links heading", { max: 80 }),
+        developmentsHeading: str(footer.developmentsHeading, "Footer developments heading", { max: 80 }),
+        contactHeading: str(footer.contactHeading, "Footer contact heading", { max: 80 }),
+        copyrightName: str(footer.copyrightName, "Copyright name", { max: 120 }),
+        ...(quickLinks ? { quickLinks } : {}),
+        ...(developmentLinks ? { developmentLinks } : {}),
+      };
+    }
     if (contactPageInput) {
       const contact = draft.publicPages.contact;
       const banner = contactPageInput.banner ? obj(contactPageInput.banner, "Contact banner") : undefined;
@@ -229,6 +239,96 @@ export async function saveSettings(raw: unknown): Promise<void> {
       contact.formLead = str(contactPageInput.formLead, "Contact form lead", { max: 600 });
       contact.unavailableMessage = str(contactPageInput.unavailableMessage, "Unavailable message", { max: 400 });
     }
+  }, { syncTables: ["site_settings"] });
+}
+
+// ---- Header & Footer --------------------------------------------------------
+
+export async function saveHeaderFooter(raw: unknown): Promise<void> {
+  const input = obj(raw, "Header & Footer") as Partial<Record<keyof HeaderFooterInput, unknown>>;
+  const logosInput = obj(input.logos, "Brand logos");
+  const headerAction = obj(input.headerAction, "Header button");
+  const headerCallLabel = str(input.headerCallLabel, "Header call label", { max: 60 });
+  const footer = obj(input.footer, "Footer");
+
+  const navigation = list(
+    input.navigation,
+    "Navigation items",
+    (item, path) => {
+      const entry = obj(item, path);
+      const label = str(entry.label, `${path} label`, { max: 60 });
+      const rawHref = optStr(entry.href, `${path} URL`, 500);
+      const navChildren = Array.isArray(entry.children) && entry.children.length > 0
+        ? list(
+            entry.children,
+            `${path} dropdown links`,
+            (child, childPath) => {
+              const c = obj(child, childPath);
+              const parsedAction = action(c, childPath);
+              return {
+                label: parsedAction.label,
+                href: parsedAction.href,
+                ...(optStr(c.description, `${childPath} description`, 240)
+                  ? { description: optStr(c.description, `${childPath} description`, 240) }
+                  : {}),
+                ...(optStr(c.status, `${childPath} status`, 40)
+                  ? { status: optStr(c.status, `${childPath} status`, 40) }
+                  : {}),
+                ...(c.image ? { image: image(c.image, `${childPath} image`) } : {}),
+              };
+            },
+            { max: 12 }
+          )
+        : undefined;
+
+      if (rawHref) {
+        const validated = action({ label, href: rawHref }, path);
+        return {
+          label: validated.label,
+          href: validated.href,
+          ...(navChildren ? { children: navChildren } : {}),
+        };
+      }
+      return {
+        label,
+        ...(navChildren ? { children: navChildren } : {}),
+      };
+    },
+    { min: 1, max: 10 }
+  );
+
+  const quickLinks = list(
+    footer.quickLinks,
+    "Footer quick links",
+    (item, path) => action(obj(item, path), path),
+    { max: 12 }
+  );
+  const developmentLinks = list(
+    footer.developmentLinks,
+    "Footer development links",
+    (item, path) => action(obj(item, path), path),
+    { max: 12 }
+  );
+
+  await updateContent((draft) => {
+    const settings = draft.settings;
+    settings.logos = {
+      gold: logosInput.gold ? image(logosInput.gold, "Logo (gold)") : settings.logos.gold,
+      green: logosInput.green ? image(logosInput.green, "Logo (green)") : settings.logos.green,
+    };
+    settings.navigation = navigation;
+    settings.headerCallLabel = headerCallLabel;
+    settings.headerAction = action(headerAction, "Header button", settings.headerAction);
+    settings.footer = {
+      ...settings.footer,
+      description: str(footer.description, "Footer description", { max: 500 }),
+      navigationHeading: str(footer.navigationHeading, "Footer links heading", { max: 80 }),
+      developmentsHeading: str(footer.developmentsHeading, "Footer developments heading", { max: 80 }),
+      contactHeading: str(footer.contactHeading, "Footer contact heading", { max: 80 }),
+      copyrightName: str(footer.copyrightName, "Copyright name", { max: 120 }),
+      quickLinks,
+      developmentLinks,
+    };
   }, { syncTables: ["site_settings"] });
 }
 
@@ -846,29 +946,145 @@ function parseBlogBlock(value: unknown, path: string): BlogContentBlock {
   return { id, type, text: str(block.text, `${path} text`, { max: type === "heading" ? 200 : 4000 }) };
 }
 
+function parseBlogChecklistItem(value: unknown, path: string): BlogChecklistItem {
+  const item = obj(value, path);
+  return {
+    title: str(item.title, `${path} title`, { max: 140 }),
+    description: str(item.description, `${path} description`, { max: 500 }),
+  };
+}
+
+function parseBlogSection(value: unknown, path: string): BlogArticleSection {
+  const section = obj(value, path);
+  const heading = str(section.heading, `${path} heading`, { max: 200 });
+  const rawId = optStr(section.id, `${path} id`, 120);
+  const id = rawId ? toSlug(rawId) || "section" : toSlug(heading) || "section";
+  const body = str(section.body, `${path} body`, { max: 4000 });
+  const checklistItems = list(section.checklistItems, `${path} checklist items`, parseBlogChecklistItem, { max: 12 });
+  return {
+    id,
+    heading,
+    body,
+    ...(checklistItems.length > 0 ? { checklistItems } : {}),
+  };
+}
+
+function parseBlogKeyTakeaway(value: unknown): BlogKeyTakeaway | undefined {
+  if (value === undefined || value === null) return undefined;
+  const input = obj(value, "Key takeaway");
+  const label = optStr(input.label, "Key takeaway label", 80);
+  const heading = optStr(input.heading, "Key takeaway heading", 160);
+  const text = optStr(input.text, "Key takeaway text", 1500);
+  if (!label && !heading && !text) return undefined;
+  if (!text) throw new CmsValidationError("Key takeaway text: is required when a takeaway is added");
+  return {
+    label: label ?? "Key Takeaway",
+    ...(heading ? { heading } : {}),
+    text,
+  };
+}
+
+function parseBlogSidebarCta(value: unknown): BlogSidebarCta | undefined {
+  if (value === undefined || value === null) return undefined;
+  const input = obj(value, "Sidebar CTA");
+  const heading = optStr(input.heading, "Sidebar CTA heading", 140);
+  const description = optStr(input.description, "Sidebar CTA description", 400);
+  const buttonLabel = optStr(input.buttonLabel, "Sidebar CTA button label", 80);
+  const buttonHref = optStr(input.buttonHref, "Sidebar CTA button link", 500);
+  if (!heading && !description && !buttonLabel && !buttonHref) return undefined;
+  if (!heading) throw new CmsValidationError("Sidebar CTA heading: is required when overriding the sidebar card");
+  if (!buttonLabel) throw new CmsValidationError("Sidebar CTA button label: is required when overriding the sidebar card");
+  return {
+    heading,
+    description: description ?? "",
+    buttonLabel,
+    buttonHref: buttonHref ? href(buttonHref, "Sidebar CTA button link") : "/contact",
+  };
+}
+
+function estimateReadingTimeMinutes(parts: (string | undefined)[]): number {
+  const words = parts
+    .filter((part): part is string => Boolean(part))
+    .join(" ")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean).length;
+  return Math.max(1, Math.min(120, Math.round(words / 200)));
+}
+
 /** Creates (empty id) or updates an article. Returns the saved article's id. */
 export async function upsertBlogArticle(raw: unknown): Promise<string> {
   const input = obj(raw, "Article") as Partial<Record<keyof BlogArticleInput, unknown>>;
   const title = str(input.title, "Title", { max: 180 });
-  const publicationDate = str(input.publicationDate, "Publication date", { max: 10 });
+  const excerpt = str(input.excerpt, "Excerpt", { max: 400 });
+  const rawPubDate = optStr(input.publicationDate, "Publication date", 10);
+  const publicationDate = rawPubDate ?? new Date().toISOString().slice(0, 10);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(publicationDate) || Number.isNaN(Date.parse(publicationDate))) {
     throw new CmsValidationError("Publication date: use the date picker (YYYY-MM-DD)");
   }
+  const authorName = optStr(input.authorName, "Author name", 120) ?? "Vijayanth Editorial Team";
+  const authorRole = optStr(input.authorRole, "Author role", 120);
+  const introParagraph = optStr(input.introParagraph, "Lead intro paragraph", 2000);
+  const sections = list(input.sections, "Article sections", parseBlogSection, { max: 20 });
+  // Ensure unique anchor IDs for Table of Contents
+  const seenIds = new Set<string>();
+  const uniqueSections = sections.map((section, idx) => {
+    let candidate = section.id || `section-${idx + 1}`;
+    let counter = 2;
+    while (seenIds.has(candidate)) {
+      candidate = `${section.id || "section"}-${counter++}`;
+    }
+    seenIds.add(candidate);
+    return { ...section, id: candidate };
+  });
+  const keyTakeaway = parseBlogKeyTakeaway(input.keyTakeaway);
+  const sidebarCta = parseBlogSidebarCta(input.sidebarCta);
+  const body = list(input.body, "Body", parseBlogBlock, {
+    min: uniqueSections.length > 0 || introParagraph ? 0 : 1,
+    max: 120,
+  });
+
+  const readingTimeMinutes = estimateReadingTimeMinutes([
+    title,
+    excerpt,
+    introParagraph,
+    ...uniqueSections.flatMap((section) => [
+      section.heading,
+      section.body,
+      ...(section.checklistItems ?? []).flatMap((item) => [item.title, item.description]),
+    ]),
+    keyTakeaway?.heading,
+    keyTakeaway?.text,
+    ...body.flatMap((block) => (block.type === "list" ? block.items : [block.text])),
+  ]);
+
+  const rawSeo = input.seo && typeof input.seo === "object" && !Array.isArray(input.seo)
+    ? (input.seo as Record<string, unknown>)
+    : undefined;
+  const seoTitle = optStr(rawSeo?.title, "SEO title", 120) ?? title.slice(0, 120);
+  const seoDescription = optStr(rawSeo?.description, "SEO description", 320) ?? excerpt.slice(0, 320);
+
   const article: BlogArticle = {
     id: str(input.id, "Id", { required: false, max: 120 }),
     slug: input.slug ? slug(input.slug, "URL slug") : toSlug(title),
     title,
-    excerpt: str(input.excerpt, "Excerpt", { max: 400 }),
+    excerpt,
     category: oneOf(input.category, "Category", BLOG_CATEGORIES),
     publicationDate,
-    readingTimeMinutes: int(input.readingTimeMinutes, "Reading time", 1, 120),
+    readingTimeMinutes,
     image: image(input.image, "Cover"),
-    body: list(input.body, "Body", parseBlogBlock, { min: 1, max: 120 }),
+    authorName,
+    ...(authorRole ? { authorRole } : {}),
+    ...(introParagraph ? { introParagraph } : {}),
+    ...(uniqueSections.length > 0 ? { sections: uniqueSections } : {}),
+    ...(keyTakeaway ? { keyTakeaway } : {}),
+    ...(sidebarCta ? { sidebarCta } : {}),
+    body,
     relatedSlugs: list(input.relatedSlugs, "Related articles", (item, path) => slug(item, path), { max: 6 }),
     status: oneOf(input.status, "Status", PUBLICATION_STATUSES),
     featured: bool(input.featured, "Featured"),
     displayOrder: int(input.displayOrder, "Display order", 0, 10_000),
-    seo: seo(input.seo, "SEO"),
+    seo: { title: seoTitle, description: seoDescription },
   };
   if (!article.slug) throw new CmsValidationError("URL slug: is required");
   let savedId = article.id;

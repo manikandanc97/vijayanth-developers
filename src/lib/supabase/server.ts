@@ -293,6 +293,12 @@ export async function syncNormalizedTablesToSupabase(
       publication_date: article.publicationDate,
       reading_time_minutes: article.readingTimeMinutes,
       image: article.image,
+      author_name: article.authorName ?? null,
+      author_role: article.authorRole ?? null,
+      intro_paragraph: article.introParagraph ?? null,
+      sections: article.sections ?? [],
+      key_takeaway: article.keyTakeaway ?? null,
+      sidebar_cta: article.sidebarCta ?? null,
       body: article.body,
       related_slugs: article.relatedSlugs,
       status: article.status,
@@ -407,4 +413,85 @@ export async function writeSiteContentToSupabase(
   }
 
   return updatedAt;
+}
+
+// ---- Server-only Admin Credentials (RLS locked, service-role only) ----------
+
+export interface AdminCredentialsRow {
+  id: string;
+  username: string;
+  password_hash: string;
+  updated_at: string;
+}
+
+const ADMIN_CREDENTIALS_TABLE = "admin_credentials";
+const ADMIN_CREDENTIALS_ID = "default";
+
+/**
+ * Reads the hashed admin credentials record from Supabase using `SUPABASE_SERVICE_ROLE_KEY`.
+ * Returns `null` if Supabase/service role is not configured, the table is missing, or no row exists yet.
+ */
+export async function readAdminCredentialsFromSupabase(): Promise<AdminCredentialsRow | null> {
+  const config = getSupabaseConfig();
+  if (!config || !config.serviceRoleKey) return null;
+
+  const endpoint = `${config.url}/rest/v1/${ADMIN_CREDENTIALS_TABLE}?id=eq.${ADMIN_CREDENTIALS_ID}&select=id,username,password_hash,updated_at&limit=1`;
+  const response = await fetch(endpoint, {
+    method: "GET",
+    headers: buildHeaders(config.serviceRoleKey),
+    cache: "no-store",
+  });
+
+  if (!response.ok) {
+    // Table may not exist yet in Supabase — fall back gracefully to env vars during reads.
+    if (response.status === 404) return null;
+    const text = await response.text().catch(() => "");
+    if (text.includes("admin_credentials") && text.includes("does not exist")) return null;
+    if (text.includes("PGRST205")) return null;
+    throw new Error(`Supabase admin credentials read failed (${response.status}): ${text || "unknown error"}`);
+  }
+
+  const rows = (await response.json()) as AdminCredentialsRow[];
+  return rows[0] ?? null;
+}
+
+/**
+ * Inserts or updates the singleton hashed admin credentials row in Supabase.
+ * Requires `SUPABASE_SERVICE_ROLE_KEY` exclusively on the server.
+ */
+export async function upsertAdminCredentialsToSupabase(input: {
+  username: string;
+  passwordHash: string;
+}): Promise<{ username: string; updatedAt: string }> {
+  const config = getSupabaseConfig();
+  if (!config) {
+    throw new Error("Supabase is not configured. Configure Supabase to update admin credentials.");
+  }
+  if (!config.serviceRoleKey) {
+    throw new Error("SUPABASE_SERVICE_ROLE_KEY is required on the server to update admin credentials.");
+  }
+
+  const updatedAt = new Date().toISOString();
+  const endpoint = `${config.url}/rest/v1/${ADMIN_CREDENTIALS_TABLE}?on_conflict=id`;
+  const response = await fetch(endpoint, {
+    method: "POST",
+    headers: buildHeaders(config.serviceRoleKey, {
+      Prefer: "resolution=merge-duplicates,return=minimal",
+    }),
+    body: JSON.stringify({
+      id: ADMIN_CREDENTIALS_ID,
+      username: input.username,
+      password_hash: input.passwordHash,
+      updated_at: updatedAt,
+    }),
+    cache: "no-store",
+  });
+
+  if (!response.ok) {
+    throw new Error(
+      `Supabase admin credentials write failed (${response.status}): ${await response.text().catch(() => "unknown error")}`
+    );
+  }
+
+  return { username: input.username, updatedAt };
 }

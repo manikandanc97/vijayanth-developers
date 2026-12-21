@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { LoaderCircle, LockKeyhole } from "lucide-react";
+import { Loader2, LogIn } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -47,7 +47,14 @@ export function AdminLoginForm() {
     <form onSubmit={onSubmit} className="grid gap-5" noValidate>
       <div className="grid gap-2">
         <Label htmlFor="admin-username">Username</Label>
-        <Input id="admin-username" name="username" autoComplete="username" required aria-invalid={Boolean(error)} />
+        <Input
+          id="admin-username"
+          name="username"
+          placeholder="Enter your username"
+          autoComplete="username"
+          required
+          aria-invalid={Boolean(error)}
+        />
       </div>
       <div className="grid gap-2">
         <Label htmlFor="admin-password">Password</Label>
@@ -55,6 +62,7 @@ export function AdminLoginForm() {
           id="admin-password"
           name="password"
           type="password"
+          placeholder="Enter your password"
           autoComplete="current-password"
           required
           aria-invalid={Boolean(error)}
@@ -62,8 +70,16 @@ export function AdminLoginForm() {
         />
       </div>
       {error && <FieldError id="admin-login-error">{error}</FieldError>}
-      <Button type="submit" disabled={pending} className="w-full">
-        {pending ? <LoaderCircle aria-hidden className="animate-spin" /> : <LockKeyhole aria-hidden />}
+      <Button
+        type="submit"
+        disabled={pending}
+        className="inline-flex w-full items-center justify-center gap-2"
+      >
+        {pending ? (
+          <Loader2 aria-hidden className="h-4 w-4 shrink-0 animate-spin" />
+        ) : (
+          <LogIn aria-hidden className="h-4 w-4 shrink-0" />
+        )}
         {pending ? "Signing in…" : "Sign in"}
       </Button>
     </form>

@@ -1,7 +1,16 @@
 "use server";
 
 import { revalidatePath, updateTag } from "next/cache";
-import { requireAdmin } from "@/lib/admin/auth";
+import { cookies } from "next/headers";
+import { connection } from "next/server";
+import {
+  adminSessionCookieOptions,
+  isAdminAuthConfigured,
+  requireAdmin,
+  saveNewAdminCredentials,
+  verifyCurrentAdminPassword,
+} from "@/lib/admin/auth";
+import { ADMIN_SESSION_COOKIE, createSessionToken } from "@/lib/admin/session-token";
 import {
   deleteBlogArticle,
   deleteProject,
@@ -9,6 +18,7 @@ import {
   saveBlogsPage,
   saveCareers,
   saveGalleryPage,
+  saveHeaderFooter,
   saveHomePage,
   saveServices,
   saveSettings,
@@ -74,6 +84,14 @@ export async function saveSettingsAction(input: unknown) {
     () => saveSettings(input),
     "Settings saved and published to live site.",
     ["/", "/contact", "/admin", "/admin/settings"]
+  );
+}
+
+export async function saveHeaderFooterAction(input: unknown) {
+  return run(
+    () => saveHeaderFooter(input),
+    "Header & Footer saved and published to live site.",
+    ["/", "/contact", "/admin", "/admin/header-footer"]
   );
 }
 
@@ -155,4 +173,72 @@ export async function saveBlogsPageAction(input: unknown) {
     "Blogs page saved and published to live site.",
     ["/blogs", "/admin", "/admin/blogs"]
   );
+}
+
+export async function updateAdminCredentialsAction(raw: unknown): Promise<
+  ActionResult<{ username: string; updatedAt: string }>
+> {
+  await connection();
+  await requireAdmin();
+
+  if (!isAdminAuthConfigured()) {
+    return { ok: false, error: "Admin session signing is not configured on this server." };
+  }
+
+  const input = (typeof raw === "object" && raw !== null ? raw : {}) as Record<string, unknown>;
+  const currentPassword = typeof input.currentPassword === "string" ? input.currentPassword : "";
+  const username = typeof input.username === "string" ? input.username.trim() : "";
+  const newPassword = typeof input.newPassword === "string" ? input.newPassword : "";
+  const confirmPassword = typeof input.confirmPassword === "string" ? input.confirmPassword : "";
+
+  if (!currentPassword) {
+    return { ok: false, error: "Enter your current password to verify this change." };
+  }
+  if (username.length < 3 || username.length > 60) {
+    return { ok: false, error: "Admin username must be between 3 and 60 characters." };
+  }
+  if (/\s/.test(username)) {
+    return { ok: false, error: "Admin username cannot contain spaces." };
+  }
+  if (newPassword.length > 0 && newPassword.length < 8) {
+    return { ok: false, error: "New password must be at least 8 characters long." };
+  }
+  if (newPassword.length > 200) {
+    return { ok: false, error: "New password is too long." };
+  }
+  if (newPassword !== confirmPassword) {
+    return { ok: false, error: "New password and confirmation do not match." };
+  }
+
+  try {
+    const verification = await verifyCurrentAdminPassword(currentPassword);
+    if (!verification.ok) {
+      return { ok: false, error: "Current password is incorrect." };
+    }
+
+    const saved = await saveNewAdminCredentials({
+      username,
+      newPassword: newPassword.length > 0 ? newPassword : undefined,
+      existingPasswordHash: verification.storedHash,
+      currentPassword,
+    });
+
+    const token = await createSessionToken(saved.username);
+    (await cookies()).set(ADMIN_SESSION_COOKIE, token, adminSessionCookieOptions);
+
+    revalidatePath("/admin/settings");
+    return {
+      ok: true,
+      message: "Admin credentials updated successfully.",
+      updatedAt: saved.updatedAt,
+      data: saved,
+    };
+  } catch (error) {
+    console.error("[admin] credentials update failed", error);
+    const message =
+      error instanceof Error && error.message.trim().length > 0
+        ? error.message.trim()
+        : "Failed to update admin credentials.";
+    return { ok: false, error: message };
+  }
 }

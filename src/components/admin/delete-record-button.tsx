@@ -1,13 +1,14 @@
 "use client";
 
-import { useTransition } from "react";
+import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { LoaderCircle, Trash2 } from "lucide-react";
+import { Loader2, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { ConfirmDialog } from "@/components/admin/confirm-dialog";
 import type { ActionResult } from "@/types/admin";
 
-/** Confirms, then deletes a record through a Server Action. */
+/** Confirms via AlertDialog, then deletes a record through a Server Action. */
 export function DeleteRecordButton({
   id,
   name,
@@ -22,22 +23,25 @@ export function DeleteRecordButton({
   compact?: boolean;
 }) {
   const router = useRouter();
+  const [confirmOpen, setConfirmOpen] = useState(false);
   const [pending, startTransition] = useTransition();
 
-  function onClick() {
+  function handleConfirm() {
     if (pending) return;
-    if (!window.confirm(`Delete “${name}”? This removes it from the live website and cannot be undone.`)) return;
     startTransition(async () => {
       try {
         const result = await remove(id);
         if (!result.ok) {
+          setConfirmOpen(false);
           toast.error(result.error || `Failed to delete “${name}”.`);
           return;
         }
+        setConfirmOpen(false);
         toast.success(result.message || `“${name}” deleted.`);
         if (redirectTo) router.push(redirectTo);
         router.refresh();
       } catch (error) {
+        setConfirmOpen(false);
         const message =
           error instanceof Error && error.message.trim().length > 0
             ? error.message.trim()
@@ -48,17 +52,39 @@ export function DeleteRecordButton({
   }
 
   return (
-    <Button
-      type="button"
-      variant="ghost"
-      size={compact ? "icon-sm" : "sm"}
-      onClick={onClick}
-      disabled={pending}
-      aria-label={`Delete ${name}`}
-      className="text-destructive hover:bg-destructive/10 hover:text-destructive"
-    >
-      {pending ? <LoaderCircle aria-hidden className="animate-spin" /> : <Trash2 aria-hidden />}
-      {!compact && "Delete"}
-    </Button>
+    <>
+      <Button
+        type="button"
+        variant="ghost"
+        size={compact ? "icon-sm" : "sm"}
+        onClick={() => setConfirmOpen(true)}
+        disabled={pending}
+        aria-label={`Delete ${name}`}
+        className={
+          compact
+            ? "text-destructive hover:bg-destructive/10 hover:text-destructive"
+            : "inline-flex items-center justify-center gap-2 text-destructive hover:bg-destructive/10 hover:text-destructive"
+        }
+      >
+        {pending ? (
+          <Loader2 aria-hidden className="h-4 w-4 shrink-0 animate-spin" />
+        ) : (
+          <Trash2 aria-hidden className="h-4 w-4 shrink-0" />
+        )}
+        {!compact && "Delete"}
+      </Button>
+
+      <ConfirmDialog
+        open={confirmOpen}
+        onOpenChange={setConfirmOpen}
+        title={`Delete “${name}”?`}
+        description="This removes it from the live website and cannot be undone."
+        cancelLabel="Cancel"
+        confirmLabel="Delete"
+        variant="destructive"
+        pending={pending}
+        onConfirm={handleConfirm}
+      />
+    </>
   );
 }

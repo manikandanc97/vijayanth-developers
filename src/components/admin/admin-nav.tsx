@@ -15,6 +15,7 @@ import {
   LogOut,
   Menu,
   Newspaper,
+  PanelTop,
   Settings,
   Wrench,
   X,
@@ -22,6 +23,7 @@ import {
 import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { LogoutButton } from "@/components/admin/logout-button";
+import { useUnsavedChangesGuard } from "@/components/admin/unsaved-changes-context";
 
 export const ADMIN_SECTIONS = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
@@ -32,6 +34,7 @@ export const ADMIN_SECTIONS = [
   { href: "/admin/gallery", label: "Gallery", icon: Images },
   { href: "/admin/careers", label: "Careers", icon: BriefcaseBusiness },
   { href: "/admin/blogs", label: "Blogs", icon: Newspaper },
+  { href: "/admin/header-footer", label: "Header & Footer", icon: PanelTop },
   { href: "/admin/settings", label: "Settings & Contact", icon: Settings },
 ] as const;
 
@@ -44,6 +47,8 @@ function activeSection(pathname: string) {
 function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
   const active = activeSection(pathname);
+  const guard = useUnsavedChangesGuard();
+
   return (
     <ul className="grid gap-1">
       {ADMIN_SECTIONS.map(({ href, label, icon: Icon }) => {
@@ -52,7 +57,17 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
           <li key={href}>
             <Link
               href={href}
-              onClick={onNavigate}
+              onClick={(event) => {
+                if (isActive) {
+                  onNavigate?.();
+                  return;
+                }
+                if (guard && !guard.requestNavigation(href, onNavigate)) {
+                  event.preventDefault();
+                  return;
+                }
+                onNavigate?.();
+              }}
               aria-current={isActive ? "page" : undefined}
               className={cn(
                 "group flex items-center gap-3 rounded-button px-4 py-2.5 text-sm font-medium transition-colors duration-(--duration-fast) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--electric-300)",
@@ -91,12 +106,14 @@ function Brand() {
 /** Forest Green sidebar for large screens. */
 export function AdminSidebar() {
   return (
-    <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col gap-8 bg-primary px-4 py-6 lg:flex">
-        <Brand />
-        <nav aria-label="Admin sections" className="flex-1 overflow-y-auto">
-          <NavLinks />
-        </nav>
-        <p className="px-3 type-small text-(--sand-200)/60">Changes publish to the live site on save.</p>
+    <aside className="hidden h-dvh w-64 shrink-0 flex-col gap-6 bg-primary px-4 pt-6 pb-14 lg:fixed lg:inset-y-0 lg:left-0 lg:z-40 lg:flex">
+      <Brand />
+      <nav aria-label="Admin sections" className="min-h-0 flex-1 overflow-y-auto">
+        <NavLinks />
+      </nav>
+      <p className="border-t border-primary-foreground/10 px-3 pt-4 type-small text-(--sand-200)/65">
+        Changes publish to the live site on save.
+      </p>
     </aside>
   );
 }
@@ -147,7 +164,7 @@ export function AdminTopBar() {
   const pathname = usePathname();
   const section = activeSection(pathname);
   return (
-    <header className="sticky top-0 z-30 flex h-16 w-full items-center justify-between gap-4 border-b border-border bg-background/95 px-4 backdrop-blur md:px-8">
+    <header className="sticky top-0 z-30 flex h-16 w-full shrink-0 items-center justify-between gap-4 border-b border-border bg-background/95 px-4 backdrop-blur md:px-8">
       <div className="flex min-w-0 items-center gap-3">
         <AdminMobileNav />
         <span className="truncate font-heading text-xl font-semibold text-foreground md:text-2xl">
@@ -159,12 +176,16 @@ export function AdminTopBar() {
           href="/"
           target="_blank"
           rel="noopener noreferrer"
-          className={buttonVariants({ variant: "outline", size: "sm", className: "hidden sm:inline-flex" })}
+          className={buttonVariants({
+            variant: "outline",
+            size: "sm",
+            className: "hidden items-center justify-center gap-2 sm:inline-flex",
+          })}
         >
-          View Live Site <ExternalLink aria-hidden />
+          View Live Site <ExternalLink aria-hidden className="h-4 w-4 shrink-0" />
         </a>
         <LogoutButton>
-          <LogOut aria-hidden /> <span className="hidden sm:inline">Logout</span>
+          <LogOut aria-hidden className="h-4 w-4 shrink-0" /> <span className="hidden sm:inline">Logout</span>
         </LogoutButton>
       </div>
     </header>

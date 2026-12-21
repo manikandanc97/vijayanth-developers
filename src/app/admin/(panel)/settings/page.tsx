@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { saveSettingsAction } from "@/app/admin/actions";
-import { requireAdmin } from "@/lib/admin/auth";
+import { saveSettingsAction, updateAdminCredentialsAction } from "@/app/admin/actions";
+import { getActiveAdminCredentialsInfo, requireAdmin } from "@/lib/admin/auth";
 import { getEditableContent } from "@/lib/data/admin-content";
 import { AdminPageIntro } from "@/components/admin/admin-page-intro";
 import { SettingsEditor } from "@/features/admin/settings-editor";
@@ -13,7 +13,10 @@ export const metadata: Metadata = { title: "Settings & Contact" };
 
 export default async function AdminSettingsPage() {
   await requireAdmin();
-  const { settings, publicPages } = await getEditableContent();
+  const [{ settings, publicPages }, credentialsInfo] = await Promise.all([
+    getEditableContent(),
+    getActiveAdminCredentialsInfo(),
+  ]);
   const contact = publicPages.contact;
   const initial: SettingsInput = {
     brandName: settings.brandName,
@@ -61,9 +64,14 @@ export default async function AdminSettingsPage() {
       <AdminPageIntro
         eyebrow="Global"
         title="Settings & Contact"
-        description="Company info, contact channels, WhatsApp, social links, header/footer, and Contact page."
+        description="Company info, contact details, WhatsApp, social links, Contact page, and admin account security."
       />
-      <SettingsEditor initial={initial} save={saveSettingsAction} />
+      <SettingsEditor
+        initial={initial}
+        save={saveSettingsAction}
+        credentialsInfo={credentialsInfo}
+        updateCredentials={updateAdminCredentialsAction}
+      />
     </div>
   );
 }

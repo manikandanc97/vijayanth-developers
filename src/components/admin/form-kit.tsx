@@ -273,12 +273,13 @@ export function RepeatableList<T>({
           variant="outline"
           size="xs"
           disabled={items.length >= maxItems}
+          className="inline-flex items-center justify-center gap-2"
           onClick={() => {
             onChange([...items, createItem()]);
             toast.success(`${label} item added.`);
           }}
         >
-          <Plus aria-hidden /> {addLabel}
+          <Plus aria-hidden className="h-4 w-4 shrink-0" /> {addLabel}
         </Button>
       </div>
       {items.length === 0 && (
@@ -298,10 +299,10 @@ export function RepeatableList<T>({
                 </p>
                 <div className="flex shrink-0 items-center gap-1">
                   <Button type="button" variant="ghost" size="icon-xs" aria-label={`Move ${title} up`} disabled={index === 0} onClick={() => move(index, index - 1)}>
-                    <ArrowUp aria-hidden />
+                    <ArrowUp aria-hidden className="h-4 w-4 shrink-0" />
                   </Button>
                   <Button type="button" variant="ghost" size="icon-xs" aria-label={`Move ${title} down`} disabled={index === items.length - 1} onClick={() => move(index, index + 1)}>
-                    <ArrowDown aria-hidden />
+                    <ArrowDown aria-hidden className="h-4 w-4 shrink-0" />
                   </Button>
                   <Button
                     type="button"
@@ -315,7 +316,7 @@ export function RepeatableList<T>({
                       toast.success(`${title} removed.`);
                     }}
                   >
-                    <Trash2 aria-hidden />
+                    <Trash2 aria-hidden className="h-4 w-4 shrink-0" />
                   </Button>
                 </div>
               </div>

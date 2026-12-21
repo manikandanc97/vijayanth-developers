@@ -43,18 +43,9 @@ async function readFromDisk(): Promise<SiteContent> {
   }
 }
 
-let seedInFlight: Promise<SiteContent> | null = null;
-
 async function ensureSeededInSupabase(): Promise<SiteContent> {
-  if (!seedInFlight) {
-    seedInFlight = (async () => {
-      const initialContent = await readFromDisk();
-      return seedSiteContentToSupabaseIfMissing(initialContent);
-    })().finally(() => {
-      seedInFlight = null;
-    });
-  }
-  return seedInFlight;
+  const initialContent = await readFromDisk();
+  return seedSiteContentToSupabaseIfMissing(initialContent);
 }
 
 async function readFromSource(): Promise<SiteContent> {

@@ -31,11 +31,14 @@ export default async function AdminBlogEditPage({ params }: { params: Promise<{ 
     excerpt: "",
     category: categories[0]?.id ?? "real-estate",
     publicationDate: new Date().toISOString().slice(0, 10),
-    readingTimeMinutes: 5,
+    readingTimeMinutes: 3,
     image: { src: "", alt: "", width: 1200, height: 800 },
-    body: [{ id: "block-1", type: "paragraph", text: "" }],
+    authorName: "Vijayanth Editorial Team",
+    introParagraph: "",
+    sections: [],
+    body: [],
     relatedSlugs: [],
-    status: "draft",
+    status: "published",
     featured: false,
     displayOrder: content.blogArticles.reduce((max, item) => Math.max(max, item.displayOrder), 0) + 1,
     seo: { title: "", description: "" },
@@ -43,19 +46,30 @@ export default async function AdminBlogEditPage({ params }: { params: Promise<{ 
 
   return (
     <div>
-      <Link href="/admin/blogs" className="mb-4 inline-flex items-center gap-1 type-small text-muted-foreground hover:text-foreground">
-        <ArrowLeft aria-hidden className="size-4" /> All articles
+      <Link
+        href="/admin/blogs"
+        className="mb-4 inline-flex items-center justify-center gap-2 type-small text-muted-foreground hover:text-foreground"
+      >
+        <ArrowLeft aria-hidden className="h-4 w-4 shrink-0" /> Back to Articles
       </Link>
       <AdminPageIntro
         eyebrow={isNew ? "New article" : "Edit article"}
-        title={article?.title ?? "New article"}
-        actions={article && <DeleteRecordButton id={article.id} name={article.title} remove={deleteBlogArticleAction} redirectTo="/admin/blogs" />}
+        title={article?.title ?? "Create New Article"}
+        actions={
+          article && (
+            <DeleteRecordButton
+              id={article.id}
+              name={article.title}
+              remove={deleteBlogArticleAction}
+              redirectTo="/admin/blogs"
+            />
+          )
+        }
       />
       <BlogEditor
         key={initial.id || "new"}
         initial={initial}
         categories={categories}
-        otherArticles={content.blogArticles.filter((item) => item.id !== initial.id).map((item) => ({ slug: item.slug, title: item.title }))}
         save={saveBlogArticleAction}
       />
     </div>

@@ -29,8 +29,14 @@ export default async function AdminProjectsPage() {
         title="Projects"
         description="Developments listed on the Projects page and homepage. Projects never show pricing."
         actions={
-          <Link href="/admin/projects/new" className={buttonVariants({ size: "sm" })}>
-            <Plus aria-hidden /> New project
+          <Link
+            href="/admin/projects/new"
+            className={buttonVariants({
+              size: "sm",
+              className: "inline-flex items-center justify-center gap-2",
+            })}
+          >
+            <Plus aria-hidden className="h-4 w-4 shrink-0" /> New project
           </Link>
         }
       />
@@ -55,8 +61,15 @@ export default async function AdminProjectsPage() {
               </div>
               <Badge variant={project.status ? "electric" : "status"}>{project.status ? STATUS_LABELS[project.status] : "Status pending"}</Badge>
               <div className="flex items-center gap-1">
-                <Link href={`/admin/projects/${project.id}`} className={buttonVariants({ variant: "outline", size: "sm" })}>
-                  <Pencil aria-hidden /> Edit
+                <Link
+                  href={`/admin/projects/${project.id}`}
+                  className={buttonVariants({
+                    variant: "outline",
+                    size: "sm",
+                    className: "inline-flex items-center justify-center gap-2",
+                  })}
+                >
+                  <Pencil aria-hidden className="h-4 w-4 shrink-0" /> Edit
                 </Link>
                 <DeleteRecordButton id={project.id} name={project.title} remove={deleteProjectAction} compact />
               </div>

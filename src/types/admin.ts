@@ -17,6 +17,7 @@ import type {
   GallerySection,
   HeroSlide,
   IntroSection,
+  NavItem,
   PageBannerContent,
   ProcessSection,
   ProjectItem,
@@ -82,6 +83,23 @@ export interface SettingsInput
     | "copyrightName"
   >;
   contactPage?: ContactPageInput;
+}
+
+export interface HeaderFooterInput {
+  logos: SiteSettings["logos"];
+  navigation: NavItem[];
+  headerCallLabel: string;
+  headerAction: SiteSettings["headerAction"];
+  footer: Pick<
+    FooterContent,
+    | "description"
+    | "navigationHeading"
+    | "quickLinks"
+    | "developmentsHeading"
+    | "developmentLinks"
+    | "contactHeading"
+    | "copyrightName"
+  >;
 }
 
 export interface HomePageEditorInput {
@@ -247,4 +265,17 @@ export interface DashboardCounts {
   careers: { published: number; draft: number; cultureCards: number };
   /** Enquiries are not stored yet: the contact form does not submit anywhere. */
   enquiries: number | null;
+}
+
+export interface AdminCredentialsInfo {
+  username: string;
+  updatedAt: string | null;
+  source: "supabase" | "env";
+}
+
+export interface UpdateAdminCredentialsInput {
+  currentPassword: string;
+  username: string;
+  newPassword: string;
+  confirmPassword: string;
 }

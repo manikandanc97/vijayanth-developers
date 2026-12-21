@@ -116,8 +116,17 @@ export default async function AdminDashboardPage() {
             <p className="type-label text-(--sand-200)/80">Live website</p>
             <p className="mt-2 font-heading text-2xl font-semibold">See your changes as visitors do.</p>
           </div>
-          <a href="/" target="_blank" rel="noopener noreferrer" className={buttonVariants({ variant: "inverse", size: "sm", className: "w-fit" })}>
-            View Live Site <ExternalLink aria-hidden />
+          <a
+            href="/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={buttonVariants({
+              variant: "inverse",
+              size: "sm",
+              className: "inline-flex w-fit items-center justify-center gap-2",
+            })}
+          >
+            View Live Site <ExternalLink aria-hidden className="h-4 w-4 shrink-0" />
           </a>
         </div>
       </section>

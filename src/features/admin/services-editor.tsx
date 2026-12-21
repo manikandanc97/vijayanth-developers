@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
+import { ConfirmDialog } from "@/components/admin/confirm-dialog";
 import { cn } from "@/lib/utils";
 import {
   FieldGrid,
@@ -94,6 +95,7 @@ export function ServicesEditor({
   const { value, update, dirty, pending, status, submit, reset, clearStatus } = useEditor(initial, save);
   const [activeIndex, setActiveIndex] = useState(0);
   const [activeId, setActiveId] = useState<ServiceSectionId>("card");
+  const [pendingServiceIndex, setPendingServiceIndex] = useState<number | null>(null);
   const service = value[activeIndex];
   const setCard = (patch: Partial<ServiceEditorItem["card"]>) =>
     update((d) => void Object.assign(d[activeIndex].card, patch));
@@ -135,16 +137,22 @@ export function ServicesEditor({
   const handleSelectService = (index: number) => {
     if (index === activeIndex) return;
     if (dirty) {
-      const confirmed = window.confirm(
-        "You have unsaved changes. Discard them and switch services?"
-      );
-      if (!confirmed) return;
-      reset();
-    } else {
-      clearStatus();
+      setPendingServiceIndex(index);
+      return;
     }
+    clearStatus();
     setActiveIndex(index);
     setActiveId("card");
+  };
+
+  const handleConfirmSwitchService = () => {
+    const nextIndex = pendingServiceIndex;
+    setPendingServiceIndex(null);
+    reset();
+    if (nextIndex !== null) {
+      setActiveIndex(nextIndex);
+      setActiveId("card");
+    }
   };
 
   const serviceTabs = (
@@ -288,6 +296,7 @@ export function ServicesEditor({
   ) : null;
 
   return (
+    <>
     <SectionEditorShell
       key={activeIndex}
       sections={sections}
@@ -443,5 +452,18 @@ export function ServicesEditor({
         />
       )}
     </SectionEditorShell>
+    <ConfirmDialog
+      open={pendingServiceIndex !== null}
+      onOpenChange={(open) => {
+        if (!open) setPendingServiceIndex(null);
+      }}
+      title="Discard unsaved changes?"
+      description="You have unsaved edits for this service. Discard them and switch services?"
+      cancelLabel="Keep Editing"
+      confirmLabel="Discard"
+      variant="destructive"
+      onConfirm={handleConfirmSwitchService}
+    />
+    </>
   );
 }

@@ -10,7 +10,6 @@ import {
 } from "@/components/admin/form-kit";
 import {
   CanvasDivider,
-  FlatImageField,
   FlatToggleField,
   SectionEditorShell,
   TabbedRepeatableEditor,
@@ -20,20 +19,35 @@ import {
   ViewDivider,
   ViewField,
   ViewGrid,
-  ViewImage,
   ViewItemSwitcher,
-  ViewLinkPill,
   ViewStatusPill,
 } from "@/components/admin/section-view";
-import type { SettingsInput } from "@/types/admin";
+import { AccountSecuritySection } from "@/features/admin/account-security-section";
+import type { ActionResult, AdminCredentialsInfo, SettingsInput } from "@/types/admin";
 
 const PLATFORM_LABELS = { facebook: "Facebook", instagram: "Instagram", linkedin: "LinkedIn", youtube: "YouTube" } as const;
 
-type SettingsSectionId = "company" | "contact" | "whatsapp" | "social" | "header-footer" | "contact-page";
+type SettingsSectionId = "company" | "contact" | "whatsapp" | "social" | "contact-page" | "security";
 
-export function SettingsEditor({ initial, save }: { initial: SettingsInput; save: SaveAction<SettingsInput> }) {
+export function SettingsEditor({
+  initial,
+  save,
+  credentialsInfo,
+  updateCredentials,
+}: {
+  initial: SettingsInput;
+  save: SaveAction<SettingsInput>;
+  credentialsInfo: AdminCredentialsInfo;
+  updateCredentials: (input: {
+    currentPassword: string;
+    username: string;
+    newPassword: string;
+    confirmPassword: string;
+  }) => Promise<ActionResult<{ username: string; updatedAt: string }>>;
+}) {
   const { value, update, dirty, pending, status, submit, reset, clearStatus } = useEditor(initial, save);
   const [activeId, setActiveId] = useState<SettingsSectionId>("company");
+  const [editingSecurity, setEditingSecurity] = useState(false);
 
   const sections: readonly EditorSectionMeta[] = [
     {
@@ -58,16 +72,18 @@ export function SettingsEditor({ initial, save }: { initial: SettingsInput; save
       count: value.socialLinks.length,
     },
     {
-      id: "header-footer",
-      label: "Header & Footer",
-      description: "Header CTA button, footer copy, headings, and navigation link lists.",
-    },
-    {
       id: "contact-page",
       label: "Contact Page",
       description: "Banner, intro, form headings, and SEO for /contact.",
     },
+    {
+      id: "security",
+      label: "Account & Security",
+      description: "Update your CMS admin username and password securely.",
+    },
   ];
+
+  const isSecurity = activeId === "security";
 
   const viewContent = (
     <>
@@ -81,13 +97,6 @@ export function SettingsEditor({ initial, save }: { initial: SettingsInput; save
           <ViewDivider title="Default SEO" />
           <ViewField label="Default SEO title" value={value.seo.title} />
           <ViewField label="Default SEO description" value={value.seo.description} as="body" />
-          {value.logos && (
-            <>
-              <ViewDivider title="Brand logos" />
-              <ViewImage label="Logo (gold / light backgrounds)" value={value.logos.gold} />
-              <ViewImage label="Logo (green / dark backgrounds)" value={value.logos.green} />
-            </>
-          )}
         </>
       )}
 
@@ -102,7 +111,6 @@ export function SettingsEditor({ initial, save }: { initial: SettingsInput; save
           <ViewGrid>
             <ViewField label="Phone" value={value.phone} />
             <ViewField label="Email" value={value.email} />
-            <ViewField label="Header call label" value={value.headerCallLabel} />
             <ViewField label="Region label" value={value.regionLabel} />
             <ViewField label="Business hours" value={value.businessHours} />
           </ViewGrid>
@@ -139,34 +147,6 @@ export function SettingsEditor({ initial, save }: { initial: SettingsInput; save
         />
       )}
 
-      {activeId === "header-footer" && (
-        <>
-          <ViewLinkPill label="Header button" action={value.headerAction} />
-          <ViewDivider title="Footer copy & headings" />
-          <ViewField label="Footer description" value={value.footer.description} as="body" />
-          <ViewGrid>
-            <ViewField label="Quick links heading" value={value.footer.navigationHeading} />
-            <ViewField label="Developments heading" value={value.footer.developmentsHeading} />
-            <ViewField label="Contact heading" value={value.footer.contactHeading} />
-            <ViewField label="Copyright name" value={value.footer.copyrightName} />
-          </ViewGrid>
-          <ViewDivider title="Footer quick links" />
-          <ViewItemSwitcher
-            itemLabel="Link"
-            items={value.footer.quickLinks}
-            itemTitle={(item) => item.label}
-            renderItem={(item) => <ViewLinkPill label="Quick link" action={item} />}
-          />
-          <ViewDivider title="Footer development links" />
-          <ViewItemSwitcher
-            itemLabel="Link"
-            items={value.footer.developmentLinks}
-            itemTitle={(item) => item.label}
-            renderItem={(item) => <ViewLinkPill label="Development link" action={item} />}
-          />
-        </>
-      )}
-
       {activeId === "contact-page" && value.contactPage && (
         <>
           <ViewField label="Banner heading" value={value.contactPage.banner.heading} as="heading" />
@@ -186,6 +166,16 @@ export function SettingsEditor({ initial, save }: { initial: SettingsInput; save
           <ViewField label="SEO description" value={value.contactPage.seo.description} as="body" />
         </>
       )}
+
+      {isSecurity && (
+        <AccountSecuritySection
+          initial={credentialsInfo}
+          editing={editingSecurity}
+          onEnterEdit={() => setEditingSecurity(true)}
+          onExitEdit={() => setEditingSecurity(false)}
+          onUpdateCredentials={updateCredentials}
+        />
+      )}
     </>
   );
 
@@ -193,7 +183,10 @@ export function SettingsEditor({ initial, save }: { initial: SettingsInput; save
     <SectionEditorShell
       sections={sections}
       activeId={activeId}
-      onSelect={(id) => setActiveId(id as SettingsSectionId)}
+      onSelect={(id) => {
+        setEditingSecurity(false);
+        setActiveId(id as SettingsSectionId);
+      }}
       dirty={dirty}
       pending={pending}
       status={status}
@@ -201,6 +194,7 @@ export function SettingsEditor({ initial, save }: { initial: SettingsInput; save
       onCancel={reset}
       onClearStatus={clearStatus}
       view={viewContent}
+      hideEditButton={isSecurity}
     >
       {activeId === "company" && (
         <>
@@ -212,23 +206,6 @@ export function SettingsEditor({ initial, save }: { initial: SettingsInput; save
           <CanvasDivider title="Default SEO" />
           <TextField label="Default SEO title" value={value.seo.title} onChange={(v) => update((d) => void (d.seo.title = v))} required />
           <TextAreaField label="Default SEO description" value={value.seo.description} onChange={(v) => update((d) => void (d.seo.description = v))} rows={3} required />
-          {value.logos && (
-            <>
-              <CanvasDivider title="Brand logos" />
-              <FlatImageField
-                label="Logo (gold / dark backgrounds)"
-                folder="brand"
-                value={value.logos.gold}
-                onChange={(img) => update((d) => { if (d.logos) d.logos.gold = img; })}
-              />
-              <FlatImageField
-                label="Logo (green / light backgrounds)"
-                folder="brand"
-                value={value.logos.green}
-                onChange={(img) => update((d) => { if (d.logos) d.logos.green = img; })}
-              />
-            </>
-          )}
         </>
       )}
 
@@ -243,7 +220,6 @@ export function SettingsEditor({ initial, save }: { initial: SettingsInput; save
           <FieldGrid>
             <TextField label="Phone" type="tel" value={value.phone} onChange={(v) => update((d) => void (d.phone = v))} required />
             <TextField label="Email" type="email" value={value.email} onChange={(v) => update((d) => void (d.email = v))} required />
-            <TextField label="Header call label" value={value.headerCallLabel} onChange={(v) => update((d) => void (d.headerCallLabel = v))} required />
             <TextField label="Region label" value={value.regionLabel} onChange={(v) => update((d) => void (d.regionLabel = v))} />
             <TextField label="Business hours" value={value.businessHours} onChange={(v) => update((d) => void (d.businessHours = v))} required />
           </FieldGrid>
@@ -289,66 +265,6 @@ export function SettingsEditor({ initial, save }: { initial: SettingsInput; save
             </>
           )}
         />
-      )}
-
-      {activeId === "header-footer" && (
-        <>
-          <FieldGrid>
-            <TextField
-              label="Header button text"
-              value={value.headerAction.label}
-              onChange={(label) => update((d) => void (d.headerAction = { ...d.headerAction, label }))}
-              required
-            />
-            <TextField
-              label="Header button link"
-              value={value.headerAction.href}
-              onChange={(href) => update((d) => void (d.headerAction = { ...d.headerAction, href }))}
-              required
-              hint="/path or https://"
-            />
-          </FieldGrid>
-          <CanvasDivider title="Footer copy & headings" />
-          <TextAreaField label="Footer description" value={value.footer.description} onChange={(v) => update((d) => void (d.footer.description = v))} rows={3} required />
-          <FieldGrid>
-            <TextField label="Quick links heading" value={value.footer.navigationHeading} onChange={(v) => update((d) => void (d.footer.navigationHeading = v))} required />
-            <TextField label="Developments heading" value={value.footer.developmentsHeading} onChange={(v) => update((d) => void (d.footer.developmentsHeading = v))} required />
-            <TextField label="Contact heading" value={value.footer.contactHeading} onChange={(v) => update((d) => void (d.footer.contactHeading = v))} required />
-            <TextField label="Copyright name" value={value.footer.copyrightName} onChange={(v) => update((d) => void (d.footer.copyrightName = v))} required />
-          </FieldGrid>
-          <CanvasDivider title="Footer quick links" />
-          <TabbedRepeatableEditor
-            itemLabel="Link"
-            addLabel="Add Link"
-            items={value.footer.quickLinks}
-            maxItems={12}
-            onChange={(items) => update((d) => void (d.footer.quickLinks = items))}
-            itemTitle={(item) => item.label}
-            createItem={() => ({ label: "", href: "/" })}
-            renderItem={(item, set) => (
-              <FieldGrid>
-                <TextField label="Label" value={item.label} onChange={(label) => set({ ...item, label })} required />
-                <TextField label="URL" value={item.href} onChange={(href) => set({ ...item, href })} required />
-              </FieldGrid>
-            )}
-          />
-          <CanvasDivider title="Footer development links" />
-          <TabbedRepeatableEditor
-            itemLabel="Link"
-            addLabel="Add Link"
-            items={value.footer.developmentLinks}
-            maxItems={12}
-            onChange={(items) => update((d) => void (d.footer.developmentLinks = items))}
-            itemTitle={(item) => item.label}
-            createItem={() => ({ label: "", href: "/services" })}
-            renderItem={(item, set) => (
-              <FieldGrid>
-                <TextField label="Label" value={item.label} onChange={(label) => set({ ...item, label })} required />
-                <TextField label="URL" value={item.href} onChange={(href) => set({ ...item, href })} required />
-              </FieldGrid>
-            )}
-          />
-        </>
       )}
 
       {activeId === "contact-page" && value.contactPage && (

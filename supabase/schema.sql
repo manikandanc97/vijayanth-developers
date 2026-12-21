@@ -166,6 +166,12 @@ create table if not exists public.blog_articles (
   publication_date date not null,
   reading_time_minutes integer not null check (reading_time_minutes > 0),
   image jsonb not null,
+  author_name text,
+  author_role text,
+  intro_paragraph text,
+  sections jsonb default '[]'::jsonb,
+  key_takeaway jsonb,
+  sidebar_cta jsonb,
   body jsonb not null default '[]'::jsonb,
   related_slugs jsonb not null default '[]'::jsonb,
   status text not null default 'draft' check (status in ('draft', 'published')),
@@ -191,6 +197,19 @@ create table if not exists public.cms_audit_log (
   created_at timestamptz not null default timezone('utc', now())
 );
 
+-- Server-only admin credentials (scrypt salt:hash). NEVER expose to anon or public reads.
+create table if not exists public.admin_credentials (
+  id text primary key default 'default',
+  username text not null,
+  password_hash text not null,
+  updated_at timestamptz not null default timezone('utc', now())
+);
+
+drop trigger if exists trg_admin_credentials_updated_at on public.admin_credentials;
+create trigger trg_admin_credentials_updated_at
+  before update on public.admin_credentials
+  for each row execute function public.set_updated_at();
+
 -- 4. Row Level Security (RLS) -------------------------------------------------
 alter table public.cms_documents enable row level security;
 alter table public.site_settings enable row level security;
@@ -201,6 +220,10 @@ alter table public.career_jobs enable row level security;
 alter table public.blog_categories enable row level security;
 alter table public.blog_articles enable row level security;
 alter table public.cms_audit_log enable row level security;
+alter table public.admin_credentials enable row level security;
+
+-- NOTE: Intentionally ZERO public/anon policies on `public.admin_credentials`.
+-- Accessible ONLY server-side via `SUPABASE_SERVICE_ROLE_KEY`.
 
 -- Public read policies (anonymous visitors can read published content only)
 create policy "Public read cms_documents"

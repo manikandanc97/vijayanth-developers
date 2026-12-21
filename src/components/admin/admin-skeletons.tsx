@@ -5,14 +5,14 @@ export function AdminSidebarSkeleton() {
   return (
     <aside
       aria-hidden="true"
-      className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col gap-8 bg-primary px-4 py-6 lg:flex"
+      className="hidden h-dvh w-64 shrink-0 flex-col gap-6 bg-primary px-4 pt-6 pb-14 lg:fixed lg:inset-y-0 lg:left-0 lg:z-40 lg:flex"
     >
       <div className="space-y-1.5 px-3 py-1">
         <Skeleton className="h-7 w-28 rounded-md bg-primary-foreground/20" />
         <Skeleton className="h-3 w-20 rounded-badge bg-primary-foreground/15" />
       </div>
       <div className="flex flex-1 flex-col gap-1.5">
-        {Array.from({ length: 9 }).map((_, i) => (
+        {Array.from({ length: 10 }).map((_, i) => (
           <Skeleton
             key={i}
             className={
@@ -33,7 +33,7 @@ export function AdminTopBarSkeleton() {
   return (
     <header
       aria-hidden="true"
-      className="sticky top-0 z-30 flex h-16 w-full items-center justify-between gap-4 border-b border-border bg-background/95 px-4 backdrop-blur md:px-8"
+      className="sticky top-0 z-30 flex h-16 w-full shrink-0 items-center justify-between gap-4 border-b border-border bg-background/95 px-4 backdrop-blur md:px-8"
     >
       <Skeleton className="h-7 w-40 rounded-md" />
       <div className="ml-auto flex shrink-0 items-center gap-2.5 sm:gap-3">

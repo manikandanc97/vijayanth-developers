@@ -39,7 +39,7 @@ export async function POST(request: Request) {
   const password = typeof body?.password === "string" ? body.password.slice(0, 200) : "";
   if (!username || !password) return error("Enter your username and password.", 400);
 
-  if (!verifyAdminCredentials(username, password)) return error("Invalid username or password.", 401);
+  if (!(await verifyAdminCredentials(username, password))) return error("Invalid username or password.", 401);
 
   attempts.delete(clientKey);
   const response = NextResponse.json({ ok: true });
