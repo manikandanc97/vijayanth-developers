@@ -1,10 +1,12 @@
 import { NextResponse } from "next/server";
-import { extractClientIp, isSameOriginRequest } from "@/lib/admin/request-security";
+import { extractClientIp, isSameOriginRequest, readJsonBodyWithLimit } from "@/lib/security/request";
 import { insertEnquiryToSupabase } from "@/lib/supabase/server";
 import { isHoneypotTriggered, validateContactEnquiry } from "@/lib/validation/contact";
 
 const MAX_ENQUIRIES_PER_WINDOW = 5;
 const WINDOW_MS = 60_000;
+/** Largest accepted enquiry payload; validated fields total well under this. */
+const MAX_BODY_BYTES = 16 * 1024;
 const recentSubmissions = new Map<string, { count: number; resetAt: number }>();
 
 function isRateLimited(clientKey: string): boolean {
@@ -36,10 +38,11 @@ export async function POST(request: Request) {
     );
   }
 
-  const body = await request.json().catch(() => null);
-  if (body === null) {
-    return NextResponse.json({ ok: false, error: "Invalid request payload." }, { status: 400 });
+  const parsed = await readJsonBodyWithLimit(request, MAX_BODY_BYTES);
+  if (!parsed.ok) {
+    return NextResponse.json({ ok: false, error: parsed.error }, { status: parsed.status });
   }
+  const body = parsed.value;
 
   // Silently accept honeypot-triggered submissions without storing anything.
   if (isHoneypotTriggered(body)) {

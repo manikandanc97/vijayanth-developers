@@ -6,9 +6,10 @@ import {
   resolveEnvAdminCredentials,
   verifyAdminPasswordHash,
 } from "../src/lib/admin/password.ts"
-import { extractClientIp, isSameOriginRequest } from "../src/lib/admin/request-security.ts"
+import { extractClientIp, isSameOriginRequest, readJsonBodyWithLimit } from "../src/lib/security/request.ts"
 import { createSessionToken, verifySessionToken } from "../src/lib/admin/session-token.ts"
 import { isHoneypotTriggered, validateContactEnquiry } from "../src/lib/validation/contact.ts"
+import { isGoogleMapsEmbedUrl } from "../src/lib/validation/urls.ts"
 import { moveItem } from "../src/lib/utils.ts"
 
 test("session tokens round-trip, reject tampered signatures, and reject malformed values", async () => {
@@ -178,4 +179,35 @@ test("moveItem reorders immutably and guards out-of-bounds indices", () => {
   assert.deepEqual(moveItem(original, 0, 99), original)
   assert.deepEqual(moveItem(original, 1, 1), original)
   assert.notEqual(moveItem(original, 0, 99), original)
+})
+
+test("readJsonBodyWithLimit parses small JSON and rejects oversized or malformed bodies", async () => {
+  const post = (body, headers = {}) =>
+    new Request("https://example.com/api", { method: "POST", body, headers })
+
+  assert.deepEqual(await readJsonBodyWithLimit(post('{"a":1}'), 64), { ok: true, value: { a: 1 } })
+
+  const oversized = await readJsonBodyWithLimit(post(JSON.stringify({ x: "y".repeat(200) })), 64)
+  assert.equal(oversized.ok, false)
+  assert.equal(oversized.status, 413)
+
+  const declaredTooLarge = await readJsonBodyWithLimit(post("{}", { "content-length": "999999" }), 64)
+  assert.equal(declaredTooLarge.status, 413)
+
+  const malformed = await readJsonBodyWithLimit(post("{not json"), 64)
+  assert.equal(malformed.ok, false)
+  assert.equal(malformed.status, 400)
+
+  const empty = await readJsonBodyWithLimit(new Request("https://example.com/api", { method: "POST" }), 64)
+  assert.equal(empty.status, 400)
+})
+
+test("map embeds accept only https Google Maps embed URLs allowed by the CSP", () => {
+  assert.equal(isGoogleMapsEmbedUrl("https://www.google.com/maps/embed?pb=!1m18"), true)
+  assert.equal(isGoogleMapsEmbedUrl("https://maps.google.com/maps/embed?pb=x"), true)
+  assert.equal(isGoogleMapsEmbedUrl("http://www.google.com/maps/embed?pb=x"), false)
+  assert.equal(isGoogleMapsEmbedUrl("https://www.google.com/search?q=maps"), false)
+  assert.equal(isGoogleMapsEmbedUrl("https://www.google.com.evil.example/maps/embed"), false)
+  assert.equal(isGoogleMapsEmbedUrl("https://evil.example/maps/embed?www.google.com"), false)
+  assert.equal(isGoogleMapsEmbedUrl(undefined), false)
 })

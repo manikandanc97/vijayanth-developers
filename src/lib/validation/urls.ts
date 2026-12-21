@@ -53,3 +53,16 @@ export function isValidGoogleBusinessProfileUrl(url: string | undefined): url is
     hostname === "maps.app.goo.gl"
   );
 }
+
+/** Hosts allowed to serve embedded maps; must match `frame-src` in the CSP (`next.config.ts`). */
+export const GOOGLE_MAPS_EMBED_HOSTS = ["www.google.com", "maps.google.com"] as const;
+
+/** True only for https Google Maps "Embed a map" URLs (`https://www.google.com/maps/embed?…`). */
+export function isGoogleMapsEmbedUrl(value: string | undefined): value is string {
+  const parsed = parseUrl(value);
+  if (!parsed || parsed.protocol !== "https:" || parsed.port) return false;
+  return (
+    (GOOGLE_MAPS_EMBED_HOSTS as readonly string[]).includes(parsed.hostname) &&
+    parsed.pathname.startsWith("/maps/embed")
+  );
+}

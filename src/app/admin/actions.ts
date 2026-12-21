@@ -27,6 +27,7 @@ import {
 } from "@/lib/data/admin-content";
 import { CMS_CACHE_TAG } from "@/lib/data/cms-store";
 import { CmsValidationError } from "@/lib/admin/validation";
+import { getSupabaseConfig } from "@/lib/env";
 import type { ActionResult } from "@/types/admin";
 
 /*
@@ -51,11 +52,8 @@ function formatActionError(error: unknown): { error: string; fieldErrors?: Recor
       fieldErrors: parseValidationFieldErrors(error.message),
     };
   }
-  const message =
-    error instanceof Error && error.message.trim().length > 0
-      ? error.message.trim()
-      : "Unexpected error while saving content.";
-  return { error: message };
+  // Anything else (storage/network failures) may carry database internals: log it, never return it.
+  return { error: "Could not save your changes. Please try again in a moment." };
 }
 
 async function run<T>(
@@ -209,6 +207,12 @@ export async function updateAdminCredentialsAction(raw: unknown): Promise<
   if (newPassword !== confirmPassword) {
     return { ok: false, error: "New password and confirmation do not match." };
   }
+  if (!getSupabaseConfig()?.serviceRoleKey) {
+    return {
+      ok: false,
+      error: "Credential changes need Supabase with SUPABASE_SERVICE_ROLE_KEY configured on the server.",
+    };
+  }
 
   try {
     const verification = await verifyCurrentAdminPassword(currentPassword);
@@ -235,10 +239,6 @@ export async function updateAdminCredentialsAction(raw: unknown): Promise<
     };
   } catch (error) {
     console.error("[admin] credentials update failed", error);
-    const message =
-      error instanceof Error && error.message.trim().length > 0
-        ? error.message.trim()
-        : "Failed to update admin credentials.";
-    return { ok: false, error: message };
+    return { ok: false, error: "Failed to update admin credentials. Please try again in a moment." };
   }
 }

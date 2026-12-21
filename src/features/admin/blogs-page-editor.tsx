@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import Image from "next/image";
 import {
   ExternalLink,
@@ -94,8 +94,11 @@ export function BlogsPageEditor({
     });
   };
 
-  const categoryLabel = (id: string) =>
-    value.categories.find((category) => category.id === id)?.label ?? id;
+  const categories = value.categories;
+  const categoryLabel = useCallback(
+    (id: string) => categories.find((category) => category.id === id)?.label ?? id,
+    [categories]
+  );
 
   const filteredArticles = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -108,7 +111,7 @@ export function BlogsPageEditor({
         categoryLabel(article.category).toLowerCase().includes(q)
       );
     });
-  }, [articles, categoryFilter, searchQuery, value.categories]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [articles, categoryFilter, searchQuery, categoryLabel]);
 
   const sections: readonly EditorSectionMeta[] = [
     {

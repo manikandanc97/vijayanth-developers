@@ -13,6 +13,8 @@ import { getSupabaseConfig } from "@/lib/env";
  */
 
 const MAX_UPLOAD_BYTES = 5 * 1024 * 1024; // 5 MB
+/** Multipart overhead allowance on top of the file itself before the body is even parsed. */
+const MAX_REQUEST_BYTES = MAX_UPLOAD_BYTES + 64 * 1024;
 
 const ALLOWED_MIME_TO_EXT: Record<string, string> = {
   "image/jpeg": "jpg",
@@ -103,10 +105,16 @@ export async function POST(request: Request) {
 
   const config = getSupabaseConfig();
   if (!config) {
-    return apiError("Supabase is not configured. Add NEXT_PUBLIC_SUPABASE_URL and keys to .env.local.", 500);
+    return apiError("Image uploads are unavailable: Supabase is not configured on this server.", 503);
   }
   if (!config.serviceRoleKey) {
-    return apiError("SUPABASE_SERVICE_ROLE_KEY is required on the server to upload images.", 500);
+    return apiError("Image uploads are unavailable: SUPABASE_SERVICE_ROLE_KEY is not set on this server.", 503);
+  }
+
+  // Reject oversized bodies before buffering them into memory for multipart parsing.
+  const declaredLength = Number(request.headers.get("content-length"));
+  if (Number.isFinite(declaredLength) && declaredLength > MAX_REQUEST_BYTES) {
+    return apiError("Image must be 5 MB or smaller.", 413);
   }
 
   let formData: FormData;
@@ -130,7 +138,7 @@ export async function POST(request: Request) {
     return apiError("Selected file is empty.", 400);
   }
   if (file.size > MAX_UPLOAD_BYTES) {
-    return apiError("Image must be 5 MB or smaller.", 400);
+    return apiError("Image must be 5 MB or smaller.", 413);
   }
 
   const folder = sanitizeFolder(formData.get("folder"));

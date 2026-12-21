@@ -9,6 +9,8 @@ const cspDirectives = [
   "img-src 'self' data: blob: https://*.supabase.co https://lh3.googleusercontent.com",
   "font-src 'self' data: https://fonts.gstatic.com",
   `connect-src 'self' https://*.supabase.co${isDev ? " ws: wss:" : ""}`,
+  // Project pages embed Google Maps; keep in sync with GOOGLE_MAPS_EMBED_HOSTS (lib/validation/urls.ts).
+  "frame-src https://www.google.com https://maps.google.com",
   "frame-ancestors 'none'",
   "object-src 'none'",
   "base-uri 'self'",

@@ -1,21 +1,20 @@
 import { NextResponse } from "next/server";
-import {
-  apiError as error,
-  extractClientIp,
-  isSameOriginRequest as isSameOrigin,
-  readJsonBody,
-} from "@/lib/admin/api-guard";
+import { apiError as error } from "@/lib/admin/api-guard";
 import {
   adminSessionCookieOptions,
-  getActiveAdminCredentialsInfo,
+  authenticateAdmin,
   isAdminAuthConfigured,
-  verifyAdminCredentials,
 } from "@/lib/admin/auth";
 import { ADMIN_SESSION_COOKIE, createSessionToken } from "@/lib/admin/session-token";
 import {
   checkAndRecordAdminLoginAttempt,
   clearAdminLoginAttempts,
 } from "@/lib/supabase/server";
+import {
+  extractClientIp,
+  isSameOriginRequest as isSameOrigin,
+  readJsonBodyWithLimit,
+} from "@/lib/security/request";
 
 /*
  * Admin auth endpoint.
@@ -28,6 +27,7 @@ import {
 
 const MAX_ATTEMPTS = 5;
 const WINDOW_MS = 60_000;
+const MAX_BODY_BYTES = 4 * 1024;
 const attempts = new Map<string, { count: number; resetAt: number }>();
 
 function isMemoryRateLimited(key: string): boolean {
@@ -61,19 +61,18 @@ export async function POST(request: Request) {
     return error("Too many attempts. Please wait a minute and try again.", 429);
   }
 
-  const body = (await readJsonBody(request)) as { username?: unknown; password?: unknown } | null;
+  const parsed = await readJsonBodyWithLimit(request, MAX_BODY_BYTES);
+  if (!parsed.ok) return error(parsed.error, parsed.status);
+  const body = parsed.value as { username?: unknown; password?: unknown } | null;
   const username = typeof body?.username === "string" ? body.username.trim().slice(0, 100) : "";
   const password = typeof body?.password === "string" ? body.password.slice(0, 200) : "";
   if (!username || !password) return error("Enter your username and password.", 400);
 
-  if (process.env.NODE_ENV === "production") {
-    const info = await getActiveAdminCredentialsInfo();
-    if (!info.username) {
-      return error("Admin sign-in is not configured on this server.", 503);
-    }
+  const result = await authenticateAdmin(username, password);
+  if (result === "unconfigured") {
+    return error("Admin sign-in is not configured on this server.", 503);
   }
-
-  if (!(await verifyAdminCredentials(username, password))) {
+  if (result === "invalid") {
     return error("Invalid username or password.", 401);
   }
 

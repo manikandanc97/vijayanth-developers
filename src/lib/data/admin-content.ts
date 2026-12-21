@@ -25,6 +25,7 @@ import {
   str,
   toSlug,
 } from "@/lib/admin/validation";
+import { isGoogleMapsEmbedUrl } from "@/lib/validation/urls";
 import type {
   AboutPageEditorInput,
   BlogArticleInput,
@@ -730,7 +731,7 @@ function parseProject(raw: unknown): ProjectInput {
     return { name: str(entry.name, `${path} name`, { max: 120 }), distance: optStr(entry.distance, `${path} distance`, 40) };
   }, { max: 20 });
   const mapEmbedUrl = optHttpsUrl(location.mapEmbedUrl, "Map embed URL");
-  if (mapEmbedUrl && !/^https:\/\/(www\.)?google\.[a-z.]+\/maps\/embed/.test(mapEmbedUrl)) {
+  if (mapEmbedUrl && !isGoogleMapsEmbedUrl(mapEmbedUrl)) {
     throw new CmsValidationError("Map embed URL: use a Google Maps “Embed a map” link (https://www.google.com/maps/embed?…)");
   }
 

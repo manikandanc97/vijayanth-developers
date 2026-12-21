@@ -108,27 +108,20 @@ async function upsertTableRows(
   await assertOk(response, `upsert ${table}`);
 }
 
+/**
+ * Deletes every row whose id is not in `keepIds` with one PostgREST request (`id=not.in.(…)`),
+ * instead of reading all ids first and deleting in a second round trip.
+ */
 async function deleteStaleTableRows(
   url: string,
   serviceRoleKey: string,
   table: string,
   keepIds: string[]
 ): Promise<void> {
-  const existingRes = await fetch(`${url}/rest/v1/${table}?select=id`, {
-    method: "GET",
-    headers: buildHeaders(serviceRoleKey),
-    cache: "no-store",
-  });
-  await assertOk(existingRes, `read ids for ${table}`);
-
-  const existingRows = (await existingRes.json()) as { id: string }[];
-  const keepSet = new Set(keepIds);
-  const staleIds = existingRows.map((row) => row.id).filter((id) => !keepSet.has(id));
-  if (staleIds.length === 0) return;
-
-  const filterList = staleIds.map((id) => `"${id.replaceAll("\\", "\\\\").replaceAll('"', '\\"')}"`).join(",");
+  const keepList = keepIds.map((id) => `"${id.replaceAll("\\", "\\\\").replaceAll('"', '\\"')}"`).join(",");
+  const filter = keepIds.length === 0 ? "id=not.is.null" : `id=not.in.(${encodeURIComponent(keepList)})`;
   const deleteRes = await fetch(
-    `${url}/rest/v1/${table}?id=in.(${encodeURIComponent(filterList)})`,
+    `${url}/rest/v1/${table}?${filter}`,
     {
       method: "DELETE",
       headers: buildHeaders(serviceRoleKey, { Prefer: "return=minimal" }),
@@ -141,9 +134,9 @@ async function deleteStaleTableRows(
 /**
  * Synchronizes the specified normalized Supabase tables (or all tables when `tables` is omitted)
  * with the provided `SiteContent` snapshot.
- * Runs independent table upserts and stale-row deletes concurrently with `Promise.all` while
- * preserving FK order (`blog_categories` before `blog_articles` on upsert; `blog_articles`
- * before `blog_categories` on delete).
+ * Each table runs its own ordered pipeline (upsert, then delete stale rows); independent tables
+ * run concurrently with `Promise.all`. Blogs keep FK order in one pipeline: upsert categories →
+ * upsert articles → delete stale articles → delete stale categories.
  */
 async function syncNormalizedTablesToSupabase(
   content: SiteContent,
@@ -166,8 +159,12 @@ async function syncNormalizedTablesToSupabase(
   const { settings, services, projects, blogArticles, publicPages } = content;
   const serviceDetailsBySlug = new Map(publicPages.serviceDetails.map((detail) => [detail.slug, detail]));
 
-  const upsertTasks: Promise<void>[] = [];
-  const deleteTasks: Promise<void>[] = [];
+  const tasks: Promise<void>[] = [];
+  /** Upserts `rows`, then removes rows no longer present (sequential within one table). */
+  const syncTable = async (table: string, rows: { id: string }[]) => {
+    await upsertTableRows(url, serviceRoleKey, table, rows);
+    await deleteStaleTableRows(url, serviceRoleKey, table, rows.map((row) => row.id));
+  };
 
   if (scopeSet.has("site_settings")) {
     const siteSettingsRow = {
@@ -190,7 +187,7 @@ async function syncNormalizedTablesToSupabase(
       seo: settings.seo,
       updated_at: now,
     };
-    upsertTasks.push(upsertTableRows(url, serviceRoleKey, "site_settings", [siteSettingsRow]));
+    tasks.push(upsertTableRows(url, serviceRoleKey, "site_settings", [siteSettingsRow]));
   }
 
   if (scopeSet.has("services")) {
@@ -212,8 +209,7 @@ async function syncNormalizedTablesToSupabase(
         updated_at: now,
       };
     });
-    upsertTasks.push(upsertTableRows(url, serviceRoleKey, "services", serviceRows));
-    deleteTasks.push(deleteStaleTableRows(url, serviceRoleKey, "services", serviceRows.map((r) => r.id)));
+    tasks.push(syncTable("services", serviceRows));
   }
 
   if (scopeSet.has("projects")) {
@@ -240,8 +236,7 @@ async function syncNormalizedTablesToSupabase(
       seo: project.seo ?? null,
       updated_at: now,
     }));
-    upsertTasks.push(upsertTableRows(url, serviceRoleKey, "projects", projectRows));
-    deleteTasks.push(deleteStaleTableRows(url, serviceRoleKey, "projects", projectRows.map((r) => r.id)));
+    tasks.push(syncTable("projects", projectRows));
   }
 
   if (scopeSet.has("gallery_items")) {
@@ -256,8 +251,7 @@ async function syncNormalizedTablesToSupabase(
       display_order: item.displayOrder,
       updated_at: now,
     }));
-    upsertTasks.push(upsertTableRows(url, serviceRoleKey, "gallery_items", galleryRows));
-    deleteTasks.push(deleteStaleTableRows(url, serviceRoleKey, "gallery_items", galleryRows.map((r) => r.id)));
+    tasks.push(syncTable("gallery_items", galleryRows));
   }
 
   if (scopeSet.has("career_jobs")) {
@@ -274,8 +268,7 @@ async function syncNormalizedTablesToSupabase(
       display_order: job.displayOrder,
       updated_at: now,
     }));
-    upsertTasks.push(upsertTableRows(url, serviceRoleKey, "career_jobs", careerRows));
-    deleteTasks.push(deleteStaleTableRows(url, serviceRoleKey, "career_jobs", careerRows.map((r) => r.id)));
+    tasks.push(syncTable("career_jobs", careerRows));
   }
 
   if (scopeSet.has("blogs")) {
@@ -308,25 +301,18 @@ async function syncNormalizedTablesToSupabase(
       updated_at: now,
     }));
 
-    // Upsert categories before articles to satisfy FK constraint.
-    upsertTasks.push(
+    // One ordered pipeline so the blog_articles.category FK is never violated mid-sync.
+    tasks.push(
       (async () => {
         await upsertTableRows(url, serviceRoleKey, "blog_categories", blogCategoryRows);
         await upsertTableRows(url, serviceRoleKey, "blog_articles", blogArticleRows);
-      })()
-    );
-    // Delete stale articles before stale categories to satisfy FK constraint.
-    deleteTasks.push(
-      (async () => {
         await deleteStaleTableRows(url, serviceRoleKey, "blog_articles", blogArticleRows.map((r) => r.id));
         await deleteStaleTableRows(url, serviceRoleKey, "blog_categories", blogCategoryRows.map((r) => r.id));
       })()
     );
   }
 
-  // Run independent table upserts concurrently, then stale-row deletions concurrently.
-  await Promise.all(upsertTasks);
-  await Promise.all(deleteTasks);
+  await Promise.all(tasks);
 }
 
 /**

@@ -27,8 +27,6 @@ import {
  * Demo defaults (`admin` / `admin@123`) are strictly disabled when `NODE_ENV === "production"`.
  */
 
-export { hashAdminPassword, verifyAdminPasswordHash };
-
 export async function getActiveAdminCredentialsInfo(): Promise<{
   username: string;
   updatedAt: string | null;
@@ -50,18 +48,26 @@ export async function getActiveAdminCredentialsInfo(): Promise<{
   };
 }
 
-export async function verifyAdminCredentials(username: string, password: string): Promise<boolean> {
+/**
+ * Checks sign-in credentials with a single credential-store read: Supabase scrypt hash first,
+ * else env vars. Returns `"unconfigured"` when no credentials exist (e.g. production without
+ * `ADMIN_USERNAME` / `ADMIN_PASSWORD`, where the demo fallback is disabled).
+ */
+export async function authenticateAdmin(
+  username: string,
+  password: string
+): Promise<"ok" | "invalid" | "unconfigured"> {
   const stored = await readAdminCredentialsFromSupabase();
   if (stored) {
     const userOk = constantTimeDigestEqual(username, stored.username);
     const passwordOk = verifyAdminPasswordHash(password, stored.password_hash);
-    return userOk && passwordOk;
+    return userOk && passwordOk ? "ok" : "invalid";
   }
   const envCreds = resolveEnvAdminCredentials();
-  if (!envCreds) return false;
+  if (!envCreds) return "unconfigured";
   const userOk = constantTimeDigestEqual(username, envCreds.username);
   const passwordOk = constantTimeDigestEqual(password, envCreds.password);
-  return userOk && passwordOk;
+  return userOk && passwordOk ? "ok" : "invalid";
 }
 
 /**

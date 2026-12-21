@@ -2,11 +2,9 @@ import "server-only";
 import { revalidatePath, revalidateTag } from "next/cache";
 import { NextResponse } from "next/server";
 import { getAdminSession } from "@/lib/admin/auth";
-import { extractClientIp, isSameOriginRequest } from "@/lib/admin/request-security";
+import { isSameOriginRequest, readJsonBodyWithLimit } from "@/lib/security/request";
 import { CMS_CACHE_TAG } from "@/lib/data/cms-store";
 import { CmsValidationError } from "@/lib/admin/validation";
-
-export { extractClientIp, isSameOriginRequest };
 
 /*
  * Shared security & cache-revalidation helpers for `/api/admin/*` route handlers.
@@ -44,8 +42,13 @@ export async function authorizeAdminApi(
   return { session };
 }
 
+/** Largest accepted admin JSON payload (whole-page editors stay far below this). */
+const MAX_ADMIN_JSON_BYTES = 1024 * 1024;
+
+/** Parses a size-capped JSON body; returns `null` when it is malformed or too large. */
 export async function readJsonBody(request: Request): Promise<unknown> {
-  return request.json().catch(() => null);
+  const parsed = await readJsonBodyWithLimit(request, MAX_ADMIN_JSON_BYTES);
+  return parsed.ok ? parsed.value : null;
 }
 
 /** Invalidates the tagged public content cache immediately and revalidates affected paths. */

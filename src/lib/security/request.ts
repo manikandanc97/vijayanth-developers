@@ -1,3 +1,8 @@
+/*
+ * Request-level security helpers shared by public and admin route handlers (CSRF origin check,
+ * client IP for rate limiting, size-capped JSON parsing). No secrets, no admin logic.
+ */
+
 const WRITE_METHODS = new Set(["POST", "PUT", "DELETE", "PATCH"]);
 
 /**
@@ -38,4 +43,52 @@ export function extractClientIp(request: Request): string {
   }
 
   return "local";
+}
+
+export type JsonBodyResult =
+  | { ok: true; value: unknown }
+  | { ok: false; status: 400 | 413; error: string };
+
+/**
+ * Reads a JSON request body without buffering more than `maxBytes`. Rejects oversized bodies
+ * (declared `Content-Length` or streamed bytes) with 413 and malformed JSON with 400.
+ */
+export async function readJsonBodyWithLimit(request: Request, maxBytes: number): Promise<JsonBodyResult> {
+  const tooLarge = { ok: false, status: 413, error: "Request body is too large." } as const;
+  const invalid = { ok: false, status: 400, error: "Invalid request payload." } as const;
+
+  const declared = Number(request.headers.get("content-length"));
+  if (Number.isFinite(declared) && declared > maxBytes) return tooLarge;
+  if (!request.body) return invalid;
+
+  const reader = request.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let received = 0;
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      received += value.byteLength;
+      if (received > maxBytes) {
+        await reader.cancel().catch(() => undefined);
+        return tooLarge;
+      }
+      chunks.push(value);
+    }
+  } catch {
+    return invalid;
+  }
+
+  const bytes = new Uint8Array(received);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+
+  try {
+    return { ok: true, value: JSON.parse(new TextDecoder().decode(bytes)) };
+  } catch {
+    return invalid;
+  }
 }

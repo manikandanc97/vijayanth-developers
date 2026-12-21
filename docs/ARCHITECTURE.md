@@ -29,6 +29,7 @@ src/
 │   │                     admin-content.ts (validated admin reads/writes) — all server-only
 │   ├── supabase/         server.ts — PostgREST/Storage access with the service-role key (server-only)
 │   ├── admin/            auth, session-token, api-guard, validation (admin input schemas)
+│   ├── security/         request.ts — same-origin check, client IP, size-capped JSON (public + admin routes)
 │   ├── env.ts            Server environment flags (server-only)
 │   ├── seo/              buildPageMetadata, buildBreadcrumbJsonLd, serializeJsonLd
 │   ├── validation/       urls.ts — URL/link validation for editable content
@@ -42,6 +43,7 @@ src/
 - `app/` → `features/`, `components/`, `lib/`, `types/`.
 - `features/<area>/` → `components/`, `lib/`, `types/`, and its own folder. **No imports between feature folders**; promote to `components/shared/` once a second page needs it.
 - `components/` never imports from `features/` or `app/`. `components/ui/` imports only `lib/utils` and libraries. Public routes never import `components/admin/` or `features/admin/`.
+- Public routes (including `app/api/contact`) never import `lib/admin/`; request helpers they share with admin routes live in `lib/security/`.
 - Only `lib/data/` touches `src/content/*` or `lib/supabase/`. Nothing else imports a data client.
 - Client Components (`"use client"`) never import `lib/data/*`, `lib/supabase/*`, `lib/admin/*` (except `session-token` in Proxy) or `lib/env.ts` (both are `server-only`; the build fails if they do). They receive data as props.
 
@@ -101,6 +103,6 @@ Every future mutation must: validate on the server (schema + size limits), authe
 - Routes: `/admin/login`, `/admin` (dashboard), `/admin/{home,about,services,projects,projects/[id],gallery,careers,blogs,blogs/[id],settings}`. `[id]` = `new` creates a record. `/admin/home-about` redirects to `/admin/home` (next.config).
 - Auth (TEMPORARY): `POST/DELETE /api/admin/auth` sets/clears an HttpOnly HMAC-signed cookie (`lib/admin/session-token.ts`). `src/proxy.ts` redirects signed-out visitors; every admin page and Server Action calls `requireAdmin()` (`lib/admin/auth.ts`). Production requires `ADMIN_SESSION_SECRET` (32+ chars); `ADMIN_USERNAME` / `ADMIN_PASSWORD` override the demo `admin` / `admin@123`.
 - Writes: page → Server Action (`app/admin/actions.ts`) → `lib/data/admin-content.ts` (validates via `lib/admin/validation.ts`, merges onto stored records) → `lib/data/cms-store.ts` (atomic JSON write) → `updateTag("cms-content")` + `revalidatePath("/", "layout")`.
-- Supabase migration: replace the bodies of `readPublishedContent`, `readContentForEditing` and `updateContent` (or the domain functions in `admin-content.ts`), and swap `verifyAdminCredentials` / `getAdminSession` for Supabase Auth.
+- Supabase migration: replace the bodies of `readPublishedContent`, `readContentForEditing` and `updateContent` (or the domain functions in `admin-content.ts`), and swap `authenticateAdmin` / `getAdminSession` for Supabase Auth.
 - The JSON store needs a writable filesystem (`next dev` / `next start`); serverless hosts discard runtime writes. Hand-editing `cms-data.json` is only picked up after the next admin save or a server restart.
 - Projects never carry pricing: the server rejects price/cost/EMI/rate/currency wording in snapshot, highlight titles and summary.
