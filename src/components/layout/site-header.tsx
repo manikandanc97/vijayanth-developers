@@ -5,7 +5,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Phone, Send } from "lucide-react"
-import { Button, buttonVariants } from "@/components/ui/button"
+import { buttonVariants } from "@/components/ui/button"
 import { DesktopNav } from "@/components/layout/desktop-nav"
 import { MobileNav } from "@/components/layout/mobile-nav"
 import { cn } from "@/lib/utils"
@@ -219,37 +219,20 @@ export function SiteHeader({ settings }: { settings: SiteSettings }) {
             <DesktopNav items={settings.navigation} transparent={isTransparent} />
 
             <div className="flex shrink-0 items-center gap-3 justify-self-end">
-              {isContactVerified ? (
-                <a
-                  href={phoneHref}
-                  aria-label={settings.headerCallLabel}
-                  className={buttonVariants({
-                    variant: "outline",
-                    size: "icon-lg",
-                    className: cn(
-                      isTransparent &&
-                        "border-white/75 text-white hover:border-white hover:bg-white/10 hover:text-white"
-                    ),
-                  })}
-                >
-                  <Phone aria-hidden />
-                </a>
-              ) : (
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="icon-lg"
-                  disabled
-                  aria-label={settings.headerCallLabel}
-                  title="Available once the phone number is verified"
-                  className={cn(
-                    "disabled:opacity-100",
-                    isTransparent && "border-white/75 text-white"
-                  )}
-                >
-                  <Phone aria-hidden />
-                </Button>
-              )}
+              <a
+                href={phoneHref}
+                aria-label={settings.headerCallLabel}
+                className={buttonVariants({
+                  variant: "outline",
+                  size: "icon-lg",
+                  className: cn(
+                    isTransparent &&
+                      "border-white/75 text-white hover:border-white hover:bg-white/10 hover:text-white"
+                  ),
+                })}
+              >
+                <Phone aria-hidden />
+              </a>
 
               <Link
                 href={settings.headerAction.href}

@@ -61,7 +61,7 @@ export default function ContactLoading() {
                 <Skeleton className="h-3.5 w-24 rounded-badge" />
                 <Skeleton className="h-32 w-full rounded-xl" />
               </div>
-              <Skeleton className="mt-2 h-11 w-44 rounded-button bg-primary/20" />
+              <Skeleton className="mt-2 h-11 w-44 rounded-button bg-secondary/75" />
             </div>
           </div>
         </div>

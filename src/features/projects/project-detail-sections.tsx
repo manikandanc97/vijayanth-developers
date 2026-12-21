@@ -5,6 +5,7 @@ import { FaqList } from "@/components/shared/faq-list";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { ProjectCard } from "@/features/projects/project-card";
+import { revealIndex } from "@/lib/motion";
 import { isSafeHttpsUrl } from "@/lib/validation/urls";
 import { cn } from "@/lib/utils";
 import type {
@@ -130,9 +131,11 @@ export function ProjectSnapshotBar({
       className="bg-primary py-section-sm text-primary-foreground"
     >
       <div className={cn("page-container grid gap-6 md:gap-8", gridColsClass)}>
-        {items.map((item) => (
+        {items.map((item, index) => (
           <div
             key={`${item.label}-${item.value}`}
+            data-reveal="subtle"
+            style={revealIndex(index)}
             className="border-l border-primary-foreground/20 pl-5"
           >
             <p className="type-label text-secondary">{item.label}</p>
@@ -215,7 +218,7 @@ export function ProjectHighlightsSection({
   return (
     <section aria-labelledby="project-highlights-heading" className="bg-secondary py-section">
       <div className="page-container">
-        <div className="max-w-2xl">
+        <div data-reveal="left" className="max-w-2xl">
           <p className="type-label text-electric">{labels.highlightsEyebrow}</p>
           <h2 id="project-highlights-heading" className="mt-3 type-h2 text-primary">
             {labels.highlightsHeading}
@@ -226,6 +229,8 @@ export function ProjectHighlightsSection({
           {validHighlights.map((item, index) => (
             <div
               key={`${item.title}-${index}`}
+              data-reveal="subtle"
+              style={revealIndex(index % 6)}
               className="flex h-full flex-col rounded-card border border-border/80 bg-surface-raised p-6 shadow-xs"
             >
               <span
@@ -268,7 +273,7 @@ export function ProjectLocationSection({
   return (
     <section aria-labelledby="project-location-heading" className="bg-secondary py-section">
       <div className="page-container">
-        <div className="max-w-2xl">
+        <div data-reveal="left" className="max-w-2xl">
           <p className="type-label text-electric">{labels.locationEyebrow}</p>
           <h2 id="project-location-heading" className="mt-3 type-h2 text-primary">
             {labels.locationHeading}
@@ -277,7 +282,7 @@ export function ProjectLocationSection({
 
         <div className={cn("mt-8 grid gap-8", hasBoth && "lg:grid-cols-[0.58fr_0.42fr] lg:items-start")}>
           {mapUrl ? (
-            <div className="overflow-hidden rounded-card border border-border bg-surface-raised shadow-xs">
+            <div data-reveal="left" className="overflow-hidden rounded-card border border-border bg-surface-raised shadow-xs">
               <iframe
                 src={mapUrl}
                 title={`Map for ${projectTitle}`}
@@ -289,7 +294,11 @@ export function ProjectLocationSection({
           ) : null}
 
           {landmarks.length > 0 ? (
-            <div className="rounded-card border border-border/80 bg-surface-raised p-6 sm:p-7">
+            <div
+              data-reveal="right"
+              style={revealIndex(1)}
+              className="rounded-card border border-border/80 bg-surface-raised p-6 sm:p-7"
+            >
               <h3 className="type-h3 text-primary">{labels.landmarksHeading}</h3>
               <ul className="mt-5 divide-y divide-border/70">
                 {landmarks.map((landmark) => (
@@ -359,7 +368,7 @@ export function ExploreOtherProjects({
     <section aria-labelledby="explore-other-projects-heading" className="bg-secondary py-section">
       <div className="page-container">
         <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
-          <div>
+          <div data-reveal="left">
             <p className="type-label text-electric">{labels.exploreOtherEyebrow}</p>
             <h2 id="explore-other-projects-heading" className="mt-3 type-h2 text-primary">
               {labels.exploreOtherHeading}
@@ -367,6 +376,8 @@ export function ExploreOtherProjects({
           </div>
           <Link
             href="/projects"
+            data-reveal="subtle"
+            style={revealIndex(1)}
             className="group/link inline-flex items-center gap-1.5 rounded-sm type-button font-medium text-primary transition-colors duration-(--duration-fast) hover:text-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
             <span>{labels.allProjects}</span>
@@ -379,13 +390,19 @@ export function ExploreOtherProjects({
 
         <div className="mt-8 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
           {projects.map((otherProject, index) => (
-            <ProjectCard
+            <div
               key={otherProject.id}
-              project={otherProject}
-              labels={labels}
-              index={index}
-              headingLevel="h3"
-            />
+              data-reveal="subtle"
+              style={revealIndex(index)}
+              className="h-full"
+            >
+              <ProjectCard
+                project={otherProject}
+                labels={labels}
+                index={index}
+                headingLevel="h3"
+              />
+            </div>
           ))}
         </div>
       </div>

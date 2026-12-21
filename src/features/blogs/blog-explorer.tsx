@@ -6,6 +6,7 @@ import { ArrowRight } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ArticleMeta } from "@/features/blogs/article-meta";
+import { revealIndex } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import type { BlogArticle, BlogCategory, BlogsPageContent } from "@/types/content";
 
@@ -21,6 +22,7 @@ export function BlogExplorer({
 }) {
   const [activeCategory, setActiveCategory] = useState<"all" | BlogCategory>("all");
   const [visibleCount, setVisibleCount] = useState(INITIAL_GRID_COUNT);
+  const [hasInteracted, setHasInteracted] = useState(false);
 
   const categoryCounts = useMemo(() => {
     const counts = new Map<BlogCategory, number>();
@@ -58,6 +60,7 @@ export function BlogExplorer({
     content.categories.find((item) => item.id === id)?.label ?? id;
 
   const handleSelectCategory = (next: "all" | BlogCategory) => {
+    setHasInteracted(true);
     setActiveCategory(next);
     setVisibleCount(INITIAL_GRID_COUNT);
   };
@@ -75,7 +78,7 @@ export function BlogExplorer({
     <div className="bg-background">
       {/* Minimal Horizontal Underline Category Tabs */}
       <section aria-label={content.categoryFilterLabel} className="pt-10 md:pt-14">
-        <div className="page-container">
+        <div data-reveal="subtle" className="page-container">
           <Tabs
             value={activeCategory}
             onValueChange={(next) => handleSelectCategory(next as "all" | BlogCategory)}
@@ -132,7 +135,7 @@ export function BlogExplorer({
         >
           <div className="page-container">
             <article className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
-              <div className="lg:col-span-7">
+              <div data-image-reveal="" className="lg:col-span-7">
                 <Link
                   href={`/blogs/${featured.slug}`}
                   className="group relative block aspect-[16/10] w-full overflow-hidden rounded-2xl bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
@@ -149,7 +152,12 @@ export function BlogExplorer({
                 </Link>
               </div>
 
-              <div className="flex flex-col items-start lg:col-span-5">
+              <div
+                data-reveal="right"
+                data-revealed={hasInteracted ? "" : undefined}
+                style={revealIndex(1)}
+                className="flex flex-col items-start lg:col-span-5"
+              >
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-electric">
                   {getCategoryLabel(featured.category)}
                 </p>
@@ -204,8 +212,14 @@ export function BlogExplorer({
               )}
             >
               <div className="grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
-                {visibleGridArticles.map((article) => (
-                  <article key={article.id} className="group flex flex-col">
+                {visibleGridArticles.map((article, index) => (
+                  <article
+                    key={article.id}
+                    data-reveal="subtle"
+                    data-revealed={hasInteracted || index >= INITIAL_GRID_COUNT ? "" : undefined}
+                    style={revealIndex(index % 6)}
+                    className="group flex flex-col"
+                  >
                     <Link
                       href={`/blogs/${article.slug}`}
                       className="relative block aspect-[4/3] w-full overflow-hidden rounded-xl bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
@@ -248,10 +262,13 @@ export function BlogExplorer({
               </div>
 
               {hasMore ? (
-                <div className="mt-14 flex justify-center">
+                <div data-reveal="subtle" className="mt-14 flex justify-center">
                   <button
                     type="button"
-                    onClick={() => setVisibleCount((prev) => prev + LOAD_MORE_STEP)}
+                    onClick={() => {
+                      setHasInteracted(true);
+                      setVisibleCount((prev) => prev + LOAD_MORE_STEP);
+                    }}
                     className="inline-flex cursor-pointer items-center justify-center rounded-full border border-primary/30 bg-transparent px-7 py-3 text-sm font-medium text-primary transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                   >
                     {content.loadMoreLabel ?? "Load More Articles"}
@@ -266,7 +283,7 @@ export function BlogExplorer({
       {/* Closing Forest Green Strip */}
       <section aria-labelledby="blogs-closing-heading" className="pb-16 md:pb-24">
         <div className="page-container">
-          <div className="flex flex-col gap-6 rounded-2xl bg-primary px-7 py-9 text-primary-foreground sm:px-10 sm:py-11 lg:flex-row lg:items-center lg:justify-between lg:px-12">
+          <div data-reveal="" className="flex flex-col gap-6 rounded-2xl bg-primary px-7 py-9 text-primary-foreground sm:px-10 sm:py-11 lg:flex-row lg:items-center lg:justify-between lg:px-12">
             <div className="max-w-xl">
               <h2
                 id="blogs-closing-heading"

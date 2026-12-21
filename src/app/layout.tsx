@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Inter } from "next/font/google";
+import { BrandPreloader } from "@/components/shared/brand-preloader";
+import { NavigationProgress } from "@/components/shared/navigation-progress";
 import { getSiteSettings } from "@/lib/data/content";
 import "./globals.css";
 
@@ -41,7 +43,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       data-scroll-behavior="smooth"
       className={`${cormorant.variable} ${inter.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col">{children}</body>
+      <body className="flex min-h-full flex-col">
+        <BrandPreloader />
+        <NavigationProgress />
+        {children}
+      </body>
     </html>
   );
 }

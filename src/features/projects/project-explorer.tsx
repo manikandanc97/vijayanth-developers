@@ -12,6 +12,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { ProjectCard } from "@/features/projects/project-card";
+import { revealIndex } from "@/lib/motion";
 import type { ProjectItem, ProjectLabels, ProjectStatus } from "@/types/content";
 
 const statuses: ("all" | ProjectStatus)[] = ["all", "ongoing", "completed", "upcoming"];
@@ -29,6 +30,7 @@ export function ProjectExplorer({
 }) {
   const [status, setStatus] = useState<"all" | ProjectStatus>("all");
   const [location, setLocation] = useState("all");
+  const [hasInteracted, setHasInteracted] = useState(false);
 
   const locations = useMemo(
     () => [...new Set(projects.flatMap((project) => (project.location ? [project.location] : [])))],
@@ -48,13 +50,19 @@ export function ProjectExplorer({
   return (
     <div>
       {/* Filter toolbar */}
-      <div className="flex flex-col gap-5 border-b border-border pb-6 lg:flex-row lg:items-center lg:justify-between">
+      <div
+        data-reveal="subtle"
+        className="flex flex-col gap-5 border-b border-border pb-6 lg:flex-row lg:items-center lg:justify-between"
+      >
         <div role="group" aria-label={labels.statusFilterLabel} className="flex flex-wrap items-center gap-2">
           {statuses.map((item) => (
             <FilterPill
               key={item}
               pressed={status === item}
-              onClick={() => setStatus(item)}
+              onClick={() => {
+                setHasInteracted(true);
+                setStatus(item);
+              }}
               className="capitalize"
             >
               {item === "all" ? labels.allProjects : item}
@@ -69,7 +77,10 @@ export function ProjectExplorer({
             </span>
             <Select
               value={location}
-              onValueChange={(value) => setLocation(value ?? "all")}
+              onValueChange={(value) => {
+                setHasInteracted(true);
+                setLocation(value ?? "all");
+              }}
             >
               <SelectTrigger
                 size="sm"
@@ -100,22 +111,31 @@ export function ProjectExplorer({
       {filtered.length ? (
         <div className="mt-10 grid gap-7 md:grid-cols-2 xl:grid-cols-3">
           {filtered.map((project, index) => (
-            <ProjectCard
+            <div
               key={project.id}
-              project={project}
-              labels={labels}
-              index={index}
-              headingLevel="h2"
-            />
+              data-reveal="subtle"
+              data-revealed={hasInteracted ? "" : undefined}
+              style={revealIndex(index % 6)}
+              className="h-full"
+            >
+              <ProjectCard
+                project={project}
+                labels={labels}
+                index={index}
+                headingLevel="h2"
+              />
+            </div>
           ))}
         </div>
       ) : (
-        <EmptyState
-          headingLevel="h2"
-          heading={emptyHeading}
-          lead={emptyLead}
-          className="mt-10 rounded-card border border-border bg-secondary px-6 py-16"
-        />
+        <div data-reveal="subtle" data-revealed={hasInteracted ? "" : undefined}>
+          <EmptyState
+            headingLevel="h2"
+            heading={emptyHeading}
+            lead={emptyLead}
+            className="mt-10 rounded-card border border-border bg-secondary px-6 py-16"
+          />
+        </div>
       )}
     </div>
   );

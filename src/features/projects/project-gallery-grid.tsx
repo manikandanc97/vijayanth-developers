@@ -6,6 +6,7 @@ import { Maximize2 } from "lucide-react";
 import { LightboxDialog, type LightboxSlide } from "@/components/shared/gallery-lightbox";
 import { useLightboxDialog } from "@/components/shared/use-lightbox-dialog";
 import { Badge } from "@/components/ui/badge";
+import { revealIndex } from "@/lib/motion";
 import type { ProjectGalleryItem, ProjectLabels } from "@/types/content";
 
 export function ProjectGalleryGrid({
@@ -46,7 +47,7 @@ export function ProjectGalleryGrid({
   return (
     <section aria-labelledby="project-gallery-heading" className="bg-background py-section">
       <div className="page-container">
-        <div className="flex flex-col items-start gap-2">
+        <div data-reveal="left" className="flex flex-col items-start gap-2">
           <h2 id="project-gallery-heading" className="type-h2 text-primary">
             {heading}
           </h2>
@@ -57,6 +58,8 @@ export function ProjectGalleryGrid({
             <button
               key={`${item.src}-${index}`}
               type="button"
+              data-reveal="gallery"
+              style={revealIndex(index % 6)}
               onClick={() => openLightbox(index)}
               aria-label={`Zoom image: ${item.alt}`}
               aria-haspopup="dialog"

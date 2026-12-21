@@ -3,29 +3,29 @@ import { Skeleton } from "@/components/ui/skeleton";
 export default function HomeLoading() {
   return (
     <div aria-busy="true" aria-label="Loading homepage" className="min-h-dvh bg-background">
-      {/* Full-bleed Forest Green hero skeleton */}
-      <section className="relative overflow-hidden bg-primary text-primary-foreground">
+      {/* Full-bleed calm warm-sand hero skeleton */}
+      <section className="relative overflow-hidden border-b border-border bg-secondary/35">
         <div className="page-container flex min-h-[100svh] flex-col justify-between pt-24 pb-8 sm:pt-28 sm:pb-10 lg:pt-32 lg:pb-12">
           <div className="my-auto max-w-2xl space-y-6 py-6 lg:py-8">
-            <Skeleton className="h-3.5 w-36 rounded-badge bg-secondary/25" />
+            <Skeleton className="h-3.5 w-36 rounded-badge bg-secondary/60" />
             <div className="space-y-3">
-              <Skeleton className="h-12 w-full max-w-xl rounded-xl bg-primary-foreground/20 sm:h-16" />
-              <Skeleton className="h-12 w-4/5 max-w-md rounded-xl bg-primary-foreground/20 sm:h-16" />
+              <Skeleton className="h-12 w-full max-w-xl rounded-xl bg-background/80 sm:h-16" />
+              <Skeleton className="h-12 w-4/5 max-w-md rounded-xl bg-background/80 sm:h-16" />
             </div>
             <div className="space-y-2">
-              <Skeleton className="h-5 w-full max-w-lg rounded-md bg-primary-foreground/15" />
-              <Skeleton className="h-5 w-3/4 max-w-md rounded-md bg-primary-foreground/15" />
+              <Skeleton className="h-5 w-full max-w-lg rounded-md bg-secondary/60" />
+              <Skeleton className="h-5 w-3/4 max-w-md rounded-md bg-secondary/60" />
             </div>
             <div className="flex flex-wrap gap-3 pt-2">
-              <Skeleton className="h-12 w-40 rounded-button bg-secondary/30" />
-              <Skeleton className="h-12 w-36 rounded-button bg-primary-foreground/15" />
+              <Skeleton className="h-12 w-40 rounded-button bg-secondary/75" />
+              <Skeleton className="h-12 w-36 rounded-button bg-background/80" />
             </div>
           </div>
-          <div className="flex items-center justify-between gap-4 border-t border-primary-foreground/15 pt-6">
-            <Skeleton className="h-4 w-24 rounded-badge bg-primary-foreground/15" />
+          <div className="flex items-center justify-between gap-4 border-t border-border pt-6">
+            <Skeleton className="h-4 w-24 rounded-badge bg-secondary/60" />
             <div className="flex gap-2">
-              <Skeleton className="size-10 rounded-full bg-primary-foreground/15" />
-              <Skeleton className="size-10 rounded-full bg-primary-foreground/15" />
+              <Skeleton className="size-10 rounded-full bg-background/80" />
+              <Skeleton className="size-10 rounded-full bg-background/80" />
             </div>
           </div>
         </div>
@@ -46,14 +46,14 @@ export default function HomeLoading() {
           </div>
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
             <Skeleton className="aspect-[16/10] w-full rounded-image lg:col-span-9 lg:aspect-auto lg:h-[400px]" />
-            <div className="flex flex-col justify-between gap-6 rounded-card bg-primary p-6 lg:col-span-3 lg:h-[400px]">
-              <Skeleton className="h-3 w-20 rounded-badge bg-primary-foreground/15" />
+            <div className="flex flex-col justify-between gap-6 rounded-card border border-border bg-secondary/45 p-6 lg:col-span-3 lg:h-[400px]">
+              <Skeleton className="h-3 w-20 rounded-badge bg-background/80" />
               <div className="space-y-3">
-                <Skeleton className="h-7 w-full rounded-md bg-primary-foreground/20" />
-                <Skeleton className="h-7 w-3/4 rounded-md bg-primary-foreground/20" />
-                <Skeleton className="h-4 w-full rounded-md bg-primary-foreground/15" />
+                <Skeleton className="h-7 w-full rounded-md bg-background/80" />
+                <Skeleton className="h-7 w-3/4 rounded-md bg-background/80" />
+                <Skeleton className="h-4 w-full rounded-md bg-secondary/60" />
               </div>
-              <Skeleton className="h-10 w-10 rounded-full bg-secondary/25" />
+              <Skeleton className="h-10 w-10 rounded-full bg-background/80" />
             </div>
           </div>
         </div>

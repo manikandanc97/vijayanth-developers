@@ -25,6 +25,7 @@ import {
   getSiteSettings,
 } from "@/lib/data/content";
 import { formatPublicationDate } from "@/lib/format";
+import { revealIndex } from "@/lib/motion";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { buildBreadcrumbJsonLd } from "@/lib/seo/structured-data";
 import { cn } from "@/lib/utils";
@@ -243,7 +244,7 @@ export default async function BlogDetailPage({ params }: BlogPageProps) {
               {hasStructuredSections ? (
                 <div className={cn("space-y-12", article.introParagraph && "mt-10 border-t border-secondary pt-10")}>
                   {structuredSections.map((section) => (
-                    <section key={section.id} id={section.id} className="scroll-mt-28">
+                    <section key={section.id} id={section.id} data-reveal="subtle" className="scroll-mt-28">
                       <h2 className="font-heading text-2xl font-semibold leading-snug text-primary md:text-[1.75rem]">
                         {section.heading}
                       </h2>
@@ -256,6 +257,8 @@ export default async function BlogDetailPage({ params }: BlogPageProps) {
                           {section.checklistItems.map((item, itemIdx) => (
                             <div
                               key={`${section.id}-item-${itemIdx}`}
+                              data-reveal="subtle"
+                              style={revealIndex(itemIdx % 4)}
                               className="rounded-xl border border-secondary bg-surface-raised p-5 transition-colors hover:border-primary/25"
                             >
                               <div className="flex items-start gap-3">
@@ -279,7 +282,10 @@ export default async function BlogDetailPage({ params }: BlogPageProps) {
                   ))}
                 </div>
               ) : (
-                <div className={cn(article.introParagraph && "mt-10 border-t border-secondary pt-10")}>
+                <div
+                  data-reveal="subtle"
+                  className={cn(article.introParagraph && "mt-10 border-t border-secondary pt-10")}
+                >
                   <ArticleBody blocks={article.body} />
                 </div>
               )}
@@ -288,6 +294,7 @@ export default async function BlogDetailPage({ params }: BlogPageProps) {
               {article.keyTakeaway?.text ? (
                 <aside
                   aria-label={article.keyTakeaway.label || "Key Takeaway"}
+                  data-reveal="subtle"
                   className="mt-12 rounded-r-xl border-l-4 border-primary bg-secondary/45 p-6 md:p-7"
                 >
                   <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-primary">
@@ -311,6 +318,7 @@ export default async function BlogDetailPage({ params }: BlogPageProps) {
               {hasStructuredSections ? (
                 <nav
                   aria-label="In this article"
+                  data-reveal="right"
                   className="rounded-xl border border-secondary bg-surface-raised p-5"
                 >
                   <p className="type-label text-primary/70">In This Article</p>
@@ -333,7 +341,11 @@ export default async function BlogDetailPage({ params }: BlogPageProps) {
               ) : null}
 
               {/* Dark Forest Green Advisory CTA Card */}
-              <div className="rounded-xl bg-primary p-6 text-primary-foreground shadow-sm">
+              <div
+                data-reveal="right"
+                style={revealIndex(1)}
+                className="rounded-xl bg-primary p-6 text-primary-foreground shadow-sm"
+              >
                 <p className="type-label text-secondary/80">Advisory Support</p>
                 <h2 className="mt-2 font-heading text-xl font-semibold leading-snug text-primary-foreground">
                   {sidebarCta.heading}
@@ -379,14 +391,18 @@ export default async function BlogDetailPage({ params }: BlogPageProps) {
       {related.length > 0 ? (
         <section aria-labelledby="related-articles-heading" className="border-t border-secondary bg-secondary/50 py-section">
           <div className="page-container">
-            <p className="type-label text-electric">{content.relatedEyebrow}</p>
-            <h2 id="related-articles-heading" className="mt-2 font-heading text-3xl font-semibold text-primary">
-              {content.relatedHeading}
-            </h2>
+            <div data-reveal="left">
+              <p className="type-label text-electric">{content.relatedEyebrow}</p>
+              <h2 id="related-articles-heading" className="mt-2 font-heading text-3xl font-semibold text-primary">
+                {content.relatedHeading}
+              </h2>
+            </div>
             <div className={cn("mt-8 grid gap-6", relatedGridClass)}>
-              {related.map((item) => (
+              {related.map((item, index) => (
                 <article
                   key={item.id}
+                  data-reveal="subtle"
+                  style={revealIndex(index)}
                   className="flex h-full flex-col overflow-hidden rounded-xl border border-secondary bg-surface-raised transition-shadow hover:shadow-sm"
                 >
                   <Link

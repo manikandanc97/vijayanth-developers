@@ -40,6 +40,9 @@
 
   --danger-600: #b3261e;
   --danger-300: #ff9a8f;
+
+  --gold-500: #d4af37; /* Subtle editorial gold accent (preloader & progress bar) */
+  --gold-300: #e7c96d;
 }
 
 /* ---------- 2. Semantic tokens: light (sand) ---------- */
@@ -74,6 +77,10 @@
   --electric-hover: var(--electric-700);
   --electric-foreground: #ffffff;
   --electric-subtle: var(--electric-100);
+
+  /* Editorial gold accent for brand preloader and navigation progress bar. */
+  --gold: var(--gold-500);
+  --gold-light: var(--gold-300);
 
   --destructive: var(--danger-600);
   --destructive-foreground: #ffffff;
@@ -199,6 +206,8 @@
   --color-electric-hover: var(--electric-hover);
   --color-electric-foreground: var(--electric-foreground);
   --color-electric-subtle: var(--electric-subtle);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
@@ -903,4 +912,49 @@
     translate: 0 var(--parallax-y, 0px);
   }
 
+}
+
+/* ---------- Brand preloader & soft-navigation progress ---------- */
+@keyframes preloader-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(300%);
+  }
+}
+
+.preloader-backdrop {
+  background-color: var(--forest-800);
+  background-image: radial-gradient(
+    circle at 50% 48%,
+    color-mix(in srgb, var(--gold) 12%, var(--forest-700) 45%) 0%,
+    var(--forest-800) 58%,
+    var(--forest-950) 100%
+  );
+}
+
+.preloader-shimmer-track {
+  background-color: color-mix(in srgb, var(--sand-200) 18%, transparent);
+}
+
+.preloader-shimmer-bar {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--gold) 45%,
+    var(--gold-light) 55%,
+    transparent 100%
+  );
+  animation: preloader-shimmer 1.35s var(--ease-reveal) infinite;
+}
+
+.nav-progress-bar {
+  background: linear-gradient(
+    90deg,
+    var(--gold) 0%,
+    var(--gold-light) 50%,
+    var(--sand-200) 100%
+  );
+  box-shadow: 0 0 8px color-mix(in srgb, var(--gold) 45%, transparent);
 }

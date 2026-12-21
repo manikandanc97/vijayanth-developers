@@ -5,6 +5,7 @@ import Image from "next/image";
 import { LightboxDialog, type LightboxSlide } from "@/components/shared/gallery-lightbox";
 import { useLightboxDialog } from "@/components/shared/use-lightbox-dialog";
 import { Button } from "@/components/ui/button";
+import { revealIndex } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import type { GalleryPageContent, PublicGalleryItem } from "@/types/content";
 
@@ -13,11 +14,13 @@ const LOAD_MORE_STEP = 10;
 
 interface MasonryCardProps {
   item: PublicGalleryItem;
+  index: number;
+  isLoadedBatch: boolean;
   isActive: boolean;
   onOpen: () => void;
 }
 
-function MasonryCard({ item, isActive, onOpen }: MasonryCardProps) {
+function MasonryCard({ item, index, isLoadedBatch, isActive, onOpen }: MasonryCardProps) {
   const [isLoaded, setIsLoaded] = useState(false);
 
   const handleImgRef = useCallback((node: HTMLImageElement | null) => {
@@ -29,6 +32,9 @@ function MasonryCard({ item, isActive, onOpen }: MasonryCardProps) {
   return (
     <button
       type="button"
+      data-reveal="subtle"
+      data-revealed={isLoadedBatch ? "" : undefined}
+      style={revealIndex(index % 6)}
       onClick={onOpen}
       aria-label={`View image: ${item.caption}`}
       aria-haspopup="dialog"
@@ -111,6 +117,8 @@ export function GalleryExplorer({ content }: { content: GalleryPageContent }) {
           <MasonryCard
             key={item.id}
             item={item}
+            index={index}
+            isLoadedBatch={index >= INITIAL_BATCH_SIZE}
             isActive={activeIndex === index}
             onOpen={() => openLightbox(index)}
           />
@@ -118,7 +126,7 @@ export function GalleryExplorer({ content }: { content: GalleryPageContent }) {
       </div>
 
       {hasMore ? (
-        <div className="mt-10 flex flex-col items-center gap-3">
+        <div data-reveal="subtle" className="mt-10 flex flex-col items-center gap-3">
           <Button type="button" size="lg" onClick={handleLoadMore}>
             Load More
           </Button>

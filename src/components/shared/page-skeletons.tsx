@@ -19,19 +19,19 @@ export function PageBannerSkeleton() {
   );
 }
 
-/** Reusable Forest Green closing CTA band skeleton matching `ContactSection`. */
+/** Reusable warm-sand closing CTA band skeleton matching `ContactSection`. */
 function ContactCtaSkeleton() {
   return (
-    <section aria-hidden="true" className="bg-primary py-section">
+    <section aria-hidden="true" className="border-t border-border bg-secondary/45 py-section">
       <div className="page-container flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-2xl space-y-4">
-          <Skeleton className="h-3.5 w-28 rounded-badge bg-primary-foreground/15" />
-          <Skeleton className="h-10 w-72 rounded-xl bg-primary-foreground/20 sm:w-96" />
-          <Skeleton className="h-5 w-full max-w-lg rounded-xl bg-primary-foreground/15" />
+          <Skeleton className="h-3.5 w-28 rounded-badge bg-background/80" />
+          <Skeleton className="h-10 w-72 rounded-xl bg-background/80 sm:w-96" />
+          <Skeleton className="h-5 w-full max-w-lg rounded-xl bg-secondary/60" />
         </div>
         <div className="flex flex-wrap gap-3">
-          <Skeleton className="h-11 w-36 rounded-button bg-secondary/25" />
-          <Skeleton className="h-11 w-32 rounded-button bg-primary-foreground/15" />
+          <Skeleton className="h-11 w-36 rounded-button bg-secondary/75" />
+          <Skeleton className="h-11 w-32 rounded-button bg-background/80" />
         </div>
       </div>
     </section>
@@ -139,12 +139,12 @@ export function ProjectDetailSkeleton() {
       </section>
 
       {/* Snapshot bar */}
-      <section className="bg-primary py-8">
+      <section className="border-y border-border bg-secondary/45 py-8">
         <div className="page-container grid grid-cols-2 gap-6 lg:grid-cols-4">
           {Array.from({ length: 4 }).map((_, i) => (
             <div key={i} className="space-y-2">
-              <Skeleton className="h-3 w-20 rounded-badge bg-primary-foreground/15" />
-              <Skeleton className="h-6 w-32 rounded-md bg-primary-foreground/20" />
+              <Skeleton className="h-3 w-20 rounded-badge bg-secondary/70" />
+              <Skeleton className="h-6 w-32 rounded-md bg-background/80" />
             </div>
           ))}
         </div>

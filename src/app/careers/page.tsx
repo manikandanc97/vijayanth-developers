@@ -9,6 +9,7 @@ import { SectionHeading } from "@/components/shared/section-heading";
 import { buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { getCareersPageContent, getPublishedJobs, getSiteSettings } from "@/lib/data/content";
+import { revealIndex } from "@/lib/motion";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { buildBreadcrumbJsonLd } from "@/lib/seo/structured-data";
 
@@ -41,9 +42,10 @@ export default async function CareersPage() {
                 heading={content.heading}
                 placeholderLabel={content.eyebrow}
                 eyebrowClassName="text-electric"
+                revealVariant="left"
                 className="gap-3 lg:col-span-7"
               />
-              <div className="lg:col-span-5" data-reveal="up">
+              <div className="lg:col-span-5" data-reveal="right" style={revealIndex(1)}>
                 <p className="type-lead text-foreground/75 lg:max-w-md lg:justify-self-end">{content.lead}</p>
               </div>
             </div>
@@ -52,7 +54,8 @@ export default async function CareersPage() {
               {content.values.map((value, index) => (
                 <Card
                   key={value.id}
-                  data-reveal="up"
+                  data-reveal="subtle"
+                  style={revealIndex(index)}
                   className="gap-0 border-primary/10 bg-background p-8"
                 >
                   <span className="type-meta text-electric">{String(index + 1).padStart(2, "0")}</span>
@@ -72,15 +75,17 @@ export default async function CareersPage() {
               heading={content.jobsHeading}
               placeholderLabel={content.jobsEyebrow}
               eyebrowClassName="text-electric"
+              revealVariant="left"
               className="gap-3"
             />
 
             {jobs.length ? (
               <div className="mt-10 grid gap-5">
-                {jobs.map((job) => (
+                {jobs.map((job, index) => (
                   <Card
                     key={job.id}
-                    data-reveal="up"
+                    data-reveal="subtle"
+                    style={revealIndex(index)}
                     className="gap-0 border-primary/10 bg-background p-8"
                   >
                     <h3 className="type-h3 text-foreground">{job.title}</h3>
@@ -93,7 +98,8 @@ export default async function CareersPage() {
               </div>
             ) : (
               <Card
-                data-reveal="up"
+                data-reveal="subtle"
+                style={revealIndex(1)}
                 className="mt-10 flex-col justify-between gap-8 border-primary/10 bg-background p-8 md:p-12 lg:flex-row lg:items-center lg:gap-12"
               >
                 <EmptyState

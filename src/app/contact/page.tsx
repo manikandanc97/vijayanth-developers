@@ -7,6 +7,7 @@ import { PageBanner } from "@/components/shared/page-banner";
 import { PageIntro } from "@/components/shared/page-intro";
 import { ContactEnquiryForm } from "@/features/contact/contact-enquiry-form";
 import { getContactPageContent, getProjects, getServices, getSiteSettings } from "@/lib/data/content";
+import { revealIndex } from "@/lib/motion";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { buildBreadcrumbJsonLd } from "@/lib/seo/structured-data";
 
@@ -17,9 +18,23 @@ export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata({ seo: content.seo, path: PATH, siteName: settings.brandName });
 }
 
-function ContactChannel({ icon: Icon, label, value }: { icon: LucideIcon; label: string; value: string }) {
+function ContactChannel({
+  icon: Icon,
+  label,
+  value,
+  index,
+}: {
+  icon: LucideIcon;
+  label: string;
+  value: string;
+  index: number;
+}) {
   return (
-    <div className="flex items-start gap-3 rounded-card border border-border p-4">
+    <div
+      data-reveal="subtle"
+      style={revealIndex(index)}
+      className="flex items-start gap-3 rounded-card border border-border p-4"
+    >
       <Icon aria-hidden className="mt-0.5 size-5 text-electric" />
       <div>
         <p className="font-medium text-primary">{label}</p>
@@ -49,10 +64,10 @@ export default async function ContactPage() {
           <div className="page-container grid gap-12 lg:grid-cols-[0.38fr_0.62fr] lg:gap-16">
             <PageIntro eyebrow={content.eyebrow} heading={content.heading} lead={content.lead}>
               <div className="mt-9 grid gap-3">
-                <ContactChannel icon={MapPin} label={channels.regionLabel} value={settings.regionLabel ?? settings.address} />
-                <ContactChannel icon={Phone} label={channels.phoneLabel} value={verified ? settings.phone : channels.phonePending} />
-                <ContactChannel icon={Mail} label={channels.emailLabel} value={verified ? settings.email : channels.emailPending} />
-                <ContactChannel icon={MessageCircle} label={channels.whatsappLabel} value={channels.whatsappPending} />
+                <ContactChannel index={0} icon={MapPin} label={channels.regionLabel} value={settings.regionLabel ?? settings.address} />
+                <ContactChannel index={1} icon={Phone} label={channels.phoneLabel} value={verified ? settings.phone : channels.phonePending} />
+                <ContactChannel index={2} icon={Mail} label={channels.emailLabel} value={verified ? settings.email : channels.emailPending} />
+                <ContactChannel index={3} icon={MessageCircle} label={channels.whatsappLabel} value={channels.whatsappPending} />
               </div>
             </PageIntro>
             <div data-reveal="right" className="rounded-card border border-border bg-surface-raised p-6 sm:p-9">

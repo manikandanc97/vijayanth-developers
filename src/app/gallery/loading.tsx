@@ -25,8 +25,8 @@ export default function GalleryLoading() {
                 key={i}
                 className={
                   i === 0
-                    ? `h-10 ${width} rounded-button bg-primary/20`
-                    : `h-10 ${width} rounded-button`
+                    ? `h-10 ${width} rounded-button bg-secondary/75`
+                    : `h-10 ${width} rounded-button bg-secondary/60`
                 }
               />
             ))}
