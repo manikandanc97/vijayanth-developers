@@ -191,7 +191,7 @@ export const mockSiteContent: SiteContent = {
       heading: "Developing land. Building tomorrow.",
       description:
         "Vijayanth Developers is a real estate development company focused on creating well-planned residential spaces across Tamil Nadu.",
-      action: { label: "Discover Our Story", href: "/#services" },
+      action: { label: "Discover Our Story", href: "/about" },
       image: {
         src: "/images/about/plotted-development-landscape.webp",
         alt: "Illustrative view of a planned residential plotted development in Tamil Nadu with organized plots, paved internal avenue roads, and greenery",

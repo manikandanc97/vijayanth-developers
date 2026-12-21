@@ -241,7 +241,7 @@
       "description": "Vijayanth Developers is a real estate development company focused on creating well-planned residential spaces across Tamil Nadu.",
       "action": {
         "label": "Discover Our Story",
-        "href": "/#services"
+        "href": "/about"
       },
       "image": {
         "src": "/images/about/plotted-development-landscape.webp",

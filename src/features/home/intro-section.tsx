@@ -1,4 +1,5 @@
 import Image from "next/image"
+import Link from "next/link"
 import { ArrowUpRight, Building2, LayoutGrid, MapPin } from "lucide-react"
 import { SectionHeading } from "@/components/shared/section-heading"
 import { Badge } from "@/components/ui/badge"
@@ -121,7 +122,7 @@ export function IntroSection({
                 <p className="type-body min-w-0 flex-1 text-secondary">
                   {content.vision.description}
                 </p>
-                <a
+                <Link
                   href={content.action.href}
                   aria-label={content.action.label}
                   className="interaction-icon-trigger relative inline-flex size-8 shrink-0 items-center justify-center rounded-full border border-secondary/70 bg-transparent text-secondary transition-[color,background-color,border-color] duration-(--duration-base) ease-(--ease-standard) after:absolute after:-inset-1.5 after:rounded-full hover:border-secondary hover:bg-secondary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-primary"
@@ -130,7 +131,7 @@ export function IntroSection({
                     className="interaction-icon-northeast size-4"
                     aria-hidden="true"
                   />
-                </a>
+                </Link>
               </div>
             </div>
           </div>
