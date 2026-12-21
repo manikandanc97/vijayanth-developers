@@ -5,10 +5,17 @@ import { useRouter } from "next/navigation";
 import { ArrowDown, ArrowUp, Plus, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import { fieldClassName, Input } from "@/components/ui/input";
+import { Input } from "@/components/ui/input";
 import { FieldHint, Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { cn } from "@/lib/utils";
+import { cn, moveItem } from "@/lib/utils";
 import type { ActionResult } from "@/types/admin";
 import type { ImageAsset } from "@/types/content";
 
@@ -196,11 +203,15 @@ export function TextAreaField({
   );
 }
 
+const EMPTY_SELECT_VALUE = "__empty__";
+
 export function SelectField<T extends string>({
   value,
   onChange,
   options,
   emptyLabel,
+  placeholder,
+  disabled,
   ...props
 }: BaseFieldProps & {
   value: T | undefined;
@@ -208,23 +219,45 @@ export function SelectField<T extends string>({
   options: readonly { value: T; label: string }[];
   /** When set, adds an empty option that maps to `undefined`. */
   emptyLabel?: string;
+  placeholder?: string;
+  disabled?: boolean;
 }) {
   const id = useId();
+  const hasEmptyOption = emptyLabel !== undefined;
+  const currentValue = value ?? (hasEmptyOption ? EMPTY_SELECT_VALUE : "");
+  const selectedLabel = options.find((option) => option.value === value)?.label;
+  const displayLabel = selectedLabel ?? (hasEmptyOption ? emptyLabel : placeholder ?? "Select…");
+
   return (
     <FieldShell id={id} {...props}>
-      <select
-        id={id}
-        value={value ?? ""}
-        className={cn(fieldClassName, "h-12 cursor-pointer py-2.5 text-sm")}
-        onChange={(event) => onChange((event.target.value || undefined) as T | undefined)}
+      <Select
+        value={currentValue}
+        disabled={disabled}
+        onValueChange={(nextValue) => {
+          if (!nextValue || nextValue === EMPTY_SELECT_VALUE) {
+            onChange(undefined);
+            return;
+          }
+          onChange(nextValue as T);
+        }}
       >
-        {emptyLabel !== undefined && <option value="">{emptyLabel}</option>}
-        {options.map((option) => (
-          <option key={option.value} value={option.value}>
-            {option.label}
-          </option>
-        ))}
-      </select>
+        <SelectTrigger
+          id={id}
+          aria-describedby={props.hint ? `${id}-hint` : undefined}
+        >
+          <SelectValue>{displayLabel}</SelectValue>
+        </SelectTrigger>
+        <SelectContent>
+          {hasEmptyOption && (
+            <SelectItem value={EMPTY_SELECT_VALUE}>{emptyLabel}</SelectItem>
+          )}
+          {options.map((option) => (
+            <SelectItem key={option.value} value={option.value}>
+              {option.label}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
     </FieldShell>
   );
 }
@@ -256,10 +289,7 @@ export function RepeatableList<T>({
   emptyText?: string;
 }) {
   const move = (from: number, to: number) => {
-    const next = [...items];
-    const [moved] = next.splice(from, 1);
-    next.splice(to, 0, moved);
-    onChange(next);
+    onChange(moveItem(items, from, to));
   };
 
   return (

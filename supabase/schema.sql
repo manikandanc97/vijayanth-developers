@@ -210,6 +210,34 @@ create trigger trg_admin_credentials_updated_at
   before update on public.admin_credentials
   for each row execute function public.set_updated_at();
 
+-- Server-only admin login rate limiting table (serverless-safe). NEVER expose to anon/public.
+create table if not exists public.admin_login_attempts (
+  client_key text primary key,
+  attempt_count integer not null default 1 check (attempt_count >= 0),
+  reset_at timestamptz not null,
+  updated_at timestamptz not null default timezone('utc', now())
+);
+
+drop trigger if exists trg_admin_login_attempts_updated_at on public.admin_login_attempts;
+create trigger trg_admin_login_attempts_updated_at
+  before update on public.admin_login_attempts
+  for each row execute function public.set_updated_at();
+
+-- Server-only contact enquiries table. NEVER expose to anon/public SELECT.
+create table if not exists public.enquiries (
+  id uuid primary key default gen_random_uuid(),
+  full_name text not null,
+  phone text not null,
+  email text not null,
+  service text not null,
+  project text,
+  message text not null,
+  client_ip text,
+  created_at timestamptz not null default timezone('utc', now())
+);
+
+create index if not exists idx_enquiries_created_at on public.enquiries (created_at desc);
+
 -- 4. Row Level Security (RLS) -------------------------------------------------
 alter table public.cms_documents enable row level security;
 alter table public.site_settings enable row level security;
@@ -221,8 +249,11 @@ alter table public.blog_categories enable row level security;
 alter table public.blog_articles enable row level security;
 alter table public.cms_audit_log enable row level security;
 alter table public.admin_credentials enable row level security;
+alter table public.admin_login_attempts enable row level security;
+alter table public.enquiries enable row level security;
 
--- NOTE: Intentionally ZERO public/anon policies on `public.admin_credentials`.
+-- NOTE: Intentionally ZERO public/anon policies on `public.admin_credentials`,
+-- `public.admin_login_attempts`, and `public.enquiries`.
 -- Accessible ONLY server-side via `SUPABASE_SERVICE_ROLE_KEY`.
 
 -- Public read policies (anonymous visitors can read published content only)

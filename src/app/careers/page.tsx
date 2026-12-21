@@ -2,9 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Briefcase } from "lucide-react";
 import { PageShell } from "@/components/layout/page-shell";
+import { EmptyState } from "@/components/shared/empty-state";
 import { JsonLd } from "@/components/shared/json-ld";
 import { PageBanner } from "@/components/shared/page-banner";
+import { SectionHeading } from "@/components/shared/section-heading";
 import { buttonVariants } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import { getCareersPageContent, getPublishedJobs, getSiteSettings } from "@/lib/data/content";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { buildBreadcrumbJsonLd } from "@/lib/seo/structured-data";
@@ -32,66 +35,75 @@ export default async function CareersPage() {
         <section className="py-section">
           <div className="page-container">
             <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-12 lg:gap-12">
-              <div className="lg:col-span-7" data-reveal="up">
-                <p className="type-label text-[#6A2BE0]">{content.eyebrow}</p>
-                <h2 className="mt-3 type-h2 text-[#16261C]">{content.heading}</h2>
-              </div>
+              <SectionHeading
+                id="careers-culture-heading"
+                eyebrow={content.eyebrow}
+                heading={content.heading}
+                placeholderLabel={content.eyebrow}
+                eyebrowClassName="text-electric"
+                className="gap-3 lg:col-span-7"
+              />
               <div className="lg:col-span-5" data-reveal="up">
-                <p className="type-lead text-[#16261C]/75 lg:max-w-md lg:justify-self-end">{content.lead}</p>
+                <p className="type-lead text-foreground/75 lg:max-w-md lg:justify-self-end">{content.lead}</p>
               </div>
             </div>
 
             <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
               {content.values.map((value, index) => (
-                <article
+                <Card
                   key={value.id}
                   data-reveal="up"
-                  className="rounded-2xl border border-[#1F4430]/10 bg-[#FAF6EE] p-8"
+                  className="gap-0 border-primary/10 bg-background p-8"
                 >
-                  <span className="type-meta text-[#6A2BE0]">{String(index + 1).padStart(2, "0")}</span>
-                  <h3 className="mt-6 type-h4 text-[#16261C]">{value.title}</h3>
-                  <p className="mt-3 type-body text-[#16261C]/75">{value.description}</p>
-                </article>
+                  <span className="type-meta text-electric">{String(index + 1).padStart(2, "0")}</span>
+                  <h3 className="mt-6 type-h4 text-foreground">{value.title}</h3>
+                  <p className="mt-3 type-body text-foreground/75">{value.description}</p>
+                </Card>
               ))}
             </div>
           </div>
         </section>
 
-        <section className="bg-[#EEE5D3]/45 py-section">
+        <section className="bg-secondary/45 py-section">
           <div className="page-container">
-            <div data-reveal="up">
-              <p className="type-label text-[#6A2BE0]">{content.jobsEyebrow}</p>
-              <h2 className="mt-3 type-h2 text-[#16261C]">{content.jobsHeading}</h2>
-            </div>
+            <SectionHeading
+              id="careers-jobs-heading"
+              eyebrow={content.jobsEyebrow}
+              heading={content.jobsHeading}
+              placeholderLabel={content.jobsEyebrow}
+              eyebrowClassName="text-electric"
+              className="gap-3"
+            />
 
             {jobs.length ? (
               <div className="mt-10 grid gap-5">
                 {jobs.map((job) => (
-                  <article
+                  <Card
                     key={job.id}
                     data-reveal="up"
-                    className="rounded-2xl border border-[#1F4430]/10 bg-[#FAF6EE] p-8"
+                    className="gap-0 border-primary/10 bg-background p-8"
                   >
-                    <h3 className="type-h3 text-[#16261C]">{job.title}</h3>
-                    <p className="mt-2 type-meta text-[#16261C]/65">
+                    <h3 className="type-h3 text-foreground">{job.title}</h3>
+                    <p className="mt-2 type-meta text-foreground/65">
                       {job.department} · {job.location} · {job.employmentType}
                     </p>
-                    <p className="mt-4 type-body text-[#16261C]/80">{job.description}</p>
-                  </article>
+                    <p className="mt-4 type-body text-foreground/80">{job.description}</p>
+                  </Card>
                 ))}
               </div>
             ) : (
-              <div
+              <Card
                 data-reveal="up"
-                className="mt-10 flex flex-col justify-between gap-8 rounded-2xl border border-[#1F4430]/10 bg-[#FAF6EE] p-8 md:p-12 lg:flex-row lg:items-center lg:gap-12"
+                className="mt-10 flex-col justify-between gap-8 border-primary/10 bg-background p-8 md:p-12 lg:flex-row lg:items-center lg:gap-12"
               >
-                <div className="max-w-xl">
-                  <div className="flex size-12 items-center justify-center rounded-xl bg-[#EEE5D3]/70 text-[#1F4430]">
-                    <Briefcase aria-hidden className="size-6" />
-                  </div>
-                  <h3 className="mt-6 type-h3 text-[#16261C]">{content.emptyHeading}</h3>
-                  <p className="mt-3 type-body text-[#16261C]/75">{content.emptyLead}</p>
-                </div>
+                <EmptyState
+                  heading={content.emptyHeading}
+                  lead={content.emptyLead}
+                  icon={Briefcase}
+                  align="start"
+                  className="max-w-xl border-0 p-0"
+                  iconClassName="size-12 rounded-xl bg-secondary/70 p-3 text-primary"
+                />
 
                 <div className="flex flex-col items-start gap-3 lg:shrink-0 lg:items-end">
                   <Link
@@ -99,17 +111,16 @@ export default async function CareersPage() {
                     className={buttonVariants({
                       variant: "default",
                       size: "lg",
-                      className: "bg-[#1F4430] text-[#FAF6EE] hover:bg-[#1F4430]/90",
                     })}
                   >
                     {content.enquiryAction.label}
                     <ArrowRight aria-hidden data-icon="inline-end" />
                   </Link>
-                  <p className="text-xs leading-relaxed text-[#16261C]/60">
+                  <p className="text-xs leading-relaxed text-foreground/60">
                     General submissions do not represent an active vacancy.
                   </p>
                 </div>
-              </div>
+              </Card>
             )}
           </div>
         </section>

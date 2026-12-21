@@ -1,10 +1,11 @@
 "use client";
 
+import { useMemo } from "react";
 import Image from "next/image";
-import { ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react";
+import { Maximize2 } from "lucide-react";
+import { LightboxDialog, type LightboxSlide } from "@/components/shared/gallery-lightbox";
 import { useLightboxDialog } from "@/components/shared/use-lightbox-dialog";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import type { ProjectGalleryItem, ProjectLabels } from "@/types/content";
 
 export function ProjectGalleryGrid({
@@ -28,10 +29,19 @@ export function ProjectGalleryGrid({
     handleClose,
   } = useLightboxDialog(items.length);
 
-  if (!items.length) return null;
+  const lightboxSlides = useMemo<LightboxSlide[]>(
+    () =>
+      items.map((item) => ({
+        src: item.src,
+        alt: item.alt,
+        caption: item.alt,
+        badge: item.category,
+        badgeClassName: item.category ? "capitalize" : undefined,
+      })),
+    [items]
+  );
 
-  const currentItem = activeIndex !== null ? items[activeIndex] ?? null : null;
-  const hasMultiple = items.length > 1;
+  if (!items.length) return null;
 
   return (
     <section aria-labelledby="project-gallery-heading" className="bg-background py-section">
@@ -79,119 +89,21 @@ export function ProjectGalleryGrid({
         </div>
       </div>
 
-      <dialog
-        ref={dialogRef}
-        closedby="any"
-        aria-label={heading}
+      <LightboxDialog
+        dialogRef={dialogRef}
+        stageRef={stageRef}
+        ariaLabel={heading}
+        items={lightboxSlides}
+        activeIndex={activeIndex}
+        closeLabel={labels.closeLabel}
+        previousLabel={labels.previousLabel}
+        nextLabel={labels.nextLabel}
         onClose={handleClose}
+        onRequestClose={closeLightbox}
+        onPrev={showPrev}
+        onNext={showNext}
         onKeyDown={handleKeyDown}
-        className="m-0 h-dvh max-h-none w-dvw max-w-none bg-transparent p-4 text-primary-foreground backdrop:bg-foreground/92 backdrop:backdrop-blur-xs open:flex open:items-center open:justify-center sm:p-6"
-      >
-        {currentItem && activeIndex !== null ? (
-          <div
-            ref={stageRef}
-            className="relative flex h-full w-full max-w-6xl flex-col items-center justify-between gap-4 py-2"
-          >
-            <div className="flex w-full items-center justify-between gap-4">
-              <div className="flex items-center gap-3">
-                <span className="type-meta rounded-badge border border-primary-foreground/20 bg-foreground/75 px-3 py-1.5 text-primary-foreground tabular-nums">
-                  {activeIndex + 1} / {items.length}
-                </span>
-                {currentItem.category ? (
-                  <Badge
-                    variant="outline"
-                    className="border-primary-foreground/25 bg-foreground/75 capitalize text-primary-foreground"
-                  >
-                    {currentItem.category}
-                  </Badge>
-                ) : null}
-              </div>
-
-              <Button
-                type="button"
-                variant="secondary"
-                size="icon"
-                onClick={closeLightbox}
-                aria-label={labels.closeLabel}
-                autoFocus
-                className="border border-border/20 bg-background text-foreground hover:bg-secondary"
-              >
-                <X className="size-5" />
-              </Button>
-            </div>
-
-            <div className="relative flex min-h-0 w-full flex-1 items-center justify-center gap-3 sm:gap-5">
-              {hasMultiple ? (
-                <Button
-                  type="button"
-                  variant="secondary"
-                  size="icon"
-                  onClick={showPrev}
-                  aria-label={labels.previousLabel}
-                  className="hidden shrink-0 border border-border/20 bg-background text-foreground hover:bg-secondary sm:inline-flex"
-                >
-                  <ChevronLeft className="size-5" />
-                </Button>
-              ) : null}
-
-              <div className="relative aspect-[4/3] w-full max-w-4xl overflow-hidden rounded-image bg-foreground/50">
-                <Image
-                  src={currentItem.src}
-                  alt={currentItem.alt}
-                  fill
-                  sizes="(min-width: 1280px) 896px, 95vw"
-                  loading="eager"
-                  className="object-contain"
-                />
-              </div>
-
-              {hasMultiple ? (
-                <Button
-                  type="button"
-                  variant="secondary"
-                  size="icon"
-                  onClick={showNext}
-                  aria-label={labels.nextLabel}
-                  className="hidden shrink-0 border border-border/20 bg-background text-foreground hover:bg-secondary sm:inline-flex"
-                >
-                  <ChevronRight className="size-5" />
-                </Button>
-              ) : null}
-            </div>
-
-            <div className="flex w-full flex-col items-center gap-3">
-              <p className="type-small max-w-2xl text-center text-primary-foreground/90">
-                {currentItem.alt}
-              </p>
-
-              {hasMultiple ? (
-                <div className="flex items-center gap-3 sm:hidden">
-                  <Button
-                    type="button"
-                    variant="secondary"
-                    size="icon"
-                    onClick={showPrev}
-                    aria-label={labels.previousLabel}
-                    className="bg-background text-foreground hover:bg-secondary"
-                  >
-                    <ChevronLeft className="size-5" />
-                  </Button>
-                  <Button
-                    type="button"
-                    variant="secondary"
-                    size="icon"
-                    onClick={showNext}
-                    aria-label={labels.nextLabel}
-                    className="bg-background text-foreground hover:bg-secondary"
-                  >
-                    <ChevronRight className="size-5" />
-                  </Button>
-                </div>
-              ) : null}
-            </div>
-          </div>
-        ) : null}
-      </dialog>
+      />
     </section>
   );
 }

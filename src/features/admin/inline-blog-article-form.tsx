@@ -2,23 +2,13 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import {
-  ArrowDown,
-  ArrowLeft,
-  ArrowUp,
-  ChevronDown,
-  ChevronUp,
-  ExternalLink,
-  Plus,
-  Trash2,
-} from "lucide-react";
+import { ArrowLeft, ExternalLink, Plus, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { AdminStickyActionBar } from "@/components/admin/admin-sticky-action-bar";
 import { ConfirmDialog } from "@/components/admin/confirm-dialog";
 import {
-  FieldGrid,
   SelectField,
   TextAreaField,
   TextField,
@@ -28,37 +18,14 @@ import {
   FlatImageField,
   FlatToggleField,
 } from "@/components/admin/section-editor-shell";
+import {
+  applyPendingBlogSectionDelete,
+  BlogArticleContentFields,
+  BlogStatusSelectField,
+  type PendingBlogDelete,
+} from "@/features/admin/blog-article-fields";
 import { cn } from "@/lib/utils";
 import type { ActionResult, BlogArticleInput, BlogCategoryInput } from "@/types/admin";
-import type { BlogArticleSection, BlogChecklistItem } from "@/types/content";
-
-const STATUS_OPTIONS = [
-  { value: "published", label: "Published" },
-  { value: "draft", label: "Draft (hidden)" },
-] as const;
-
-type PendingDelete =
-  | { kind: "section"; index: number; label: string }
-  | { kind: "checklist"; sectionIndex: number; itemIndex: number; label: string }
-  | { kind: "article" }
-  | null;
-
-function slugifyHeading(value: string): string {
-  return value
-    .toLowerCase()
-    .normalize("NFKD")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "")
-    .slice(0, 100);
-}
-
-function moveItem<T>(items: T[], from: number, to: number): T[] {
-  if (to < 0 || to >= items.length || from === to) return items;
-  const next = [...items];
-  const [moved] = next.splice(from, 1);
-  next.splice(to, 0, moved);
-  return next;
-}
 
 export function InlineBlogArticleForm({
   initial,
@@ -79,8 +46,7 @@ export function InlineBlogArticleForm({
   const isNew = !initial.id;
   const [draft, setDraft] = useState<BlogArticleInput>(() => structuredClone(initial));
   const [dirty, setDirty] = useState(false);
-  const [expandedChecklist, setExpandedChecklist] = useState<Record<number, boolean>>({});
-  const [pendingDelete, setPendingDelete] = useState<PendingDelete>(null);
+  const [pendingDelete, setPendingDelete] = useState<PendingBlogDelete>(null);
   const [confirmDiscard, setConfirmDiscard] = useState(false);
   const [pending, startTransition] = useTransition();
 
@@ -92,8 +58,6 @@ export function InlineBlogArticleForm({
     });
     setDirty(true);
   };
-
-  const articleSections: BlogArticleSection[] = draft.sections ?? [];
 
   const handleBackOrCancel = () => {
     if (dirty && !pending) {
@@ -148,17 +112,7 @@ export function InlineBlogArticleForm({
       return;
     }
 
-    if (pendingDelete.kind === "section") {
-      update((d) => {
-        d.sections = (d.sections ?? []).filter((_, i) => i !== pendingDelete.index);
-      });
-    } else {
-      update((d) => {
-        const section = d.sections?.[pendingDelete.sectionIndex];
-        if (!section?.checklistItems) return;
-        section.checklistItems = section.checklistItems.filter((_, i) => i !== pendingDelete.itemIndex);
-      });
-    }
+    update((d) => applyPendingBlogSectionDelete(d, pendingDelete));
     setPendingDelete(null);
   };
 
@@ -252,11 +206,10 @@ export function InlineBlogArticleForm({
             options={categories.map((category) => ({ value: category.id, label: category.label }))}
             onChange={(v) => update((d) => void (d.category = v ?? d.category))}
           />
-          <SelectField
-            label="Status"
+          <BlogStatusSelectField
             value={draft.status}
-            options={STATUS_OPTIONS}
-            onChange={(v) => update((d) => void (d.status = v ?? "published"))}
+            fallback="published"
+            onChange={(next) => update((d) => void (d.status = next))}
           />
           <TextField
             label="Publication Date"
@@ -302,7 +255,7 @@ export function InlineBlogArticleForm({
             type="button"
             variant="outline"
             size="sm"
-            disabled={articleSections.length >= 20}
+            disabled={(draft.sections?.length ?? 0) >= 20}
             onClick={() =>
               update((d) => {
                 const nextIndex = (d.sections?.length ?? 0) + 1;
@@ -319,237 +272,15 @@ export function InlineBlogArticleForm({
           </Button>
         </div>
 
-        <TextAreaField
-          label="Intro Paragraph"
-          value={draft.introParagraph ?? ""}
-          onChange={(v) => update((d) => void (d.introParagraph = v))}
-          rows={3}
-          hint="Highlighted opening paragraph displayed above the first section."
+        <BlogArticleContentFields
+          value={draft}
+          update={update}
+          onRequestDelete={setPendingDelete}
+          variant="card"
+          showAddHeader={false}
+          introHint="Highlighted opening paragraph displayed above the first section."
+          takeawayHint="Optional callout box at the bottom of the article. Leave blank to hide it."
         />
-
-        <div className="space-y-4">
-          {articleSections.map((section, sectionIdx) => {
-            const checklist: BlogChecklistItem[] = section.checklistItems ?? [];
-            const isChecklistOpen = expandedChecklist[sectionIdx] ?? checklist.length > 0;
-
-            return (
-              <div
-                key={`inline-sec-${sectionIdx}`}
-                className="space-y-4 rounded-xl border border-secondary bg-background p-4 md:p-5"
-              >
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-secondary/70 pb-2.5">
-                  <p className="text-sm font-semibold text-primary">Section {sectionIdx + 1}</p>
-                  <div className="flex items-center gap-1">
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="icon-sm"
-                      disabled={sectionIdx === 0}
-                      aria-label={`Move section ${sectionIdx + 1} up`}
-                      onClick={() =>
-                        update((d) => {
-                          d.sections = moveItem(d.sections ?? [], sectionIdx, sectionIdx - 1);
-                        })
-                      }
-                    >
-                      <ArrowUp aria-hidden className="h-4 w-4 shrink-0" />
-                    </Button>
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="icon-sm"
-                      disabled={sectionIdx === articleSections.length - 1}
-                      aria-label={`Move section ${sectionIdx + 1} down`}
-                      onClick={() =>
-                        update((d) => {
-                          d.sections = moveItem(d.sections ?? [], sectionIdx, sectionIdx + 1);
-                        })
-                      }
-                    >
-                      <ArrowDown aria-hidden className="h-4 w-4 shrink-0" />
-                    </Button>
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="icon-sm"
-                      aria-label={`Remove section ${sectionIdx + 1}`}
-                      onClick={() =>
-                        setPendingDelete({
-                          kind: "section",
-                          index: sectionIdx,
-                          label: section.heading || `Section ${sectionIdx + 1}`,
-                        })
-                      }
-                      className="text-destructive hover:bg-destructive/10 hover:text-destructive"
-                    >
-                      <Trash2 aria-hidden className="h-4 w-4 shrink-0" />
-                    </Button>
-                  </div>
-                </div>
-
-                <TextField
-                  label="Heading"
-                  value={section.heading}
-                  onChange={(heading) =>
-                    update((d) => {
-                      const target = d.sections?.[sectionIdx];
-                      if (!target) return;
-                      target.heading = heading;
-                      target.id = slugifyHeading(heading) || `section-${sectionIdx + 1}`;
-                    })
-                  }
-                  required
-                />
-
-                <TextAreaField
-                  label="Body"
-                  value={section.body}
-                  onChange={(body) =>
-                    update((d) => {
-                      const target = d.sections?.[sectionIdx];
-                      if (target) target.body = body;
-                    })
-                  }
-                  rows={4}
-                  required
-                />
-
-                {/* Optional collapsible Checklist Points */}
-                <div className="rounded-lg border border-secondary bg-surface-raised">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setExpandedChecklist((prev) => ({
-                        ...prev,
-                        [sectionIdx]: !isChecklistOpen,
-                      }))
-                    }
-                    className="flex w-full cursor-pointer items-center justify-between gap-2 px-4 py-2.5 text-left text-sm font-medium text-foreground"
-                  >
-                    <span>
-                      Checklist Points {checklist.length > 0 ? `(${checklist.length})` : "(optional)"}
-                    </span>
-                    {isChecklistOpen ? (
-                      <ChevronUp aria-hidden className="h-4 w-4 shrink-0 text-muted-foreground" />
-                    ) : (
-                      <ChevronDown aria-hidden className="h-4 w-4 shrink-0 text-muted-foreground" />
-                    )}
-                  </button>
-
-                  {isChecklistOpen && (
-                    <div className="space-y-3 border-t border-secondary/70 p-4">
-                      {checklist.map((item, itemIdx) => (
-                        <div
-                          key={`inline-pt-${sectionIdx}-${itemIdx}`}
-                          className="space-y-3 rounded-lg border border-secondary bg-background p-3.5"
-                        >
-                          <div className="flex items-center justify-between gap-2">
-                            <span className="text-xs font-semibold uppercase tracking-wider text-primary/70">
-                              Point {itemIdx + 1}
-                            </span>
-                            <Button
-                              type="button"
-                              variant="ghost"
-                              size="icon-sm"
-                              aria-label={`Remove point ${itemIdx + 1}`}
-                              onClick={() =>
-                                setPendingDelete({
-                                  kind: "checklist",
-                                  sectionIndex: sectionIdx,
-                                  itemIndex: itemIdx,
-                                  label: item.title || `Point ${itemIdx + 1}`,
-                                })
-                              }
-                              className="text-destructive hover:bg-destructive/10 hover:text-destructive"
-                            >
-                              <Trash2 aria-hidden className="h-4 w-4 shrink-0" />
-                            </Button>
-                          </div>
-                          <FieldGrid>
-                            <TextField
-                              label="Title"
-                              value={item.title}
-                              onChange={(title) =>
-                                update((d) => {
-                                  const target = d.sections?.[sectionIdx]?.checklistItems?.[itemIdx];
-                                  if (target) target.title = title;
-                                })
-                              }
-                              required
-                            />
-                            <TextField
-                              label="Description"
-                              value={item.description}
-                              onChange={(description) =>
-                                update((d) => {
-                                  const target = d.sections?.[sectionIdx]?.checklistItems?.[itemIdx];
-                                  if (target) target.description = description;
-                                })
-                              }
-                              required
-                            />
-                          </FieldGrid>
-                        </div>
-                      ))}
-
-                      <Button
-                        type="button"
-                        variant="outline"
-                        size="sm"
-                        disabled={checklist.length >= 12}
-                        onClick={() => {
-                          setExpandedChecklist((prev) => ({ ...prev, [sectionIdx]: true }));
-                          update((d) => {
-                            const target = d.sections?.[sectionIdx];
-                            if (!target) return;
-                            target.checklistItems = [
-                              ...(target.checklistItems ?? []),
-                              { title: "", description: "" },
-                            ];
-                          });
-                        }}
-                        className="inline-flex items-center gap-2"
-                      >
-                        <Plus aria-hidden className="h-4 w-4 shrink-0" />
-                        <span>Add Checklist Point</span>
-                      </Button>
-                    </div>
-                  )}
-                </div>
-              </div>
-            );
-          })}
-
-          {articleSections.length === 0 && (
-            <div className="rounded-xl border border-dashed border-secondary bg-background p-6 text-center">
-              <p className="text-sm text-muted-foreground">
-                No sections yet. Click &ldquo;Add Section&rdquo; above to structure your article.
-              </p>
-            </div>
-          )}
-        </div>
-
-        <div className="border-t border-secondary/70 pt-5">
-          <TextAreaField
-            label="Key Takeaway (optional)"
-            value={draft.keyTakeaway?.text ?? ""}
-            onChange={(text) =>
-              update((d) => {
-                if (!text.trim()) {
-                  d.keyTakeaway = undefined;
-                } else {
-                  d.keyTakeaway = {
-                    label: d.keyTakeaway?.label || "Key Takeaway",
-                    ...(d.keyTakeaway?.heading ? { heading: d.keyTakeaway.heading } : {}),
-                    text,
-                  };
-                }
-              })
-            }
-            rows={3}
-            hint="Optional callout box at the bottom of the article. Leave blank to hide it."
-          />
-        </div>
       </section>
 
       {/* Shared viewport-pinned bottom action bar */}

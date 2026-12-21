@@ -59,7 +59,14 @@ export default async function ContactPage() {
               <h2 className="type-h2 text-primary">{content.formHeading}</h2>
               <p className="mt-3 text-muted-foreground">{content.formLead}</p>
               <div className="mt-8">
-                <ContactEnquiryForm services={services} projects={projects} labels={content.form} unavailableMessage={content.unavailableMessage} />
+                <ContactEnquiryForm
+                  services={services}
+                  projects={projects}
+                  labels={content.form}
+                  unavailableMessage={content.unavailableMessage}
+                  whatsappNumber={settings.whatsappNumber}
+                  whatsappMessage={settings.whatsappMessage}
+                />
               </div>
             </div>
           </div>

@@ -1,8 +1,9 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { Eye, EyeOff, KeyRound, Loader2, ShieldCheck, X } from "lucide-react";
+import { AlertCircle, Eye, EyeOff, KeyRound, Loader2, ShieldCheck, X } from "lucide-react";
 import { toast } from "sonner";
+import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -278,9 +279,10 @@ export function AccountSecuritySection({
       </div>
 
       {error && (
-        <p role="alert" className="rounded-xl border border-destructive/25 bg-destructive/5 px-4 py-3 text-sm font-medium text-destructive">
-          {error}
-        </p>
+        <Alert variant="destructive">
+          <AlertCircle aria-hidden className="size-4" />
+          <AlertDescription className="font-medium">{error}</AlertDescription>
+        </Alert>
       )}
 
       <div className="flex flex-wrap items-center justify-end gap-2.5 border-t border-primary/10 pt-5">

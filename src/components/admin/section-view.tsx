@@ -3,6 +3,7 @@
 import { useState, type ReactNode } from "react";
 import Image from "next/image";
 import { ArrowUpRight, ImageOff } from "lucide-react";
+import { Separator } from "@/components/ui/separator";
 import { isPreviewableImageSrc } from "@/components/admin/image-src";
 import { cn } from "@/lib/utils";
 import type { ActionLink, ImageAsset } from "@/types/content";
@@ -40,25 +41,25 @@ export function ViewField({
 
   return (
     <div className={cn("min-w-0 grid content-start gap-1.5", className)}>
-      <p className="type-label text-[#1F4430]/55">{label}</p>
+      <p className="type-label text-primary/55">{label}</p>
       {isEmpty ? (
-        <p className="text-sm italic text-[#16261C]/40">{empty}</p>
+        <p className="text-sm italic text-foreground/40">{empty}</p>
       ) : as === "heading" ? (
-        <p className="font-heading text-xl font-semibold leading-snug text-[#16261C] md:text-2xl">
+        <p className="font-heading text-xl font-semibold leading-snug text-foreground md:text-2xl">
           {stringValue}
         </p>
       ) : as === "accent" ? (
-        <p className="font-heading text-xl italic leading-snug text-[#1F4430] md:text-2xl">
+        <p className="font-heading text-xl italic leading-snug text-primary md:text-2xl">
           {stringValue}
         </p>
       ) : as === "body" ? (
-        <p className="text-sm leading-relaxed whitespace-pre-line text-[#16261C]/85">
+        <p className="text-sm leading-relaxed whitespace-pre-line text-foreground/85">
           {stringValue}
         </p>
       ) : as === "mono" ? (
-        <p className="break-all font-mono text-xs text-[#1F4430]/85">{stringValue}</p>
+        <p className="break-all font-mono text-xs text-primary/85">{stringValue}</p>
       ) : (
-        <p className="text-sm font-medium text-[#16261C]">{stringValue}</p>
+        <p className="text-sm font-medium text-foreground">{stringValue}</p>
       )}
     </div>
   );
@@ -67,9 +68,14 @@ export function ViewField({
 /** Subtle hairline divider for grouping related read-only blocks. */
 export function ViewDivider({ title, description }: { title?: string; description?: string }) {
   return (
-    <div className={cn("border-t border-[#1F4430]/10 pt-5", !title && "pt-2")}>
-      {title && <h3 className="font-heading text-lg font-semibold text-[#16261C]">{title}</h3>}
-      {description && <p className="mt-1 type-small text-[#16261C]/60">{description}</p>}
+    <div className={cn("grid gap-5", !title && "gap-2")}>
+      <Separator className="bg-primary/10" />
+      {(title || description) && (
+        <div>
+          {title && <h3 className="font-heading text-lg font-semibold text-foreground">{title}</h3>}
+          {description && <p className="mt-1 type-small text-foreground/60">{description}</p>}
+        </div>
+      )}
     </div>
   );
 }
@@ -89,21 +95,21 @@ export function ViewLinkPill({
 
   return (
     <div className="grid content-start gap-2">
-      <p className="type-label text-[#1F4430]/55">{label}</p>
+      <p className="type-label text-primary/55">{label}</p>
       {hasLabel || hasHref ? (
         <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex max-w-full items-center gap-2 rounded-full bg-[#EEE5D3] px-3.5 py-1.5 text-sm font-medium text-[#1F4430]">
+          <span className="inline-flex max-w-full items-center gap-2 rounded-full bg-secondary px-3.5 py-1.5 text-sm font-medium text-primary">
             <span className="truncate">{action?.label?.trim() || "Untitled"}</span>
             {action?.href?.trim() && (
-              <span className="truncate text-xs font-normal text-[#1F4430]/65">
+              <span className="truncate text-xs font-normal text-primary/65">
                 {action.href}
               </span>
             )}
-            <ArrowUpRight aria-hidden className="size-3.5 shrink-0 text-[#6A2BE0]" />
+            <ArrowUpRight aria-hidden className="size-3.5 shrink-0 text-electric" />
           </span>
         </div>
       ) : (
-        <p className="text-sm italic text-[#16261C]/40">{empty}</p>
+        <p className="text-sm italic text-foreground/40">{empty}</p>
       )}
     </div>
   );
@@ -123,19 +129,19 @@ export function ViewStatusPill({
 }) {
   return (
     <div className="grid content-start gap-2">
-      <p className="type-label text-[#1F4430]/55">{label}</p>
+      <p className="type-label text-primary/55">{label}</p>
       <div>
         <span
           className={cn(
             "inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium",
-            checked ? "bg-[#1F4430]/10 text-[#1F4430]" : "bg-[#EEE5D3]/80 text-[#16261C]/65"
+            checked ? "bg-primary/10 text-primary" : "bg-secondary/80 text-foreground/65"
           )}
         >
           <span
             aria-hidden
             className={cn(
               "size-1.5 rounded-full",
-              checked ? "bg-[#1F4430]" : "bg-[#16261C]/35"
+              checked ? "bg-primary" : "bg-foreground/35"
             )}
           />
           {checked ? onLabel : offLabel}
@@ -150,14 +156,14 @@ export function ViewImage({ label = "Image", value }: { label?: string; value: I
   const canPreview = isPreviewableImageSrc(value.src);
 
   return (
-    <div className="grid gap-3 border-t border-[#1F4430]/10 pt-5">
-      <p className="type-label text-[#1F4430]/55">{label}</p>
+    <div className="grid gap-3 border-t border-primary/10 pt-5">
+      <p className="type-label text-primary/55">{label}</p>
       <div className="grid gap-5 md:grid-cols-[11rem_1fr] md:items-start">
-        <div className="relative aspect-4/3 overflow-hidden rounded-xl bg-[#EEE5D3]/70">
+        <div className="relative aspect-4/3 overflow-hidden rounded-xl bg-secondary/70">
           {canPreview ? (
             <Image src={value.src} alt={value.alt || ""} fill sizes="176px" className="object-cover" />
           ) : (
-            <span className="flex size-full items-center justify-center text-[#1F4430]/35">
+            <span className="flex size-full items-center justify-center text-primary/35">
               <ImageOff aria-hidden className="size-6" />
             </span>
           )}
@@ -190,15 +196,15 @@ export function ViewPillList({
   const clean = (items ?? []).filter((item) => item.trim().length > 0);
   return (
     <div className="grid content-start gap-2.5">
-      <p className="type-label text-[#1F4430]/55">{label}</p>
+      <p className="type-label text-primary/55">{label}</p>
       {clean.length === 0 ? (
-        <p className="text-sm italic text-[#16261C]/40">{empty}</p>
+        <p className="text-sm italic text-foreground/40">{empty}</p>
       ) : (
         <div className="flex flex-wrap gap-2">
           {clean.map((item, index) => (
             <span
               key={index}
-              className="rounded-full bg-[#EEE5D3]/85 px-3.5 py-1.5 text-sm font-medium text-[#1F4430]"
+              className="rounded-full bg-secondary/85 px-3.5 py-1.5 text-sm font-medium text-primary"
             >
               {item}
             </span>
@@ -222,14 +228,14 @@ export function ViewStringList({
   const clean = (items ?? []).filter((item) => item.trim().length > 0);
   return (
     <div className="grid content-start gap-2.5">
-      <p className="type-label text-[#1F4430]/55">{label}</p>
+      <p className="type-label text-primary/55">{label}</p>
       {clean.length === 0 ? (
-        <p className="text-sm italic text-[#16261C]/40">{empty}</p>
+        <p className="text-sm italic text-foreground/40">{empty}</p>
       ) : (
         <ul className="grid gap-2.5">
           {clean.map((item, index) => (
-            <li key={index} className="flex items-start gap-2.5 text-sm leading-relaxed text-[#16261C]/85">
-              <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-[#6A2BE0]" />
+            <li key={index} className="flex items-start gap-2.5 text-sm leading-relaxed text-foreground/85">
+              <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-electric" />
               <span>{item}</span>
             </li>
           ))}
@@ -281,10 +287,10 @@ export function ViewItemSwitcher<T>({
               aria-selected={isSelected}
               onClick={() => setSelectedIndex(index)}
               className={cn(
-                "shrink-0 cursor-pointer rounded-full px-3.5 py-1.5 text-sm font-medium whitespace-nowrap tabular-nums transition-colors duration-(--duration-fast) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6A2BE0]",
+                "shrink-0 cursor-pointer rounded-full px-3.5 py-1.5 text-sm font-medium whitespace-nowrap tabular-nums transition-colors duration-(--duration-fast) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
                 isSelected
-                  ? "bg-[#1F4430] text-[#FAF6EE]"
-                  : "bg-[#EEE5D3]/70 text-[#1F4430]/85 hover:bg-[#EEE5D3]"
+                  ? "bg-primary text-primary-foreground"
+                  : "bg-secondary/70 text-primary/85 hover:bg-secondary"
               )}
             >
               {itemLabel} {String(index + 1).padStart(2, "0")}
@@ -294,13 +300,13 @@ export function ViewItemSwitcher<T>({
       </div>
 
       {items.length === 0 ? (
-        <p className="border-t border-[#1F4430]/10 py-8 text-center type-small text-[#16261C]/55">
+        <p className="border-t border-primary/10 py-8 text-center type-small text-foreground/55">
           {emptyText}
         </p>
       ) : (
-        <div role="tabpanel" className="grid gap-5 border-t border-[#1F4430]/10 pt-5">
-          <p className="flex items-center gap-2 text-sm font-medium text-[#16261C]">
-            <span className="font-semibold text-[#6A2BE0] tabular-nums">
+        <div role="tabpanel" className="grid gap-5 border-t border-primary/10 pt-5">
+          <p className="flex items-center gap-2 text-sm font-medium text-foreground">
+            <span className="font-semibold text-electric tabular-nums">
               {String(safeIndex + 1).padStart(2, "0")}
             </span>
             <span className="truncate">{activeTitle}</span>

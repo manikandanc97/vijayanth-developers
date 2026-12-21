@@ -1,8 +1,13 @@
 import "server-only";
-import { createHash, randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
+import {
+  constantTimeDigestEqual,
+  hashAdminPassword,
+  resolveEnvAdminCredentials,
+  verifyAdminPasswordHash,
+} from "@/lib/admin/password";
 import {
   ADMIN_SESSION_COOKIE,
   ADMIN_SESSION_MAX_AGE_SECONDS,
@@ -18,40 +23,11 @@ import {
  * Server-only admin authentication helpers.
  *
  * Checks Supabase `public.admin_credentials` (RLS-locked, service-role only, scrypt-hashed)
- * first, falling back to `ADMIN_USERNAME` / `ADMIN_PASSWORD` env vars (or demo defaults)
- * only when no DB credentials record exists yet.
+ * first, falling back to `ADMIN_USERNAME` / `ADMIN_PASSWORD` env vars.
+ * Demo defaults (`admin` / `admin@123`) are strictly disabled when `NODE_ENV === "production"`.
  */
 
-const DEMO_USERNAME = "admin";
-const DEMO_PASSWORD = "admin@123";
-const SCRYPT_KEY_LENGTH = 64;
-
-function digest(value: string): Buffer {
-  return createHash("sha256").update(value).digest();
-}
-
-/** Hashes a password with Node.js built-in scrypt and a random 16-byte salt (`saltHex:hashHex`). */
-export function hashAdminPassword(password: string): string {
-  const salt = randomBytes(16).toString("hex");
-  const derived = scryptSync(password, salt, SCRYPT_KEY_LENGTH).toString("hex");
-  return `${salt}:${derived}`;
-}
-
-/** Verifies a plaintext password against a stored `saltHex:hashHex` scrypt hash using constant-time compare. */
-export function verifyAdminPasswordHash(password: string, storedHash: string): boolean {
-  const parts = storedHash.split(":");
-  if (parts.length !== 2) return false;
-  const [salt, expectedHex] = parts;
-  if (!salt || !expectedHex) return false;
-  try {
-    const expected = Buffer.from(expectedHex, "hex");
-    const derived = scryptSync(password, salt, expected.length);
-    if (expected.length !== derived.length) return false;
-    return timingSafeEqual(derived, expected);
-  } catch {
-    return false;
-  }
-}
+export { hashAdminPassword, verifyAdminPasswordHash };
 
 export async function getActiveAdminCredentialsInfo(): Promise<{
   username: string;
@@ -66,8 +42,9 @@ export async function getActiveAdminCredentialsInfo(): Promise<{
       source: "supabase",
     };
   }
+  const envCreds = resolveEnvAdminCredentials();
   return {
-    username: process.env.ADMIN_USERNAME || DEMO_USERNAME,
+    username: envCreds?.username ?? "",
     updatedAt: null,
     source: "env",
   };
@@ -76,20 +53,20 @@ export async function getActiveAdminCredentialsInfo(): Promise<{
 export async function verifyAdminCredentials(username: string, password: string): Promise<boolean> {
   const stored = await readAdminCredentialsFromSupabase();
   if (stored) {
-    const userOk = timingSafeEqual(digest(username), digest(stored.username));
+    const userOk = constantTimeDigestEqual(username, stored.username);
     const passwordOk = verifyAdminPasswordHash(password, stored.password_hash);
     return userOk && passwordOk;
   }
-  const expectedUser = process.env.ADMIN_USERNAME || DEMO_USERNAME;
-  const expectedPassword = process.env.ADMIN_PASSWORD || DEMO_PASSWORD;
-  const userOk = timingSafeEqual(digest(username), digest(expectedUser));
-  const passwordOk = timingSafeEqual(digest(password), digest(expectedPassword));
+  const envCreds = resolveEnvAdminCredentials();
+  if (!envCreds) return false;
+  const userOk = constantTimeDigestEqual(username, envCreds.username);
+  const passwordOk = constantTimeDigestEqual(password, envCreds.password);
   return userOk && passwordOk;
 }
 
 /**
  * Verifies only the current admin password against the active credential store
- * (Supabase scrypt hash first, else env/demo fallback).
+ * (Supabase scrypt hash first, else env fallback; demo defaults disabled in production).
  */
 export async function verifyCurrentAdminPassword(currentPassword: string): Promise<{
   ok: boolean;
@@ -102,9 +79,12 @@ export async function verifyCurrentAdminPassword(currentPassword: string): Promi
       storedHash: stored.password_hash,
     };
   }
-  const expectedPassword = process.env.ADMIN_PASSWORD || DEMO_PASSWORD;
+  const envCreds = resolveEnvAdminCredentials();
+  if (!envCreds) {
+    return { ok: false, storedHash: null };
+  }
   return {
-    ok: timingSafeEqual(digest(currentPassword), digest(expectedPassword)),
+    ok: constantTimeDigestEqual(currentPassword, envCreds.password),
     storedHash: null,
   };
 }

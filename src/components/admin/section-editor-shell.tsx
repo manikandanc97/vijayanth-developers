@@ -11,11 +11,14 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { Separator } from "@/components/ui/separator";
+import { Switch } from "@/components/ui/switch";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { AdminStickyActionBar } from "@/components/admin/admin-sticky-action-bar";
 import { ConfirmDialog } from "@/components/admin/confirm-dialog";
 import { AdminImageField } from "@/components/admin/lazy-admin-image-field";
 import { useUnsavedChangesGuard } from "@/components/admin/unsaved-changes-context";
-import { cn } from "@/lib/utils";
+import { cn, moveItem as reorderItems } from "@/lib/utils";
 import type { ImageAsset } from "@/types/content";
 
 export interface EditorSectionMeta {
@@ -145,7 +148,7 @@ export function SectionEditorShell({
           {/* Left pane: sticky section navigation */}
           <aside className="lg:sticky lg:top-24 lg:w-60 lg:shrink-0 lg:self-start">
             <nav aria-label="Page sections">
-              <p className="mb-2.5 hidden px-3 type-label text-[#1F4430]/55 lg:block">Sections</p>
+              <p className="mb-2.5 hidden px-3 type-label text-primary/55 lg:block">Sections</p>
               <ul className="flex gap-2 overflow-x-auto pb-1 lg:flex-col lg:gap-1 lg:overflow-visible lg:pb-0">
                 {sections.map((section) => {
                   const isActive = section.id === activeSection.id;
@@ -189,13 +192,13 @@ export function SectionEditorShell({
           </aside>
 
           {/* Right pane: single calm editorial canvas */}
-          <div className="min-w-0 flex-1 rounded-2xl border border-[#1F4430]/10 bg-[#FAF6EE] p-6 md:p-8">
-            <header className="mb-6 flex flex-wrap items-start justify-between gap-4 border-b border-[#1F4430]/10 pb-5">
+          <div className="min-w-0 flex-1 rounded-2xl border border-primary/10 bg-background p-6 md:p-8">
+            <header className="mb-6 flex flex-wrap items-start justify-between gap-4 border-b border-primary/10 pb-5">
               <div className="min-w-0">
-                <h2 className="font-heading text-2xl font-semibold text-[#16261C] md:text-[1.75rem]">
+                <h2 className="font-heading text-2xl font-semibold text-foreground md:text-[1.75rem]">
                   {activeSection.label}
                 </h2>
-                <p className="mt-1 type-small text-[#16261C]/65">{activeSection.description}</p>
+                <p className="mt-1 type-small text-foreground/65">{activeSection.description}</p>
               </div>
 
               <div className="flex shrink-0 items-center gap-2.5">
@@ -203,7 +206,7 @@ export function SectionEditorShell({
                   <span
                     role="status"
                     aria-live="polite"
-                    className="inline-flex items-center gap-1.5 rounded-full bg-[#1F4430]/10 px-3 py-1 text-xs font-medium text-[#1F4430]"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary"
                   >
                     <CheckCircle2 aria-hidden className="size-3.5 shrink-0" />
                     {status.text}
@@ -223,8 +226,8 @@ export function SectionEditorShell({
                 )}
 
                 {isEditing && !defaultEditing && (
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#6A2BE0]/10 px-3 py-1 text-xs font-medium text-[#6A2BE0]">
-                    <span aria-hidden className="size-1.5 rounded-full bg-[#6A2BE0]" />
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-electric/10 px-3 py-1 text-xs font-medium text-electric">
+                    <span aria-hidden className="size-1.5 rounded-full bg-electric" />
                     Editing
                   </span>
                 )}
@@ -269,9 +272,14 @@ export function SectionEditorShell({
 /** Clean hairline divider for grouping related fields inside the editorial canvas. */
 export function CanvasDivider({ title, description }: { title?: string; description?: string }) {
   return (
-    <div className={cn("border-t border-[#1F4430]/10 pt-6", !title && "pt-2")}>
-      {title && <h3 className="font-heading text-lg font-semibold text-[#16261C]">{title}</h3>}
-      {description && <p className="mt-1 type-small text-[#16261C]/60">{description}</p>}
+    <div className={cn("grid gap-5", title ? "pt-1" : "pt-0")}>
+      <Separator className="bg-primary/10" />
+      {(title || description) && (
+        <div>
+          {title && <h3 className="font-heading text-lg font-semibold text-foreground">{title}</h3>}
+          {description && <p className="mt-1 type-small text-foreground/60">{description}</p>}
+        </div>
+      )}
     </div>
   );
 }
@@ -318,10 +326,7 @@ export function TabbedRepeatableEditor<T>({
 
   const moveItem = (from: number, to: number) => {
     if (to < 0 || to >= items.length) return;
-    const next = [...items];
-    const [moved] = next.splice(from, 1);
-    next.splice(to, 0, moved);
-    onChange(next);
+    onChange(reorderItems(items, from, to));
     setSelectedIndex(to);
   };
 
@@ -340,54 +345,63 @@ export function TabbedRepeatableEditor<T>({
   return (
     <div className="grid gap-5">
       {/* Horizontal pill tab bar */}
-      <div
-        role="tablist"
-        aria-label={`${itemLabel} items`}
-        className="flex items-center gap-2 overflow-x-auto pb-1"
+      <Tabs
+        value={String(safeIndex)}
+        onValueChange={(nextValue) => {
+          const parsed = Number(nextValue);
+          if (!Number.isNaN(parsed)) setSelectedIndex(parsed);
+        }}
+        className="gap-0"
       >
-        {items.map((_, index) => {
-          const isSelected = index === safeIndex;
-          return (
-            <button
-              key={index}
-              type="button"
-              role="tab"
-              aria-selected={isSelected}
-              onClick={() => setSelectedIndex(index)}
-              className={cn(
-                "shrink-0 cursor-pointer rounded-full px-3.5 py-1.5 text-sm font-medium whitespace-nowrap tabular-nums transition-colors duration-(--duration-fast) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6A2BE0]",
-                isSelected
-                  ? "bg-[#1F4430] text-[#FAF6EE]"
-                  : "bg-[#EEE5D3]/70 text-[#1F4430]/85 hover:bg-[#EEE5D3]"
-              )}
-            >
-              {itemLabel} {String(index + 1).padStart(2, "0")}
-            </button>
-          );
-        })}
-
-        {items.length < maxItems && (
-          <button
-            type="button"
-            onClick={addItem}
-            className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full border border-dashed border-[#1F4430]/30 px-3.5 py-1.5 text-sm font-medium text-[#1F4430] whitespace-nowrap transition-colors hover:border-[#1F4430] hover:bg-[#EEE5D3]/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6A2BE0]"
+        <div className="flex items-center gap-2 overflow-x-auto pb-1">
+          <TabsList
+            aria-label={`${itemLabel} items`}
+            className="h-auto w-auto justify-start gap-2 rounded-none bg-transparent p-0"
           >
-            <Plus aria-hidden className="h-4 w-4 shrink-0" />
-            {addLabel ?? `Add ${itemLabel}`}
-          </button>
-        )}
-      </div>
+            {items.map((_, index) => {
+              const isSelected = index === safeIndex;
+              return (
+                <TabsTrigger
+                  key={index}
+                  value={String(index)}
+                  className={cn(
+                    "h-auto flex-none shrink-0 cursor-pointer rounded-full border-0 px-3.5 py-1.5 text-sm font-medium whitespace-nowrap tabular-nums shadow-none transition-colors duration-(--duration-fast) after:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring focus-visible:ring-0 data-active:shadow-none",
+                    isSelected
+                      ? "bg-primary text-primary-foreground data-active:bg-primary data-active:text-primary-foreground hover:text-primary-foreground"
+                      : "bg-secondary/70 text-primary/85 hover:bg-secondary hover:text-primary"
+                  )}
+                >
+                  {itemLabel} {String(index + 1).padStart(2, "0")}
+                </TabsTrigger>
+              );
+            })}
+          </TabsList>
+
+          {items.length < maxItems && (
+            <button
+              type="button"
+              onClick={addItem}
+              className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full border border-dashed border-primary/30 px-3.5 py-1.5 text-sm font-medium text-primary whitespace-nowrap transition-colors hover:border-primary hover:bg-secondary/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            >
+              <Plus aria-hidden className="h-4 w-4 shrink-0" />
+              {addLabel ?? `Add ${itemLabel}`}
+            </button>
+          )}
+        </div>
+      </Tabs>
+
+      <Separator className="bg-primary/10" />
 
       {items.length === 0 ? (
-        <p className="border-t border-[#1F4430]/10 py-8 text-center type-small text-[#16261C]/60">
+        <p className="py-8 text-center type-small text-foreground/60">
           {emptyText}
         </p>
       ) : (
-        <div role="tabpanel" className="grid gap-5 border-t border-[#1F4430]/10 pt-5">
+        <div role="tabpanel" className="grid gap-5">
           {/* Compact reorder & delete toolbar */}
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="min-w-0 truncate text-sm font-medium text-[#16261C]">
-              <span className="mr-2 font-semibold text-[#6A2BE0] tabular-nums">
+            <p className="min-w-0 truncate text-sm font-medium text-foreground">
+              <span className="mr-2 font-semibold text-electric tabular-nums">
                 {String(safeIndex + 1).padStart(2, "0")}
               </span>
               {activeTitle}
@@ -467,7 +481,8 @@ export function FlatImageField({
   folder?: string;
 }) {
   return (
-    <div className="border-t border-[#1F4430]/10 pt-5">
+    <div className="grid gap-5">
+      <Separator className="bg-primary/10" />
       <AdminImageField label={label} value={value} onChange={onChange} folder={folder} />
     </div>
   );
@@ -487,32 +502,22 @@ export function FlatToggleField({
 }) {
   const id = useId();
   return (
-    <div className="flex items-center justify-between gap-4 border-t border-[#1F4430]/10 pt-4">
-      <div>
-        <label htmlFor={id} className="text-sm font-medium text-[#16261C]">
-          {label}
-        </label>
-        {description && <p className="type-small text-[#16261C]/60">{description}</p>}
-      </div>
-      <button
-        id={id}
-        type="button"
-        role="switch"
-        aria-checked={Boolean(checked)}
-        onClick={() => onChange(!checked)}
-        className={cn(
-          "relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border transition-colors duration-(--duration-fast) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6A2BE0]",
-          checked ? "border-[#1F4430] bg-[#1F4430]" : "border-[#1F4430]/25 bg-[#EEE5D3]"
-        )}
-      >
-        <span
-          aria-hidden
-          className={cn(
-            "inline-block size-4 rounded-full bg-white shadow-sm transition-transform duration-(--duration-fast)",
-            checked ? "translate-x-6" : "translate-x-1"
-          )}
+    <div className="grid gap-4">
+      <Separator className="bg-primary/10" />
+      <div className="flex items-center justify-between gap-4">
+        <div>
+          <label htmlFor={id} className="text-sm font-medium text-foreground">
+            {label}
+          </label>
+          {description && <p className="type-small text-foreground/60">{description}</p>}
+        </div>
+        <Switch
+          id={id}
+          checked={Boolean(checked)}
+          onCheckedChange={(nextChecked) => onChange(Boolean(nextChecked))}
+          className="h-6 w-11 cursor-pointer border border-primary/25 data-checked:border-primary data-checked:bg-primary data-unchecked:bg-secondary [&_[data-slot=switch-thumb]]:size-4 [&_[data-slot=switch-thumb]]:bg-white [&_[data-slot=switch-thumb]]:shadow-sm [&_[data-slot=switch-thumb]]:data-checked:translate-x-5.5 [&_[data-slot=switch-thumb]]:data-unchecked:translate-x-0.5"
         />
-      </button>
+      </div>
     </div>
   );
 }

@@ -2,8 +2,11 @@ import "server-only";
 import { revalidatePath, revalidateTag } from "next/cache";
 import { NextResponse } from "next/server";
 import { getAdminSession } from "@/lib/admin/auth";
+import { extractClientIp, isSameOriginRequest } from "@/lib/admin/request-security";
 import { CMS_CACHE_TAG } from "@/lib/data/cms-store";
 import { CmsValidationError } from "@/lib/admin/validation";
+
+export { extractClientIp, isSameOriginRequest };
 
 /*
  * Shared security & cache-revalidation helpers for `/api/admin/*` route handlers.
@@ -24,17 +27,6 @@ export function apiOk<T>(data?: T, message?: string, status = 200) {
     },
     { status }
   );
-}
-
-/** Rejects cross-site requests (CSRF) by comparing the Origin header with the Host header. */
-export function isSameOriginRequest(request: Request): boolean {
-  const origin = request.headers.get("origin");
-  if (!origin) return true;
-  try {
-    return new URL(origin).host === request.headers.get("host");
-  } catch {
-    return false;
-  }
 }
 
 /** Authenticates an `/api/admin/*` request using the signed HttpOnly admin cookie. */
@@ -71,4 +63,70 @@ export function handleAdminApiError(scope: string, error: unknown) {
   }
   console.error(`[api/admin/${scope}]`, error);
   return apiError("Something went wrong while processing the request.", 500);
+}
+
+/** Creates standard authenticated GET / POST / PUT / DELETE handlers for a CMS collection route. */
+export function createCrudHandlers<TList>({
+  scope,
+  entityLabel,
+  revalidatePaths,
+  list,
+  upsert,
+  remove,
+}: {
+  scope: string;
+  entityLabel: string;
+  revalidatePaths: string[];
+  list: () => Promise<TList>;
+  upsert: (body: unknown) => Promise<string>;
+  remove: (id: string) => Promise<void>;
+}) {
+  async function handleUpsert(request: Request, status: number) {
+    const auth = await authorizeAdminApi(request, { requireSameOrigin: true });
+    if ("response" in auth) return auth.response;
+
+    const body = await readJsonBody(request);
+    if (body === null) return apiError("Invalid JSON request body.", 400);
+
+    try {
+      const id = await upsert(body);
+      revalidateCmsContent(revalidatePaths);
+      return apiOk({ id }, `${entityLabel} saved.`, status);
+    } catch (error) {
+      return handleAdminApiError(scope, error);
+    }
+  }
+
+  return {
+    async GET(request: Request) {
+      const auth = await authorizeAdminApi(request);
+      if ("response" in auth) return auth.response;
+
+      try {
+        return apiOk(await list());
+      } catch (error) {
+        return handleAdminApiError(scope, error);
+      }
+    },
+    POST: (request: Request) => handleUpsert(request, 201),
+    PUT: (request: Request) => handleUpsert(request, 200),
+    async DELETE(request: Request) {
+      const auth = await authorizeAdminApi(request, { requireSameOrigin: true });
+      if ("response" in auth) return auth.response;
+
+      const url = new URL(request.url);
+      const queryId = url.searchParams.get("id");
+      const body = queryId ? null : ((await readJsonBody(request)) as { id?: unknown } | null);
+      const id = queryId ?? (typeof body?.id === "string" ? body.id : "");
+      if (!id) return apiError(`${entityLabel} id is required.`, 400);
+
+      try {
+        await remove(id);
+        revalidateCmsContent(revalidatePaths);
+        return apiOk({ id }, `${entityLabel} deleted.`);
+      } catch (error) {
+        return handleAdminApiError(scope, error);
+      }
+    },
+  };
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import type { KeyboardEvent, ReactNode, RefObject, TouchEvent } from "react";
 import { useMemo } from "react";
 import Image from "next/image";
 import {
@@ -17,6 +17,198 @@ import { cn } from "@/lib/utils";
 import type { GalleryGridPlacement, GalleryItem } from "@/types/content";
 import { revealIndex } from "@/lib/motion";
 import { useLightboxDialog } from "@/components/shared/use-lightbox-dialog";
+
+export interface LightboxSlide {
+  src: string;
+  alt: string;
+  width?: number;
+  height?: number;
+  caption?: string;
+  badge?: string;
+  badgeClassName?: string;
+}
+
+/** Shared fullscreen native `<dialog>` lightbox used by home bento, gallery, and project pages. */
+export function LightboxDialog({
+  id,
+  dialogRef,
+  stageRef,
+  ariaLabel,
+  items,
+  activeIndex,
+  closeLabel,
+  previousLabel,
+  nextLabel,
+  onClose,
+  onRequestClose,
+  onPrev,
+  onNext,
+  onKeyDown,
+  onTouchStart,
+  onTouchEnd,
+}: {
+  id?: string;
+  dialogRef: RefObject<HTMLDialogElement | null>;
+  stageRef: RefObject<HTMLDivElement | null>;
+  ariaLabel: string;
+  items: readonly LightboxSlide[];
+  activeIndex: number | null;
+  closeLabel: string;
+  previousLabel: string;
+  nextLabel: string;
+  onClose: () => void;
+  onRequestClose: () => void;
+  onPrev: () => void;
+  onNext: () => void;
+  onKeyDown: (event: KeyboardEvent<HTMLDialogElement>) => void;
+  onTouchStart?: (event: TouchEvent<HTMLDivElement>) => void;
+  onTouchEnd?: (event: TouchEvent<HTMLDivElement>) => void;
+}) {
+  const currentItem = activeIndex !== null ? items[activeIndex] ?? null : null;
+  const hasMultiple = items.length > 1;
+  const caption = currentItem?.caption ?? currentItem?.alt;
+
+  return (
+    <dialog
+      id={id}
+      ref={dialogRef}
+      closedby="any"
+      aria-label={ariaLabel}
+      onClose={onClose}
+      onKeyDown={onKeyDown}
+      className="m-0 h-dvh max-h-none w-dvw max-w-none bg-transparent p-4 text-primary-foreground backdrop:bg-foreground/92 backdrop:backdrop-blur-xs open:flex open:items-center open:justify-center sm:p-6"
+    >
+      {currentItem && activeIndex !== null ? (
+        <div
+          ref={stageRef}
+          onTouchStart={onTouchStart}
+          onTouchEnd={onTouchEnd}
+          className="relative flex h-full w-full max-w-6xl flex-col items-center justify-between gap-4 py-2"
+        >
+          {/* Top bar: counter, optional badge, close */}
+          <div className="flex w-full items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <span className="type-meta rounded-badge border border-primary-foreground/20 bg-foreground/75 px-3 py-1.5 text-primary-foreground tabular-nums">
+                {activeIndex + 1} / {items.length}
+              </span>
+              {currentItem.badge ? (
+                <Badge
+                  variant="outline"
+                  className={cn(
+                    "border-primary-foreground/25 bg-foreground/75 text-primary-foreground",
+                    currentItem.badgeClassName
+                  )}
+                >
+                  {currentItem.badge}
+                </Badge>
+              ) : null}
+            </div>
+
+            <Button
+              type="button"
+              variant="secondary"
+              size="icon"
+              onClick={onRequestClose}
+              aria-label={closeLabel}
+              autoFocus
+              className="border border-border/20 bg-background text-foreground hover:bg-secondary"
+            >
+              <X className="size-5" aria-hidden="true" />
+            </Button>
+          </div>
+
+          {/* Image viewport + prev/next controls */}
+          <div className="relative flex min-h-0 w-full flex-1 items-center justify-center gap-3 sm:gap-5">
+            {hasMultiple ? (
+              <Button
+                type="button"
+                variant="secondary"
+                size="icon"
+                onClick={onPrev}
+                aria-label={previousLabel}
+                className="hidden shrink-0 border border-border/20 bg-background text-foreground hover:bg-secondary sm:inline-flex"
+              >
+                <ChevronLeft className="size-5" aria-hidden="true" />
+              </Button>
+            ) : null}
+
+            {currentItem.width && currentItem.height ? (
+              <div className="relative flex max-h-full max-w-full items-center justify-center overflow-hidden rounded-image">
+                <Image
+                  src={currentItem.src}
+                  alt={currentItem.alt}
+                  width={currentItem.width}
+                  height={currentItem.height}
+                  sizes="(min-width: 1280px) 1040px, 95vw"
+                  loading="eager"
+                  className="max-h-[72dvh] w-auto max-w-full rounded-image object-contain"
+                />
+              </div>
+            ) : (
+              <div className="relative aspect-[4/3] w-full max-w-4xl overflow-hidden rounded-image bg-foreground/50">
+                <Image
+                  src={currentItem.src}
+                  alt={currentItem.alt}
+                  fill
+                  sizes="(min-width: 1280px) 896px, 95vw"
+                  loading="eager"
+                  className="object-contain"
+                />
+              </div>
+            )}
+
+            {hasMultiple ? (
+              <Button
+                type="button"
+                variant="secondary"
+                size="icon"
+                onClick={onNext}
+                aria-label={nextLabel}
+                className="hidden shrink-0 border border-border/20 bg-background text-foreground hover:bg-secondary sm:inline-flex"
+              >
+                <ChevronRight className="size-5" aria-hidden="true" />
+              </Button>
+            ) : null}
+          </div>
+
+          {/* Bottom bar: caption + mobile prev/next */}
+          <div className="flex w-full flex-col items-center gap-3">
+            {caption ? (
+              <p className="type-small max-w-2xl text-center text-primary-foreground/90">
+                {caption}
+              </p>
+            ) : null}
+
+            {hasMultiple ? (
+              <div className="flex items-center gap-3 sm:hidden">
+                <Button
+                  type="button"
+                  variant="secondary"
+                  size="icon"
+                  onClick={onPrev}
+                  aria-label={previousLabel}
+                  className="bg-background text-foreground hover:bg-secondary"
+                >
+                  <ChevronLeft className="size-5" aria-hidden="true" />
+                </Button>
+                <Button
+                  type="button"
+                  variant="secondary"
+                  size="icon"
+                  onClick={onNext}
+                  aria-label={nextLabel}
+                  className="bg-background text-foreground hover:bg-secondary"
+                >
+                  <ChevronRight className="size-5" aria-hidden="true" />
+                </Button>
+              </div>
+            ) : null}
+          </div>
+        </div>
+      ) : null}
+    </dialog>
+  );
+}
 
 interface GalleryLightboxProps {
   header: ReactNode;
@@ -109,9 +301,18 @@ export function GalleryLightbox({
     return map;
   }, [availableItems]);
 
-  const currentItem =
-    activeIndex !== null ? availableItems[activeIndex] ?? null : null;
-  const hasMultiple = availableItems.length > 1;
+  const lightboxSlides = useMemo<LightboxSlide[]>(
+    () =>
+      availableItems.map((item) => ({
+        src: item.image.src,
+        alt: item.image.alt,
+        width: item.image.width,
+        height: item.image.height,
+        caption: item.caption,
+        badge: item.isIllustrative ? item.visualNote ?? "Illustrative Visual" : undefined,
+      })),
+    [availableItems]
+  );
 
   return (
     <>
@@ -295,126 +496,24 @@ export function GalleryLightbox({
       </div>
 
       {/* Accessible fullscreen lightbox using native <dialog> top layer */}
-      <dialog
+      <LightboxDialog
         id="gallery-lightbox"
-        ref={dialogRef}
-        closedby="any"
-        aria-label="Gallery image viewer"
+        dialogRef={dialogRef}
+        stageRef={stageRef}
+        ariaLabel="Gallery image viewer"
+        items={lightboxSlides}
+        activeIndex={activeIndex}
+        closeLabel={closeLabel}
+        previousLabel={previousLabel}
+        nextLabel={nextLabel}
         onClose={handleClose}
+        onRequestClose={closeLightbox}
+        onPrev={showPrev}
+        onNext={showNext}
         onKeyDown={handleKeyDown}
-        className="m-0 h-dvh max-h-none w-dvw max-w-none bg-transparent p-4 text-primary-foreground backdrop:bg-foreground/92 backdrop:backdrop-blur-xs open:flex open:items-center open:justify-center sm:p-6"
-      >
-        {currentItem && activeIndex !== null ? (
-          <div
-            ref={stageRef}
-            onTouchStart={handleTouchStart}
-            onTouchEnd={handleTouchEnd}
-            className="relative flex h-full w-full max-w-6xl flex-col items-center justify-between gap-4 py-2"
-          >
-            {/* Top bar: counter, illustrative marker, close */}
-            <div className="flex w-full items-center justify-between gap-4">
-              <div className="flex items-center gap-3">
-                <span className="type-meta rounded-badge border border-primary-foreground/20 bg-foreground/75 px-3 py-1.5 text-primary-foreground">
-                  {activeIndex + 1} / {availableItems.length}
-                </span>
-                {currentItem.isIllustrative ? (
-                  <Badge
-                    variant="outline"
-                    className="border-primary-foreground/25 bg-foreground/75 text-primary-foreground"
-                  >
-                    {currentItem.visualNote ?? "Illustrative Visual"}
-                  </Badge>
-                ) : null}
-              </div>
-
-              <Button
-                type="button"
-                variant="secondary"
-                size="icon"
-                onClick={closeLightbox}
-                aria-label={closeLabel}
-                autoFocus
-                className="border border-border/20 bg-background text-foreground hover:bg-secondary"
-              >
-                <X className="size-5" />
-              </Button>
-            </div>
-
-            {/* Image viewport + prev/next controls */}
-            <div className="relative flex min-h-0 w-full flex-1 items-center justify-center gap-3 sm:gap-5">
-              {hasMultiple ? (
-                <Button
-                  type="button"
-                  variant="secondary"
-                  size="icon"
-                  onClick={showPrev}
-                  aria-label={previousLabel}
-                  className="hidden shrink-0 border border-border/20 bg-background text-foreground hover:bg-secondary sm:inline-flex"
-                >
-                  <ChevronLeft className="size-5" />
-                </Button>
-              ) : null}
-
-              <div className="relative flex max-h-full max-w-full items-center justify-center overflow-hidden rounded-image">
-                <Image
-                  src={currentItem.image.src}
-                  alt={currentItem.image.alt}
-                  width={currentItem.image.width}
-                  height={currentItem.image.height}
-                  sizes="(min-width: 1280px) 1040px, 95vw"
-                  loading="eager"
-                  className="max-h-[72dvh] w-auto max-w-full rounded-image object-contain"
-                />
-              </div>
-
-              {hasMultiple ? (
-                <Button
-                  type="button"
-                  variant="secondary"
-                  size="icon"
-                  onClick={showNext}
-                  aria-label={nextLabel}
-                  className="hidden shrink-0 border border-border/20 bg-background text-foreground hover:bg-secondary sm:inline-flex"
-                >
-                  <ChevronRight className="size-5" />
-                </Button>
-              ) : null}
-            </div>
-
-            {/* Bottom bar: caption + mobile prev/next */}
-            <div className="flex w-full flex-col items-center gap-3">
-              <p className="type-small max-w-2xl text-center text-primary-foreground/90">
-                {currentItem.caption}
-              </p>
-
-              {hasMultiple ? (
-                <div className="flex items-center gap-3 sm:hidden">
-                  <Button
-                    type="button"
-                    variant="secondary"
-                    size="icon"
-                    onClick={showPrev}
-                    aria-label={previousLabel}
-                    className="bg-background text-foreground hover:bg-secondary"
-                  >
-                    <ChevronLeft className="size-5" />
-                  </Button>
-                  <Button
-                    type="button"
-                    variant="secondary"
-                    size="icon"
-                    onClick={showNext}
-                    aria-label={nextLabel}
-                    className="bg-background text-foreground hover:bg-secondary"
-                  >
-                    <ChevronRight className="size-5" />
-                  </Button>
-                </div>
-              ) : null}
-            </div>
-          </div>
-        ) : null}
-      </dialog>
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+      />
     </>
   );
 }

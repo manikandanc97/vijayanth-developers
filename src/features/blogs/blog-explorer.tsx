@@ -4,7 +4,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { useMemo, useState } from "react";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ArticleMeta } from "@/features/blogs/article-meta";
+import { cn } from "@/lib/utils";
 import type { BlogArticle, BlogCategory, BlogsPageContent } from "@/types/content";
 
 const INITIAL_GRID_COUNT = 6;
@@ -70,52 +72,55 @@ export function BlogExplorer({
   ];
 
   return (
-    <div className="bg-[#FAF6EE]">
+    <div className="bg-background">
       {/* Minimal Horizontal Underline Category Tabs */}
       <section aria-label={content.categoryFilterLabel} className="pt-10 md:pt-14">
         <div className="page-container">
-          <div
-            role="tablist"
-            aria-label={content.categoryFilterLabel}
-            className="flex gap-7 overflow-x-auto border-b border-[#1F4430]/15 pb-px [-ms-overflow-style:none] [scrollbar-width:none] sm:gap-9 [&::-webkit-scrollbar]:hidden"
+          <Tabs
+            value={activeCategory}
+            onValueChange={(next) => handleSelectCategory(next as "all" | BlogCategory)}
+            className="gap-0"
           >
-            {tabs.map((tab) => {
-              const isActive = activeCategory === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  onClick={() => handleSelectCategory(tab.id)}
-                  className={[
-                    "group relative inline-flex shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap pb-4 text-sm font-medium tracking-wide transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6A2BE0] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF6EE]",
-                    isActive
-                      ? "border-b-2 border-[#1F4430] -mb-px text-[#1F4430]"
-                      : "border-b-2 border-transparent -mb-px text-[#16261C]/65 hover:text-[#1F4430]",
-                  ].join(" ")}
-                >
-                  <span>{tab.label}</span>
-                  <span
-                    className={[
-                      "inline-flex items-center gap-1.5 text-[11px] font-medium tabular-nums transition-colors",
+            <TabsList
+              variant="line"
+              aria-label={content.categoryFilterLabel}
+              className="flex h-auto w-full justify-start gap-7 overflow-x-auto rounded-none border-b border-primary/15 bg-transparent p-0 pb-px [-ms-overflow-style:none] [scrollbar-width:none] sm:gap-9 [&::-webkit-scrollbar]:hidden"
+            >
+              {tabs.map((tab) => {
+                const isActive = activeCategory === tab.id;
+                return (
+                  <TabsTrigger
+                    key={tab.id}
+                    value={tab.id}
+                    className={cn(
+                      "group relative -mb-px h-auto flex-none shrink-0 cursor-pointer items-center gap-2 rounded-none border-0 border-b-2 bg-transparent px-0 pt-0 pb-4 text-sm font-medium tracking-wide whitespace-nowrap shadow-none transition-colors after:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background data-active:bg-transparent data-active:shadow-none",
                       isActive
-                        ? "text-[#6A2BE0]"
-                        : "text-[#16261C]/45 group-hover:text-[#6A2BE0]/80",
-                    ].join(" ")}
+                        ? "border-primary text-primary data-active:border-primary data-active:text-primary"
+                        : "border-transparent text-foreground/65 hover:text-primary"
+                    )}
                   >
-                    {isActive ? (
-                      <span
-                        aria-hidden="true"
-                        className="size-1.5 rounded-full bg-[#6A2BE0]"
-                      />
-                    ) : null}
-                    {tab.count}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
+                    <span>{tab.label}</span>
+                    <span
+                      className={cn(
+                        "inline-flex items-center gap-1.5 text-[11px] font-medium tabular-nums transition-colors",
+                        isActive
+                          ? "text-electric"
+                          : "text-foreground/45 group-hover:text-electric/80"
+                      )}
+                    >
+                      {isActive ? (
+                        <span
+                          aria-hidden="true"
+                          className="size-1.5 rounded-full bg-electric"
+                        />
+                      ) : null}
+                      {tab.count}
+                    </span>
+                  </TabsTrigger>
+                );
+              })}
+            </TabsList>
+          </Tabs>
         </div>
       </section>
 
@@ -130,7 +135,7 @@ export function BlogExplorer({
               <div className="lg:col-span-7">
                 <Link
                   href={`/blogs/${featured.slug}`}
-                  className="group relative block aspect-[16/10] w-full overflow-hidden rounded-2xl bg-[#EEE5D3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6A2BE0] focus-visible:ring-offset-4 focus-visible:ring-offset-[#FAF6EE]"
+                  className="group relative block aspect-[16/10] w-full overflow-hidden rounded-2xl bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
                 >
                   <Image
                     src={featured.image.src}
@@ -145,35 +150,35 @@ export function BlogExplorer({
               </div>
 
               <div className="flex flex-col items-start lg:col-span-5">
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#6A2BE0]">
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-electric">
                   {getCategoryLabel(featured.category)}
                 </p>
 
                 <h2
                   id="featured-article-heading"
-                  className="mt-4 font-serif text-3xl font-medium leading-[1.18] tracking-tight text-[#16261C] sm:text-4xl lg:text-[2.5rem]"
+                  className="mt-4 font-serif text-3xl font-medium leading-[1.18] tracking-tight text-foreground sm:text-4xl lg:text-[2.5rem]"
                 >
                   <Link
                     href={`/blogs/${featured.slug}`}
-                    className="transition-colors hover:text-[#1F4430] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6A2BE0] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF6EE]"
+                    className="transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                   >
                     {featured.title}
                   </Link>
                 </h2>
 
-                <p className="mt-5 text-base leading-relaxed text-[#16261C]/75">
+                <p className="mt-5 text-base leading-relaxed text-foreground/75">
                   {featured.excerpt}
                 </p>
 
                 <ArticleMeta
                   article={featured}
                   readingTimeSuffix={content.readingTimeSuffix}
-                  className="mt-6 text-xs tracking-wide text-[#16261C]/60"
+                  className="mt-6 text-xs tracking-wide text-foreground/60"
                 />
 
                 <Link
                   href={`/blogs/${featured.slug}`}
-                  className="group mt-7 inline-flex items-center gap-2 text-sm font-semibold text-[#1F4430] transition-colors hover:text-[#6A2BE0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6A2BE0] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF6EE]"
+                  className="group mt-7 inline-flex items-center gap-2 text-sm font-semibold text-primary transition-colors hover:text-electric focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                 >
                   <span>{content.readMoreLabel}</span>
                   <ArrowRight
@@ -192,18 +197,18 @@ export function BlogExplorer({
         <section aria-label={content.latestHeading} className="pb-16 md:pb-20">
           <div className="page-container">
             <div
-              className={[
+              className={cn(
                 featured
-                  ? "border-t border-[#1F4430]/15 pt-14"
-                  : "pt-12 md:pt-14",
-              ].join(" ")}
+                  ? "border-t border-primary/15 pt-14"
+                  : "pt-12 md:pt-14"
+              )}
             >
               <div className="grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
                 {visibleGridArticles.map((article) => (
                   <article key={article.id} className="group flex flex-col">
                     <Link
                       href={`/blogs/${article.slug}`}
-                      className="relative block aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#EEE5D3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6A2BE0] focus-visible:ring-offset-4 focus-visible:ring-offset-[#FAF6EE]"
+                      className="relative block aspect-[4/3] w-full overflow-hidden rounded-xl bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
                     >
                       <Image
                         src={article.image.src}
@@ -215,27 +220,27 @@ export function BlogExplorer({
                     </Link>
 
                     <div className="mt-5 flex items-center gap-2 text-xs tracking-wide">
-                      <span className="font-semibold uppercase tracking-[0.12em] text-[#6A2BE0]">
+                      <span className="font-semibold uppercase tracking-[0.12em] text-electric">
                         {getCategoryLabel(article.category)}
                       </span>
-                      <span aria-hidden="true" className="text-[#16261C]/35">
+                      <span aria-hidden="true" className="text-foreground/35">
                         ·
                       </span>
-                      <span className="text-[#16261C]/60">
+                      <span className="text-foreground/60">
                         {article.readingTimeMinutes} {content.readingTimeSuffix}
                       </span>
                     </div>
 
-                    <h3 className="mt-3 font-serif text-xl font-medium leading-[1.3] text-[#16261C] sm:text-[1.35rem]">
+                    <h3 className="mt-3 font-serif text-xl font-medium leading-[1.3] text-foreground sm:text-[1.35rem]">
                       <Link
                         href={`/blogs/${article.slug}`}
-                        className="transition-colors hover:text-[#1F4430] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6A2BE0] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF6EE]"
+                        className="transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                       >
                         {article.title}
                       </Link>
                     </h3>
 
-                    <p className="mt-2.5 line-clamp-2 text-sm leading-relaxed text-[#16261C]/72">
+                    <p className="mt-2.5 line-clamp-2 text-sm leading-relaxed text-foreground/72">
                       {article.excerpt}
                     </p>
                   </article>
@@ -247,7 +252,7 @@ export function BlogExplorer({
                   <button
                     type="button"
                     onClick={() => setVisibleCount((prev) => prev + LOAD_MORE_STEP)}
-                    className="inline-flex cursor-pointer items-center justify-center rounded-full border border-[#1F4430]/30 bg-transparent px-7 py-3 text-sm font-medium text-[#1F4430] transition-colors hover:border-[#1F4430] hover:bg-[#1F4430] hover:text-[#FAF6EE] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6A2BE0] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF6EE]"
+                    className="inline-flex cursor-pointer items-center justify-center rounded-full border border-primary/30 bg-transparent px-7 py-3 text-sm font-medium text-primary transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                   >
                     {content.loadMoreLabel ?? "Load More Articles"}
                   </button>
@@ -261,15 +266,15 @@ export function BlogExplorer({
       {/* Closing Forest Green Strip */}
       <section aria-labelledby="blogs-closing-heading" className="pb-16 md:pb-24">
         <div className="page-container">
-          <div className="flex flex-col gap-6 rounded-2xl bg-[#1F4430] px-7 py-9 text-[#FAF6EE] sm:px-10 sm:py-11 lg:flex-row lg:items-center lg:justify-between lg:px-12">
+          <div className="flex flex-col gap-6 rounded-2xl bg-primary px-7 py-9 text-primary-foreground sm:px-10 sm:py-11 lg:flex-row lg:items-center lg:justify-between lg:px-12">
             <div className="max-w-xl">
               <h2
                 id="blogs-closing-heading"
-                className="font-serif text-2xl font-medium leading-tight text-[#FAF6EE] sm:text-3xl"
+                className="font-serif text-2xl font-medium leading-tight text-primary-foreground sm:text-3xl"
               >
                 {content.closingHeading ?? "Planning your next property step?"}
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-[#EEE5D3]/85 sm:text-base">
+              <p className="mt-2 text-sm leading-relaxed text-secondary/85 sm:text-base">
                 {content.closingDescription ??
                   "Speak with our team for practical guidance or browse our residential developments."}
               </p>
@@ -278,14 +283,14 @@ export function BlogExplorer({
             <div className="flex flex-wrap items-center gap-3">
               <Link
                 href={content.closingPrimaryAction?.href ?? "/contact"}
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#EEE5D3] px-6 py-3 text-sm font-semibold text-[#1F4430] transition-colors hover:bg-[#FAF6EE] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EEE5D3] focus-visible:ring-offset-2 focus-visible:ring-offset-[#1F4430]"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-secondary px-6 py-3 text-sm font-semibold text-primary transition-colors hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-primary"
               >
                 <span>{content.closingPrimaryAction?.label ?? "Enquire Now"}</span>
                 <ArrowRight aria-hidden="true" className="size-4" />
               </Link>
               <Link
                 href={content.closingSecondaryAction?.href ?? "/projects"}
-                className="inline-flex items-center justify-center rounded-full border border-[#EEE5D3]/45 px-6 py-3 text-sm font-medium text-[#FAF6EE] transition-colors hover:border-[#EEE5D3] hover:bg-[#EEE5D3]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EEE5D3] focus-visible:ring-offset-2 focus-visible:ring-offset-[#1F4430]"
+                className="inline-flex items-center justify-center rounded-full border border-secondary/45 px-6 py-3 text-sm font-medium text-primary-foreground transition-colors hover:border-secondary hover:bg-secondary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-primary"
               >
                 {content.closingSecondaryAction?.label ?? "View Projects"}
               </Link>

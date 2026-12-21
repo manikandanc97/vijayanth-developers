@@ -495,3 +495,126 @@ export async function upsertAdminCredentialsToSupabase(input: {
 
   return { username: input.username, updatedAt };
 }
+
+// ---- Server-only Admin Login Rate Limiting (RLS locked, service-role only) --
+
+const ADMIN_LOGIN_ATTEMPTS_TABLE = "admin_login_attempts";
+
+interface LoginAttemptRow {
+  client_key: string;
+  attempt_count: number;
+  reset_at: string;
+}
+
+/**
+ * Checks and increments login attempts in Supabase `public.admin_login_attempts`.
+ * Returns `null` when Supabase/service role is unavailable or the table does not exist yet
+ * so callers can cleanly fall back to in-memory limiting during local/offline dev.
+ */
+export async function checkAndRecordAdminLoginAttempt(
+  clientKey: string,
+  maxAttempts: number,
+  windowMs: number
+): Promise<{ limited: boolean } | null> {
+  const config = getSupabaseConfig();
+  if (!config || !config.serviceRoleKey) return null;
+
+  const encodedKey = encodeURIComponent(clientKey);
+  const readRes = await fetch(
+    `${config.url}/rest/v1/${ADMIN_LOGIN_ATTEMPTS_TABLE}?client_key=eq.${encodedKey}&select=client_key,attempt_count,reset_at&limit=1`,
+    {
+      method: "GET",
+      headers: buildHeaders(config.serviceRoleKey),
+      cache: "no-store",
+    }
+  );
+
+  if (!readRes.ok) {
+    if (readRes.status === 404) return null;
+    const text = await readRes.text().catch(() => "");
+    if (text.includes("admin_login_attempts") || text.includes("PGRST205")) return null;
+    return null;
+  }
+
+  const rows = (await readRes.json()) as LoginAttemptRow[];
+  const now = Date.now();
+  const existing = rows[0];
+  const isExpired = !existing || new Date(existing.reset_at).getTime() < now;
+  const nextCount = isExpired ? 1 : existing.attempt_count + 1;
+  const nextResetAt = isExpired ? new Date(now + windowMs).toISOString() : existing.reset_at;
+
+  const writeRes = await fetch(
+    `${config.url}/rest/v1/${ADMIN_LOGIN_ATTEMPTS_TABLE}?on_conflict=client_key`,
+    {
+      method: "POST",
+      headers: buildHeaders(config.serviceRoleKey, {
+        Prefer: "resolution=merge-duplicates,return=minimal",
+      }),
+      body: JSON.stringify({
+        client_key: clientKey,
+        attempt_count: nextCount,
+        reset_at: nextResetAt,
+        updated_at: new Date(now).toISOString(),
+      }),
+      cache: "no-store",
+    }
+  );
+
+  if (!writeRes.ok) return null;
+  return { limited: nextCount > maxAttempts };
+}
+
+export async function clearAdminLoginAttempts(clientKey: string): Promise<void> {
+  const config = getSupabaseConfig();
+  if (!config || !config.serviceRoleKey) return;
+
+  await fetch(
+    `${config.url}/rest/v1/${ADMIN_LOGIN_ATTEMPTS_TABLE}?client_key=eq.${encodeURIComponent(clientKey)}`,
+    {
+      method: "DELETE",
+      headers: buildHeaders(config.serviceRoleKey, { Prefer: "return=minimal" }),
+      cache: "no-store",
+    }
+  ).catch(() => undefined);
+}
+
+// ---- Server-only Public Contact Enquiries (RLS locked, service-role only) ---
+
+const ENQUIRIES_TABLE = "enquiries";
+
+export async function insertEnquiryToSupabase(input: {
+  fullName: string;
+  phone: string;
+  email: string;
+  service: string;
+  project?: string;
+  message: string;
+  clientIp?: string;
+}): Promise<{ ok: true } | { ok: false; reason: "unconfigured" | "failed" }> {
+  const config = getSupabaseConfig();
+  if (!config || !config.serviceRoleKey) {
+    return { ok: false, reason: "unconfigured" };
+  }
+
+  const response = await fetch(`${config.url}/rest/v1/${ENQUIRIES_TABLE}`, {
+    method: "POST",
+    headers: buildHeaders(config.serviceRoleKey, { Prefer: "return=minimal" }),
+    body: JSON.stringify({
+      full_name: input.fullName,
+      phone: input.phone,
+      email: input.email,
+      service: input.service,
+      project: input.project ?? null,
+      message: input.message,
+      client_ip: input.clientIp ?? null,
+    }),
+    cache: "no-store",
+  });
+
+  if (!response.ok) {
+    console.error(`[supabase/${ENQUIRIES_TABLE}] insert failed (${response.status})`);
+    return { ok: false, reason: "failed" };
+  }
+
+  return { ok: true };
+}
