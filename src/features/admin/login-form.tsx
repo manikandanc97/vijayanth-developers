@@ -50,7 +50,6 @@ export function AdminLoginForm() {
         <Input
           id="admin-username"
           name="username"
-          placeholder="Enter your username"
           autoComplete="username"
           required
           aria-invalid={Boolean(error)}
@@ -62,7 +61,6 @@ export function AdminLoginForm() {
           id="admin-password"
           name="password"
           type="password"
-          placeholder="Enter your password"
           autoComplete="current-password"
           required
           aria-invalid={Boolean(error)}

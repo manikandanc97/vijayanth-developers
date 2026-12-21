@@ -179,7 +179,6 @@ export function AdminImageField({
             type="text"
             value={value.alt}
             required
-            placeholder="Describe what is shown in this image"
             onChange={(event) => set({ alt: event.target.value })}
             className="flex h-12 w-full rounded-input border border-border bg-background px-3.5 text-sm text-foreground transition-colors placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           />

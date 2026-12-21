@@ -17,7 +17,6 @@ function PasswordInput({
   label,
   value,
   onChange,
-  placeholder,
   autoComplete,
   required,
   hint,
@@ -26,7 +25,6 @@ function PasswordInput({
   label: string;
   value: string;
   onChange: (value: string) => void;
-  placeholder?: string;
   autoComplete?: string;
   required?: boolean;
   hint?: string;
@@ -45,7 +43,6 @@ function PasswordInput({
           type={visible ? "text" : "password"}
           value={value}
           onChange={(event) => onChange(event.target.value)}
-          placeholder={placeholder}
           autoComplete={autoComplete}
           required={required}
           className="pr-11"
@@ -241,7 +238,6 @@ export function AccountSecuritySection({
           value={currentPassword}
           onChange={setCurrentPassword}
           autoComplete="current-password"
-          placeholder="Enter current password"
           required
         />
 
@@ -255,7 +251,6 @@ export function AccountSecuritySection({
             value={username}
             onChange={(event) => setUsername(event.target.value)}
             autoComplete="username"
-            placeholder="admin"
             required
           />
           <p className="type-small text-muted-foreground">
@@ -270,7 +265,6 @@ export function AccountSecuritySection({
             value={newPassword}
             onChange={setNewPassword}
             autoComplete="new-password"
-            placeholder="Leave blank to keep current"
             hint="Optional if only changing username. Min 8 characters recommended."
           />
           <PasswordInput
@@ -279,7 +273,6 @@ export function AccountSecuritySection({
             value={confirmPassword}
             onChange={setConfirmPassword}
             autoComplete="new-password"
-            placeholder="Re-enter new password"
             hint="Must match your new password."
           />
         </div>

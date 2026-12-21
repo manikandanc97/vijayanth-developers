@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { createPortal } from "react-dom";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -24,6 +25,7 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { LogoutButton } from "@/components/admin/logout-button";
 import { useUnsavedChangesGuard } from "@/components/admin/unsaved-changes-context";
+import type { ImageAsset } from "@/types/content";
 
 const ADMIN_SECTIONS = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
@@ -94,20 +96,31 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
   );
 }
 
-function Brand() {
+function Brand({ logo }: { logo: ImageAsset }) {
   return (
-    <Link href="/admin" className="block rounded-button px-3 py-1 focus-visible:outline-2 focus-visible:outline-(--electric-300)">
-      <span className="block font-heading text-2xl font-semibold leading-tight text-(--sand-50)">Vijayanth</span>
-      <span className="type-label text-(--sand-200)/70">Developers</span>
+    <Link
+      href="/admin"
+      aria-label={`${logo.alt} Admin Dashboard`}
+      className="inline-flex w-fit items-center rounded-xl px-2 py-1 focus-visible:outline-2 focus-visible:outline-(--electric-300)"
+    >
+      <Image
+        src={logo.src}
+        alt={logo.alt}
+        width={logo.width}
+        height={logo.height}
+        sizes="88px"
+        preload
+        className="size-20 scale-115 object-contain"
+      />
     </Link>
   );
 }
 
 /** Forest Green sidebar for large screens. */
-export function AdminSidebar() {
+export function AdminSidebar({ logo }: { logo: ImageAsset }) {
   return (
-    <aside className="hidden h-dvh w-64 shrink-0 flex-col gap-6 bg-primary px-4 pt-6 pb-14 lg:fixed lg:inset-y-0 lg:left-0 lg:z-40 lg:flex">
-      <Brand />
+    <aside className="hidden h-dvh w-64 shrink-0 flex-col gap-5 bg-primary px-4 pt-5 pb-14 lg:fixed lg:inset-y-0 lg:left-0 lg:z-40 lg:flex">
+      <Brand logo={logo} />
       <nav aria-label="Admin sections" className="min-h-0 flex-1 overflow-y-auto">
         <NavLinks />
       </nav>
@@ -119,7 +132,7 @@ export function AdminSidebar() {
 }
 
 /** Menu button + slide-over drawer for small screens. */
-function AdminMobileNav() {
+function AdminMobileNav({ logo }: { logo: ImageAsset }) {
   const [open, setOpen] = useState(false);
   return (
       <div className="lg:hidden">
@@ -135,9 +148,9 @@ function AdminMobileNav() {
         </Button>
         {open && createPortal(
           <div className="fixed inset-0 z-50 flex" role="dialog" aria-modal="true" aria-label="Admin menu">
-            <div className="flex w-72 max-w-[85vw] flex-col gap-8 bg-primary px-4 py-6 shadow-lg">
+            <div className="flex w-72 max-w-[85vw] flex-col gap-6 bg-primary px-4 py-5 shadow-lg">
               <div className="flex items-start justify-between">
-                <Brand />
+                <Brand logo={logo} />
                 <button
                   type="button"
                   onClick={() => setOpen(false)}
@@ -160,13 +173,13 @@ function AdminMobileNav() {
 }
 
 /** Top bar: current section title, live-site link and logout. */
-export function AdminTopBar() {
+export function AdminTopBar({ logo }: { logo: ImageAsset }) {
   const pathname = usePathname();
   const section = activeSection(pathname);
   return (
     <header className="sticky top-0 z-30 flex h-16 w-full shrink-0 items-center justify-between gap-4 border-b border-border bg-background/95 px-4 backdrop-blur md:px-8">
       <div className="flex min-w-0 items-center gap-3">
-        <AdminMobileNav />
+        <AdminMobileNav logo={logo} />
         <span className="truncate font-heading text-xl font-semibold text-foreground md:text-2xl">
           {section?.label ?? "Admin"}
         </span>

@@ -5,11 +5,10 @@ export function AdminSidebarSkeleton() {
   return (
     <aside
       aria-hidden="true"
-      className="hidden h-dvh w-64 shrink-0 flex-col gap-6 bg-primary px-4 pt-6 pb-14 lg:fixed lg:inset-y-0 lg:left-0 lg:z-40 lg:flex"
+      className="hidden h-dvh w-64 shrink-0 flex-col gap-5 bg-primary px-4 pt-5 pb-14 lg:fixed lg:inset-y-0 lg:left-0 lg:z-40 lg:flex"
     >
-      <div className="space-y-1.5 px-3 py-1">
-        <Skeleton className="h-7 w-28 rounded-md bg-primary-foreground/20" />
-        <Skeleton className="h-3 w-20 rounded-badge bg-primary-foreground/15" />
+      <div className="px-2 py-1">
+        <Skeleton className="size-20 rounded-xl bg-primary-foreground/15" />
       </div>
       <div className="flex flex-1 flex-col gap-1.5">
         {Array.from({ length: 10 }).map((_, i) => (

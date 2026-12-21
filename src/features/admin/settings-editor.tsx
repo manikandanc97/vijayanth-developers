@@ -241,7 +241,6 @@ export function SettingsEditor({
             value={value.whatsappMessage}
             onChange={(v) => update((d) => void (d.whatsappMessage = v))}
             hint="Use {project} for the project name."
-            placeholder="Hi, I would like to enquire about {project}."
           />
         </FieldGrid>
       )}
@@ -259,7 +258,7 @@ export function SettingsEditor({
             <>
               <FieldGrid>
                 <TextField label="Accessible label" value={item.label} onChange={(label) => set({ ...item, label })} required />
-                <TextField label="Profile URL" type="url" value={item.href} onChange={(href) => set({ ...item, href })} placeholder="https://" />
+                <TextField label="Profile URL" type="url" value={item.href} onChange={(href) => set({ ...item, href })} />
               </FieldGrid>
               <FlatToggleField label="Verified" checked={item.verified} onChange={(verified) => set({ ...item, verified })} />
             </>
